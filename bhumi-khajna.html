@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071426">
+<title>ভূমি সহায়ক | ভূমি উন্নয়ন কর ক্যালকুলেটর</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071426;--navy2:#102b4b;--gold:#e8c068;--gold2:#f7dfa1;--ink:#14243a;--muted:#64748b;--line:#dce4ed;--paper:#f5f7fa;--white:#fff;--green:#167451;--shadow:0 18px 55px #07142616}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Hind Siliguri",sans-serif;color:var(--ink);background-color:var(--paper);background-image:linear-gradient(#102b4b08 1px,transparent 1px),linear-gradient(90deg,#102b4b08 1px,transparent 1px);background-size:42px 42px}
+button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
+header{height:70px;background:#071426;color:#fff;display:flex;align-items:center;position:sticky;top:0;z-index:20;border-bottom:1px solid #e8c06855}.bar{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700}.brandmark{width:40px;height:40px;border:1px solid #e8c06899;border-radius:12px;display:grid;place-items:center;color:var(--gold);font-size:22px}.nav{display:flex;gap:22px;font-size:15px}.nav a{color:#dbe5f2;text-decoration:none}.nav a:hover{color:var(--gold)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 42%,#17406b 0,#102b4b 30%,#071426 75%);color:#fff;padding:70px 0 76px;min-height:540px}.heroGrid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:42px;position:relative;z-index:2}.eyebrow{color:var(--gold);font-size:14px;letter-spacing:2px;font-weight:600}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.18;margin:12px 0 18px}.hero p{color:#d4dfed;font-size:18px;max-width:520px;margin:0 0 26px}.goldline{width:90px;height:3px;background:linear-gradient(90deg,var(--gold),transparent);margin:18px 0}.hero .btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#f1d18a,#c99535);color:#14243a;padding:13px 22px;border-radius:9px;text-decoration:none;font-weight:700;box-shadow:0 8px 24px #0004;transition:.25s}.hero .btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px #0005}
+#network{position:absolute;inset:0;width:100%;height:100%;opacity:.45;pointer-events:none}.geoDeco{position:absolute;right:-100px;top:-160px;width:540px;height:540px;border:1px solid #e8c06825;transform:rotate(32deg);animation:spin 65s linear infinite}.geoDeco:before,.geoDeco:after{content:"";position:absolute;inset:55px;border:1px solid #e8c06833;transform:rotate(45deg)}.geoDeco:after{inset:110px;transform:rotate(22deg)}@keyframes spin{to{transform:rotate(392deg)}}
+.parcelFrame{background:#07142699;border:1px solid #e8c06877;border-radius:20px;padding:12px;box-shadow:0 25px 80px #0005;animation:float 7s ease-in-out infinite;position:relative}.parcelFrame:before{content:"";position:absolute;inset:-8px;border:1px solid #e8c06830;border-radius:25px;pointer-events:none}@keyframes float{50%{transform:translateY(-8px)}}.parcelFrame svg{width:100%;display:block}.parcel-stroke{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 3.3s cubic-bezier(.2,.8,.2,1) forwards}.parcel-stroke.delay{animation-delay:.8s}.parcel-stroke.delay2{animation-delay:1.5s}@keyframes draw{to{stroke-dashoffset:0}}.parcel-fill{opacity:0;animation:fade .8s 2.5s forwards}@keyframes fade{to{opacity:1}}.scanBeam{animation:scan 5.8s 2.8s ease-in-out infinite}@keyframes scan{0%{transform:translateY(-180px);opacity:0}15%{opacity:.9}75%{opacity:.6}100%{transform:translateY(220px);opacity:0}}
+.taxScene{overflow:hidden}
+.taxScene .coin{transform-box:fill-box;transform-origin:center;opacity:0;animation:coinDrop 3.8s ease-in infinite}
+.taxScene .coin1{animation-delay:0s}.taxScene .coin2{animation-delay:.85s}.taxScene .coin3{animation-delay:1.7s}.taxScene .coin4{animation-delay:2.55s}
+@keyframes coinDrop{0%{opacity:0;transform:translateY(-95px) rotateY(0deg) scale(.75)}12%{opacity:1}72%{opacity:1;transform:translateY(205px) rotateY(360deg) scale(1)}82%{opacity:.9;transform:translateY(212px) rotateY(420deg) scale(1.05)}100%{opacity:0;transform:translateY(218px) rotateY(480deg) scale(.7)}}
+.taxScene .landPlatform{transform-box:fill-box;transform-origin:center;animation:landReceive 3.8s ease-in-out infinite}
+@keyframes landReceive{75%,85%{filter:brightness(1.18)}}
+.taxScene .receipt{animation:receiptGlow 3.8s ease-in-out infinite}
+@keyframes receiptGlow{0%,60%,100%{opacity:.55}75%,88%{opacity:1;filter:drop-shadow(0 0 8px #e8c068)}}
+.taxScene .spark{transform-box:fill-box;transform-origin:center;animation:sparkle 2.4s ease-in-out infinite}
+.taxScene .s2{animation-delay:.6s}.taxScene .s3{animation-delay:1.2s}
+@keyframes sparkle{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.2)}}
+.pinPulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.1s 3s infinite}@keyframes pulse{to{transform:scale(2.7);opacity:0}}.floatLabel{animation:rise .8s 2.6s both}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.heroFoot{position:absolute;bottom:18px;left:0;right:0;color:#a9bad0;font-size:12px;letter-spacing:2px;display:flex;justify-content:space-between;pointer-events:none}
+section{padding:62px 0}.sectionHead{margin-bottom:24px}.kicker{font-size:13px;color:#9b7129;font-weight:700;letter-spacing:1px}.sectionHead h2{font-size:clamp(26px,3.5vw,38px);margin:3px 0}.sectionHead p{margin:0;color:var(--muted)}
+.calcShell{display:grid;grid-template-columns:1.05fr .95fr;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}.formSide{padding:30px}.resultSide{padding:30px;background:linear-gradient(145deg,#0b1d33,#12365c);color:#fff;position:relative;overflow:hidden}.resultSide:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #e8c06822;right:-100px;bottom:-110px;transform:rotate(45deg)}.resultSide>*{position:relative;z-index:1}.steps{display:flex;gap:8px;margin-bottom:26px}.step{height:4px;flex:1;border-radius:9px;background:#e8edf3}.step.active{background:var(--gold)}.field{margin:0 0 18px}.field label{display:block;font-weight:600;font-size:15px;margin-bottom:7px}.field select,.field input{width:100%;border:1px solid #d6e0ea;background:#fbfcfe;border-radius:10px;padding:12px 13px;color:var(--ink);outline:none;transition:.2s}.field select:focus,.field input:focus{border-color:#bd8b32;box-shadow:0 0 0 3px #e8c06830}.choiceGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px;text-align:left;display:flex;gap:10px;align-items:center;transition:.2s;color:var(--ink)}.choice .symbol{width:36px;height:36px;border-radius:9px;background:#f5f0e5;color:#a77b2b;display:grid;place-items:center;font-size:19px}.choice.selected{border-color:#c99a42;background:#fffaf0;box-shadow:0 0 0 2px #e8c06822}.choice small{display:block;color:var(--muted);font-size:12px}.subChoices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.subChoices .choice{display:block;text-align:center;padding:11px 5px;font-size:14px}.subChoices .choice small{font-size:11px}.formActions{display:flex;gap:10px;margin-top:22px}.primary,.secondary{border:0;border-radius:10px;padding:12px 18px;font-weight:700}.primary{background:linear-gradient(135deg,#f0d18b,#c99535);color:#14243a;flex:1}.secondary{background:#edf1f6;color:#34465c}.resultLabel{font-size:14px;color:#d3dfed}.resultAmount{font-size:clamp(34px,5vw,52px);font-weight:700;color:var(--gold2);line-height:1.25;margin:6px 0}.resultHint{font-size:14px;color:#c1d0e2;max-width:400px}.resultLine{height:1px;background:#ffffff26;margin:24px 0}.breakdown{display:grid;gap:12px}.breakrow{display:flex;justify-content:space-between;gap:15px;color:#d8e3ef;font-size:14px}.breakrow b{color:#fff}.notice{border:1px solid #e8c06866;background:#e8c06813;padding:12px;border-radius:10px;color:#f4dfb3;font-size:13px;margin-top:18px}.resultEmpty{padding:35px 0;color:#d0dced}.resultEmpty .icon{font-size:34px;color:var(--gold)}
+.helpStrip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.mini{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;display:flex;gap:12px;align-items:center}.mini b{display:block}.mini span{font-size:13px;color:var(--muted)}.mini i{font-style:normal;width:38px;height:38px;display:grid;place-items:center;background:#f8f1e3;border-radius:10px;color:#a77b2b}
+.faqWrap{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow)}.faq{border-bottom:1px solid var(--line)}.faq:last-child{border:0}.faq button{width:100%;border:0;background:none;text-align:left;padding:17px 4px;display:flex;justify-content:space-between;gap:15px;color:var(--ink);font-size:17px;font-weight:600}.faq button span:last-child{color:#a77b2b;transition:.25s}.faq.open button span:last-child{transform:rotate(180deg)}.answer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}.answer>div{overflow:hidden}.faq.open .answer{grid-template-rows:1fr}.answer p{margin:0;padding:0 30px 18px 4px;color:#5c6b7c;font-size:15px}.related{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.related a{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink);transition:.2s}.related a:hover{transform:translateY(-4px);border-color:#c99a42}.related b{display:block}.related span{font-size:13px;color:var(--muted)}
+footer{background:#071426;color:#c9d5e5;padding:35px 0;margin-top:30px;border-top:2px solid #d4a64e}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot b{color:#fff}.foot a{color:var(--gold2)}.disclaimer{font-size:12px;color:#8fa2ba;margin-top:18px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:#102b4b;color:white;padding:10px 16px;border-radius:9px;z-index:40;transition:.25s;pointer-events:none}#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.heroGrid{grid-template-columns:1fr;gap:28px}.parcelFrame{max-width:560px;margin:auto}.calcShell{grid-template-columns:1fr}.helpStrip{grid-template-columns:1fr}.related{grid-template-columns:1fr 1fr}.hero{padding:54px 0 70px}}
+@media(max-width:560px){.wrap{width:min(100% - 26px,1160px)}.nav{display:none}.hero h1{font-size:37px}.hero p{font-size:16px}.formSide,.resultSide{padding:21px}.choiceGrid{grid-template-columns:1fr 1fr}.subChoices{grid-template-columns:1fr}.related{grid-template-columns:1fr}.faqWrap{padding:16px}.foot{display:block}.foot>*{margin:8px 0}.heroFoot{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.parcel-stroke{stroke-dashoffset:0}.parcel-fill{opacity:1}}
+@media(prefers-reduced-motion:reduce){.taxScene .coin,.taxScene .landPlatform,.taxScene .receipt,.taxScene .spark{animation:none!important;opacity:1!important}}\n
+/* Opening land-tax animation */
+#taxIntro{position:absolute!important;top:0;left:0;right:0;width:100%;height:100vh;height:100dvh;min-height:0;margin:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#1b4773 0%,#102b4b 43%,#071426 78%,#040b15 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .75s cubic-bezier(.2,.7,.2,1),visibility .75s ease;isolation:isolate;contain:layout paint}
+#taxIntro.done{opacity:0;visibility:hidden;pointer-events:none}
+body.intro-active>header,body.intro-active>main,body.intro-active>footer{visibility:hidden!important}
+body.intro-finished>header,body.intro-finished>main,body.intro-finished>footer{animation:mainPageReveal .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mainPageReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+#taxIntro:before,#taxIntro:after{content:"";position:absolute;width:min(78vw,560px);height:min(78vw,560px);border:1px solid #e8c06835;transform:rotate(45deg);animation:introOrbit 14s linear infinite}
+#taxIntro:after{width:min(58vw,410px);height:min(58vw,410px);transform:rotate(12deg);animation-direction:reverse;border-color:#e8c06825}
+@keyframes introOrbit{to{transform:rotate(405deg)}}
+.introInner{position:relative;z-index:2;width:min(90%,520px);text-align:center;padding:24px}
+.introLand{width:min(84vw,410px);height:190px;margin:0 auto 24px;position:relative;perspective:700px}
+.introPlot{position:absolute;left:8%;right:8%;bottom:16px;height:112px;background:linear-gradient(145deg,#f5d88f,#d2a247 60%,#a87527);border:2px solid #ffe8ae;clip-path:polygon(13% 0,100% 17%,85% 100%,0 76%);transform:rotateX(48deg) rotateZ(-7deg);box-shadow:0 25px 50px #0008;animation:introLandGlow 2.8s ease-in-out infinite}
+.introPlot:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.5%,#fff5 50%,transparent 50.5%),linear-gradient(0deg,transparent 49.5%,#fff4 50%,transparent 50.5%)}
+@keyframes introLandGlow{50%{filter:brightness(1.22);transform:rotateX(48deg) rotateZ(-7deg) translateY(-4px)}}
+.introCoin{position:absolute;top:-12px;left:var(--x);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#815719;font-size:20px;background:radial-gradient(circle at 35% 28%,#fff5c5,#e9bd57 58%,#a96d1c);border:2px solid #fff0b5;box-shadow:0 0 18px #f4cd70aa;opacity:0;animation:introCoinFall 2.25s ease-in infinite;animation-delay:var(--delay)}
+@keyframes introCoinFall{0%{opacity:0;transform:translateY(-5px) rotateY(0) scale(.7)}12%{opacity:1}72%{opacity:1;transform:translateY(145px) rotateY(540deg) scale(1)}85%{opacity:.9;transform:translateY(150px) rotateY(650deg) scale(1.08)}100%{opacity:0;transform:translateY(156px) rotateY(720deg) scale(.65)}}
+.introTag{display:inline-block;border:1px solid #e8c06877;border-radius:99px;padding:6px 15px;color:#f3d58e;font-size:12px;letter-spacing:2px;margin-bottom:12px}
+.introTitle{font-size:clamp(30px,7vw,48px);line-height:1.2;margin:0;color:#ffe3a0;opacity:0;transform:translateY(15px);animation:introTitleIn .65s .85s forwards}
+.introSub{color:#d4dfed;margin:10px 0 0;font-size:17px;opacity:0;animation:introTitleIn .6s 1.15s forwards}
+@keyframes introTitleIn{to{opacity:1;transform:translateY(0)}}
+.introSkip{position:absolute;z-index:3;right:18px;top:18px;border:1px solid #ffffff55;border-radius:30px;background:#ffffff12;color:#fff;padding:8px 15px;font:inherit}
+@media(prefers-reduced-motion:reduce){#taxIntro:before,#taxIntro:after,.introPlot,.introCoin,.introTitle,.introSub{animation:none!important;opacity:1!important;transform:none!important}}
+
+html,body{margin:0!important;padding:0!important}body.intro-active{overflow:hidden!important;min-height:0!important}
+#taxIntro{display:grid!important;z-index:2147483000!important}
+#taxIntro.done{display:none!important}
+#taxIntro{box-sizing:border-box}
+@media(max-width:560px){
+  .hero{min-height:0;padding:38px 0 58px}
+  .heroGrid{gap:22px}
+  .hero h1{font-size:clamp(32px,8.5vw,40px);line-height:1.2}
+  .parcelFrame{width:100%;padding:8px;border-radius:15px}
+  .parcelFrame svg{width:100%;height:auto;aspect-ratio:620/420}
+  .heroFoot{bottom:10px}
+  .introInner{width:100%;padding:18px}
+  .introLand{width:min(82vw,360px);height:165px;margin-bottom:18px}
+  .introPlot{height:100px}
+}
+@media(prefers-reduced-motion:reduce){
+  body.intro-finished>header,body.intro-finished>main,body.intro-finished>footer{animation:none}
+}
+
+/* Final intro alignment and brand palette */
+html,body{min-height:100%;background:#071426}
+body.intro-active{background:#071426!important;background-image:none!important;overflow:hidden!important}
+#taxIntro{
+ position:fixed!important;inset:0!important;top:0!important;left:0!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;
+ margin:0!important;padding:0!important;
+ display:grid!important;place-items:center!important;
+ background:radial-gradient(ellipse at 78% 42%,#17406b 0%,#102b4b 38%,#071426 82%)!important;
+}
+#taxIntro .introInner{
+ width:min(90%,520px)!important;
+ margin:auto!important;
+ text-align:center!important;
+ transform:translateY(0)!important;
+}
+#taxIntro .introTitle{color:#fff!important}
+#taxIntro .introTag{color:#f1d18a!important;border-color:#e8c06888!important}
+#taxIntro .introSub{color:#d4dfed!important}
+#taxIntro:before,#taxIntro:after{border-color:#e8c06835!important}
+#taxIntro.done{display:none!important}
+@media(max-width:560px){
+ #taxIntro .introInner{padding:20px!important}
+ #taxIntro .introLand{width:min(84vw,360px)!important;height:175px!important;margin:0 auto 20px!important}
+ #taxIntro .introPlot{height:100px!important}
+ #taxIntro .introTitle{font-size:clamp(32px,8vw,44px)!important}
+}
+
+
+/* V5 readability: restore light calculator canvas and strong text contrast */
+html,body{background-color:#f5f7fa!important}
+body{color:#14243a!important}
+#calculator{background:#f5f7fa!important;color:#14243a!important}
+#calculator .sectionHead .kicker{color:#8a5d12!important;font-weight:700}
+#calculator .sectionHead h2{color:#14243a!important;font-weight:700}
+#calculator .sectionHead p{color:#475569!important}
+#calculator .formSide{color:#14243a!important}
+#calculator .formSide label,
+#calculator .formSide .field label{color:#14243a!important}
+#calculator .formSide small{color:#526174!important}
+
+</style>
+</head>
+<body>
+
+<div id="taxIntro" role="dialog" aria-label="জমির খাজনা অ্যানিমেশন">
+ <button class="introSkip" type="button" id="skipIntro">এড়িয়ে যান ✕</button>
+ <div class="introInner">
+  <div class="introLand" aria-hidden="true">
+   <div class="introPlot"></div>
+   <span class="introCoin" style="--x:18%;--delay:0s">৳</span>
+   <span class="introCoin" style="--x:38%;--delay:.42s">৳</span>
+   <span class="introCoin" style="--x:59%;--delay:.84s">৳</span>
+   <span class="introCoin" style="--x:78%;--delay:1.26s">৳</span>
+  </div>
+  <div class="introTag">ভূমি সহায়ক</div>
+  <h1 class="introTitle">জমির খাজনা</h1>
+  <p class="introSub">আপনার জমির ভূমি উন্নয়ন করের হিসাব</p>
+ </div>
+</div>
+
+<header><div class="wrap bar"><a class="brand" href="index.html" style="color:white;text-decoration:none"><span class="brandmark">⌂</span><span>ভূমি সহায়ক</span></a><nav class="nav"><a href="#calculator">খাজনা ক্যালকুলেটর</a><a href="#faq">সাধারণ জিজ্ঞাসা</a><a href="#related">সম্পর্কিত টুল</a></nav><a href="index.html" style="color:#e8c068;text-decoration:none;font-size:14px">← মূল পেজ</a></div></header>
+<main>
+<section class="hero"><canvas id="network"></canvas><div class="geoDeco"></div><div class="wrap heroGrid">
+<div><div class="eyebrow">বাংলাদেশ ভূমি উন্নয়ন কর</div><h1>জমির খাজনা<br><span style="color:#e8c068">হিসাব করুন</span></h1><div class="goldline"></div><p>জমির শ্রেণি, ব্যবহার, অবস্থান ও পরিমাণ অনুযায়ী ভূমি উন্নয়ন করের হিসাব বুঝুন—সহজ বাংলায়, ধাপে ধাপে।</p><a class="btn" href="#calculator">হিসাব শুরু করুন <span>↗</span></a></div>
+
+<div class="parcelFrame taxScene">
+ <svg viewBox="0 0 620 420" role="img" aria-label="জমির ওপর সোনালি মুদ্রা পড়ে ভূমি উন্নয়ন কর জমা হওয়ার অ্যানিমেশন">
+  <defs>
+   <linearGradient id="taxLand" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0cf80"/><stop offset="1" stop-color="#bd8730"/></linearGradient>
+   <linearGradient id="coinGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0ae"/><stop offset=".48" stop-color="#e6b84f"/><stop offset="1" stop-color="#a96f1c"/></linearGradient>
+   <filter id="coinGlow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <g opacity=".23" stroke="#9ab0c7" stroke-width="1">
+   <path d="M35 70H585M35 140H585M35 210H585M35 280H585M35 350H585"/>
+   <path d="M90 35V380M200 35V380M310 35V380M420 35V380M530 35V380"/>
+  </g>
+  <g class="landPlatform">
+   <path d="M92 170 480 112 548 292 160 354Z" fill="#12385a" stroke="#e8c068" stroke-width="2" stroke-dasharray="6 5"/>
+   <path d="M110 166 475 119 530 282 165 340Z" fill="url(#taxLand)" stroke="#ffe3a0" stroke-width="2"/>
+   <path d="M292 143 310 318M110 250 510 199" stroke="#fff0c4" stroke-width="2" opacity=".5"/>
+   <path d="M110 166 165 340 530 282 475 119Z" fill="none" stroke="#fff0c4" stroke-width="1" opacity=".35"/>
+   <g fill="#6e4c19" font-size="13" font-family="sans-serif" opacity=".85">
+    <text x="205" y="215">জমির খতিয়ান</text><text x="350" y="265">ভূমি</text>
+   </g>
+  </g>
+  <g class="coin coin1" filter="url(#coinGlow)">
+   <ellipse cx="220" cy="42" rx="18" ry="7" fill="#9b671b"/><circle cx="220" cy="35" r="17" fill="url(#coinGold)" stroke="#fff0b7" stroke-width="2"/><text x="220" y="41" text-anchor="middle" fill="#805317" font-size="17" font-weight="bold">৳</text>
+  </g>
+  <g class="coin coin2" filter="url(#coinGlow)">
+   <ellipse cx="350" cy="35" rx="16" ry="6" fill="#9b671b"/><circle cx="350" cy="28" r="15" fill="url(#coinGold)" stroke="#fff0b7" stroke-width="2"/><text x="350" y="34" text-anchor="middle" fill="#805317" font-size="16" font-weight="bold">৳</text>
+  </g>
+  <g class="coin coin3" filter="url(#coinGlow)">
+   <ellipse cx="455" cy="56" rx="14" ry="5"/><circle cx="455" cy="50" r="13" fill="url(#coinGold)" stroke="#fff0b7" stroke-width="2"/><text x="455" y="55" text-anchor="middle" fill="#805317" font-size="14" font-weight="bold">৳</text>
+  </g>
+  <g class="coin coin4" filter="url(#coinGlow)">
+   <ellipse cx="290" cy="18" rx="12" ry="4"/><circle cx="290" cy="13" r="11" fill="url(#coinGold)" stroke="#fff0b7" stroke-width="2"/><text x="290" y="17" text-anchor="middle" fill="#805317" font-size="12" font-weight="bold">৳</text>
+  </g>
+  <g class="receipt">
+   <rect x="390" y="20" width="175" height="48" rx="9" fill="#071426" stroke="#e8c068" stroke-width="1.5"/>
+   <circle cx="410" cy="44" r="7" fill="#7bd6a5"/><path d="m406 44 3 3 6-7" fill="none" stroke="#071426" stroke-width="2"/>
+   <text x="425" y="41" fill="#f4d68e" font-size="12">খাজনা জমা</text><text x="425" y="55" fill="#d9e4f1" font-size="9">ভূমি উন্নয়ন কর</text>
+  </g>
+  <g fill="none" stroke="#f5d98f" stroke-width="2" opacity=".75">
+   <path class="spark s1" d="M190 130l8-13 8 13-8 13z"/><path class="spark s2" d="M500 165l6-10 6 10-6 10z"/><path class="spark s3" d="M320 95l5-9 5 9-5 9z"/>
+  </g>
+ </svg>
+</div>
+</div><div class="heroFoot wrap"><span>জমির নকশার জ্যামিতিক দৃশ্য</span><span>নির্ভুলতা · স্বচ্ছতা · বিশ্বাস</span></div></section>
+
+<section id="calculator"><div class="wrap"><div class="sectionHead"><div class="kicker">স্মার্ট খাজনা ক্যালকুলেটর / ০১</div><h2>আপনার জমির তথ্য দিন</h2><p>নিচের ধাপগুলো পূরণ করলে প্রযোজ্য হিসাবের নিয়ম দেখানো হবে।</p></div>
+<div class="calcShell"><div class="formSide">
+
+<div class="field"><label>১. জমির শ্রেণি নির্বাচন করুন</label><div class="choiceGrid"><button class="choice selected" data-kind="agri"><span class="symbol">♧</span><span><b>কৃষি জমি</b><small>চাষাবাদ ও কৃষিকাজ</small></span></button><button class="choice" data-kind="nonagri"><span class="symbol">▦</span><span><b>অকৃষি জমি</b><small>বসতভিটা, ব্যবসা, শিল্প</small></span></button></div></div>
+<div id="nonAgriFields" hidden>
+<div class="field"><label for="use">২. জমির ব্যবহার</label><select id="use"><option value="commercial">বাণিজ্যিক</option><option value="industrial">শিল্প</option><option value="residential">আবাসিক / অন্যান্য</option></select></div>
+<div class="field"><label for="rateStep">৩. সরকারি এলাকার ধাপ নির্বাচন করুন</label><select id="rateStep">
+<option value="A">ধাপ-ক — ঢাকা, চট্টগ্রাম, নারায়ণগঞ্জ, গাজীপুর ও সিলেট সিটি কর্পোরেশন</option>
+<option value="B">ধাপ-খ — রাজশাহী, খুলনা, বরিশাল, রংপুর, কুমিল্লা সিটি কর্পোরেশন ও প্রজ্ঞাপনে উল্লিখিত বিশেষ এলাকা</option>
+<option value="C">ধাপ-গ — প্রজ্ঞাপনে তালিকাভুক্ত জেলা সদর পৌরসভা ও বিশেষ এলাকা</option>
+<option value="D">ধাপ-ঘ — অন্যান্য জেলা সদর ও প্রথম শ্রেণির পৌরসভা এবং তালিকাভুক্ত বিশেষ এলাকা</option>
+<option value="E">ধাপ-ঙ — অন্যান্য সকল পৌরসভা</option>
+<option value="F">ধাপ-চ — পৌরসভা ঘোষিত নয় এমন এলাকা / ইউনিয়ন</option>
+</select><small style="display:block;color:#64748b;margin-top:6px">শুধু “সিটি/পৌর/ইউনিয়ন” জানলেই সবসময় ধাপ নিশ্চিত হয় না—প্রজ্ঞাপনের তালিকা অনুযায়ী ধাপ বাছুন।</small></div>
+</div>
+<div class="field"><label for="qty">জমির পরিমাণ</label><input id="qty" type="number" min="0" step="any" placeholder="যেমন: ১২.৫" value="10"></div>
+<div class="field"><label for="unit">পরিমাপের একক</label><select id="unit"><option value="decimal">শতাংশ / ডেসিমেল</option><option value="acre">একর</option><option value="bigha">বিঘা (প্রচলিত ৩৩ শতাংশ)</option><option value="katha">কাঠা (প্রচলিত ১.৬৫ শতাংশ)</option></select></div>
+<div class="field" id="familyField"><label for="family">পরিবারের মোট কৃষিজমি (সব স্থানে মিলিয়ে, শতাংশে)</label><input id="family" type="number" min="0" step="any" value="10" placeholder="মোট জমি শতাংশে"></div>
+<div class="field" id="specialField"><label><input type="checkbox" id="special"> বাণিজ্যিক কৃষি / বিশেষ ব্যবহার (চা, কফি, রাবার, ফুল বা ফলের বাগান, বাণিজ্যিক মাছ/চিংড়ি চাষ, হাঁস-মুরগি বা গবাদিপশুর খামার)</label></div>
+<div class="formActions"><button class="secondary" id="reset">রিসেট</button><button class="primary" id="calculate">খাজনা হিসাব করুন ↗</button></div>
+</div>
+<aside class="resultSide" aria-live="polite"><div class="resultLabel">আপনার বার্ষিক ভূমি উন্নয়ন কর</div><div class="resultEmpty" id="empty"><div class="icon">⌖</div><b>হিসাব দেখতে তথ্য পূরণ করুন</b><p>জমির শ্রেণি ও পরিমাণ নির্বাচন করে “খাজনা হিসাব করুন” চাপুন।</p></div><div id="result" hidden><div class="resultAmount" id="amount">৳ ০</div><div class="resultHint" id="hint"></div><div class="resultLine"></div><div class="breakdown" id="breakdown"></div><div class="notice" id="notice"></div><div class="formActions"><button class="secondary" id="print">প্রিন্ট / PDF</button></div></div></aside></div>
+</div></section>
+
+
+<section class="section" id="gazette">
+ <div class="wrap">
+  <div class="sectionHead"><span class="eyebrow">সরকারি নথিপত্র</span><h2>ভূমি উন্নয়ন কর: আইন, প্রজ্ঞাপন ও পরিপত্র</h2>
+   <p>মূল হার, পরবর্তী ব্যাখ্যা, অনলাইন আদায়ের নির্দেশনা এবং কার্যকর আইন—সব সরকারি/প্রাতিষ্ঠানিক উৎস এক জায়গায়।</p></div>
+  <div class="faqWrap" style="margin-bottom:16px">
+   <h3>১. মূল হার নির্ধারণী প্রজ্ঞাপন — ৩০ জুন ২০১৫</h3>
+   <p>এলাকা ও ব্যবহারভিত্তিক অকৃষি জমির হারসহ ভূমি উন্নয়ন করের মূল প্রজ্ঞাপন।</p>
+   <p><a href="https://www.dpp.gov.bd/upload_file/gazettes/13629_24612.pdf" target="_blank" rel="noopener">মূল সরকারি গেজেট PDF দেখুন ↗</a></p>
+   <details><summary>এই পাতায় PDF দেখুন</summary><iframe title="২০১৫ সালের মূল ভূমি উন্নয়ন কর প্রজ্ঞাপন" src="https://www.dpp.gov.bd/upload_file/gazettes/13629_24612.pdf" style="width:100%;height:560px;border:1px solid #dce4ed;border-radius:10px" loading="lazy"></iframe></details>
+  </div>
+  <div class="faqWrap" style="margin-bottom:16px">
+   <h3>২. ২০১৯ সালের স্পষ্টীকরণ — ৮ আগস্ট ২০১৯</h3>
+   <p>২০১৫ সালের নির্ধারিত হার বাস্তবায়ন, ন্যূনতম হার এবং মওকুফ দাখিলা ফি সম্পর্কে ভূমি মন্ত্রণালয়ের স্পষ্টীকরণ।</p>
+   <a href="https://admin.ldtax.gov.bd/storage/PoripotroProggaponPDFDOCs/ysX7eX1VoysI79Vslw7ZTiFLqH9JtjBOXYX4jp0F.pdf" target="_blank" rel="noopener">সরকারি PDF দেখুন ↗</a>
+  </div>
+  <div class="faqWrap" style="margin-bottom:16px">
+   <h3>৩. অনলাইনে ভূমি উন্নয়ন কর নির্ধারণ ও আদায়ের নির্দেশনা — ১৩ এপ্রিল ২০২৩</h3>
+   <p>অনলাইন নিবন্ধন, হোল্ডিং যাচাই, যৌথ মালিকানা, জমির ব্যবহারভিত্তিক কর, অগ্রিম কর এবং ২৫ বিঘা পর্যন্ত মওকুফ দাখিলা সংক্রান্ত নির্দেশনা।</p>
+   <a href="https://bhumipedia.land.gov.bd/ebook/view/283" target="_blank" rel="noopener">ভূমি মন্ত্রণালয়ের নথি পড়ুন ↗</a>
+  </div>
+  <div class="faqWrap" style="margin-bottom:16px">
+   <h3>৪. ভূমি উন্নয়ন করের পরিবর্তিত হার — সরকারি পরিপত্র তালিকা</h3>
+   <p>ভূমি মন্ত্রণালয়ের পরিপত্র/প্রজ্ঞাপন তালিকায় “ভূমি উন্নয়ন করের পরিবর্তিত হার” শিরোনামের PDF রয়েছে। তালিকার তারিখ প্রদর্শন এবং সংযুক্ত PDF-এর প্রকৃত স্মারক-তারিখ এক নাও হতে পারে—তাই মূল নথির ভেতরের তারিখ ও বিষয়বস্তু যাচাই করে নিন।</p>
+   <a href="https://land.gov.bd/poripotro?lang=bn" target="_blank" rel="noopener">সরকারি পরিপত্র তালিকা খুলুন ↗</a>
+  </div>
+  <div class="faqWrap" style="margin-bottom:16px">
+   <h3>৫. ভূমি উন্নয়ন কর আইন, ২০২৩ — ১৮ সেপ্টেম্বর ২০২৩</h3>
+   <p>কৃষিজমির ২৫ বিঘা/৮.২৫ একর মওকুফ, অকৃষি জমির শ্রেণি, ব্যবহারভিত্তিক হার পুনর্নির্ধারণ, বকেয়া, অগ্রিম কর এবং ইলেকট্রনিক আদায়ের আইনি বিধান। আইনটি ১ জুলাই ২০২৪ থেকে কার্যকর।</p>
+   <a href="https://bdlaws.minlaw.gov.bd/act-print-1449.html" target="_blank" rel="noopener">সম্পূর্ণ আইন পড়ুন ↗</a>
+  </div>
+  <div class="faqWrap">
+   <h3>৬. সরকারি ভূমি উন্নয়ন কর পোর্টাল</h3>
+   <p>আপনার হোল্ডিংয়ের প্রকৃত দাবি, মৌজা ও শ্রেণিভিত্তিক কর যাচাই এবং অনলাইনে পরিশোধের জন্য সরকারি পোর্টাল ব্যবহার করুন।</p>
+   <a href="https://ldtax.gov.bd/" target="_blank" rel="noopener">সরকারি পোর্টালে যান ↗</a>
+  </div>
+  <p class="disclaimer" style="color:#64748b;margin-top:18px">দ্রষ্টব্য: ২০২৩ সালের আইন নিজে সব জমির জন্য নতুন শতাংশভিত্তিক টাকার হার তালিকা নয়; আইনটি সরকারকে গেজেটের মাধ্যমে হার নির্ধারণ/পুনর্নির্ধারণের ক্ষমতা দেয়। ক্যালকুলেটরের ফল প্রাথমিক নির্দেশনা, চূড়ান্ত দাবি সরকারি হোল্ডিংয়ের হিসাব।</p>
+ </div>
+</section>
+<section id="faq"><div class="wrap"><div class="sectionHead"><div class="kicker">HELP CENTER / ০২</div><h2>সাধারণ জিজ্ঞাসা</h2><p>ভূমি উন্নয়ন কর সম্পর্কে সচরাচর জানতে চাওয়া প্রশ্ন।</p></div><div class="faqWrap" id="faqList"></div></div></section>
+<section id="related"><div class="wrap"><div class="sectionHead"><div class="kicker">EXPLORE MORE / ০৩</div><h2>সম্পর্কিত টুল</h2></div><div class="related"><a href="khatian-pro.html"><b>খতিয়ান প্রো</b><span>জমির অংশ, ওয়ারিশ ও মালিকানা হিসাব</span></a><a href="land-unit-converter.html"><b>জমির একক কনভার্টার</b><span>শতাংশ, কাঠা, বিঘা ও একর</span></a><a href="index.html"><b>ভূমি সহায়ক</b><span>বাংলাদেশের ভূমি সেবা ও গাইড</span></a></div></div></section>
+</main>
+<footer><div class="wrap"><div class="foot"><div><b>ভূমি সহায়ক</b><div>বাংলাদেশের জমি-সংক্রান্ত তথ্য, সহজ বাংলায়।</div></div><a href="https://ldtax.gov.bd/" target="_blank" rel="noopener">সরকারি ভূমি উন্নয়ন কর পোর্টাল ↗</a></div><div class="disclaimer">গুরুত্বপূর্ণ: এই ক্যালকুলেটরের কৃষি-সংক্রান্ত নিয়মটি প্রদর্শিত সরকারি/প্রকাশিত তথ্যের ভিত্তিতে একটি প্রাথমিক হিসাব। অকৃষি জমির বর্তমান হার, মৌজা-শ্রেণি, বিশেষ এলাকা ও সরকারি প্রজ্ঞাপন যাচাই না করে নির্দিষ্ট টাকা দেখানো হয় না। চূড়ান্ত দাবির জন্য সরকারি পোর্টাল বা ভূমি অফিসের হিসাবই অনুসরণ করুন। এটি সরকারি ওয়েবসাইট নয়।</div></div></footer>
+<div id="toast"></div>
+<script>
+(function(){
+const intro=document.getElementById('taxIntro');
+let introClosed=false;
+document.body.classList.add('intro-active');
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+window.scrollTo(0,0);
+window.addEventListener('load',()=>window.scrollTo(0,0),{once:true});
+function closeIntro(){
+ if(introClosed)return;
+ introClosed=true;
+ if(intro)intro.classList.add('done');
+ document.body.classList.remove('intro-active');
+ document.body.classList.add('intro-finished');
+ window.setTimeout(()=>window.scrollTo(0,0),30);
+   window.setTimeout(()=>window.scrollTo(0,0),800);
+}
+const skip=document.getElementById('skipIntro');if(skip)skip.addEventListener('click',closeIntro);
+window.setTimeout(closeIntro,3200);
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let kind='agri',last=null;
+const bn=n=>Number(n).toLocaleString('bn-BD',{maximumFractionDigits:2});
+const money=n=>'৳ '+Number(n).toLocaleString('bn-BD',{maximumFractionDigits:2});
+function decimals(q,u){return q*({decimal:1,acre:100,bigha:33,katha:1.65}[u]||1)}
+function setKind(k){kind=k;$$('[data-kind]').forEach(b=>b.classList.toggle('selected',b.dataset.kind===k));$('#nonAgriFields').hidden=k==='agri';$('#familyField').hidden=k!=='agri';$('#specialField').hidden=k!=='agri';$('#result').hidden=true;$('#empty').hidden=false}
+$$('[data-kind]').forEach(b=>b.addEventListener('click',()=>setKind(b.dataset.kind)));
+
+function calculate(){
+ const q=Number($('#qty').value),u=$('#unit').value;
+ if(!Number.isFinite(q)||q<=0){toast('জমির সঠিক পরিমাণ লিখুন');$('#qty').focus();return}
+ const d=decimals(q,u);
+ if(!Number.isFinite(d)||d<=0){toast('পরিমাপের একক ও পরিমাণ যাচাই করুন');return}
+ let out={},kindName='';
+ if(kind==='agri'){
+  const total=Number($('#family').value);
+  const special=$('#special').checked;
+  if(!Number.isFinite(total)||total<0){toast('পরিবারের মোট কৃষিজমির পরিমাণ সঠিকভাবে লিখুন');$('#family').focus();return}
+  if(special){
+   out={value:d*2,rule:'বাণিজ্যিক / বিশেষ কৃষি ব্যবহার',detail:'প্রতি শতাংশে বছরে ২ টাকা',note:'বিশেষ কৃষি ব্যবহারের ক্ষেত্রে প্রযোজ্য সরকারি শ্রেণি ও হোল্ডিংয়ের দাবি ভূমি অফিস/সরকারি পোর্টালে মিলিয়ে নিন।'};
+  }else if(total<=825){
+   out={value:10,rule:'২৫ বিঘা (৮.২৫ একর) পর্যন্ত কৃষিজমি',detail:'যোগ্য ব্যক্তি/পরিবারের কৃষিজমিতে ভূমি উন্নয়ন কর মওকুফ। প্রতি খতিয়ানে বছরে ১০ টাকা দাখিলা/রেকর্ড সংরক্ষণ ফি প্রযোজ্য হতে পারে।',note:'মওকুফের শর্ত পূরণ হয়েছে কি না এবং প্রতি খতিয়ানের ১০ টাকা ফি সরকারি পোর্টালে যাচাই করুন।'};
+  }else{
+   out={value:d*2,rule:'২৫ বিঘার বেশি মোট কৃষিজমি',detail:'সম্পূর্ণ জমির প্রতি শতাংশে বছরে ২ টাকা',note:'২৫ বিঘার বেশি হলে সম্পূর্ণ কৃষিজমির ওপর হার প্রযোজ্য। মোট জমি ও মালিকানার তথ্য সরকারি রেকর্ডে যাচাই করুন।'};
+  }
+  kindName='কৃষি জমি';
+ }else{
+  const use=$('#use').value,step=$('#rateStep').value;
+  const rates={
+   A:{commercial:300,industrial:150,residential:60},
+   B:{commercial:250,industrial:150,residential:50},
+   C:{commercial:200,industrial:125,residential:40},
+   D:{commercial:100,industrial:75,residential:20},
+   E:{commercial:60,industrial:40,residential:15},
+   F:{commercial:40,industrial:30,residential:10}
+  };
+  const rate=rates[step]&&rates[step][use];
+  if(!rate){toast('জমির ব্যবহার ও এলাকার ধাপ নির্বাচন করুন');return}
+  const stepLabel=$('#rateStep').selectedOptions[0].textContent;
+  const useLabel=$('#use').selectedOptions[0].textContent;
+  out={value:d*rate,rule:'অকৃষি জমি — '+useLabel,detail:'প্রতি শতাংশে বছরে '+money(rate)+' × '+bn(d)+' শতাংশ',note:'এই হিসাব গেজেটের ধাপ ও ব্যবহারভিত্তিক হার ধরে করা হয়েছে। আপনার মৌজার সঠিক ধাপ এবং সর্বশেষ কার্যকর হার সরকারি ভূমি উন্নয়ন কর পোর্টালে নিশ্চিত করুন।'};
+  kindName='অকৃষি জমি';
+  out.stepLabel=stepLabel;out.useLabel=useLabel;out.rate=rate;
+ }
+ $('#empty').hidden=true;$('#result').hidden=false;
+ $('#amount').textContent=money(out.value);
+ $('#hint').textContent='আনুমানিক বার্ষিক হিসাব • চূড়ান্ত দাবির জন্য সরকারি পোর্টাল যাচাই করুন';
+ const rows=[];
+ rows.push(`<div class="breakrow"><span>জমির শ্রেণি</span><b>${kindName}</b></div>`);
+ rows.push(`<div class="breakrow"><span>জমির পরিমাণ</span><b>${bn(d)} শতাংশ</b></div>`);
+ rows.push(`<div class="breakrow"><span>হিসাবের ভিত্তি</span><b>${out.rule}</b></div>`);
+ rows.push(`<div class="breakrow"><span>প্রযোজ্য নিয়ম</span><b>${out.detail}</b></div>`);
+ if(out.stepLabel)rows.push(`<div class="breakrow"><span>এলাকার ধাপ</span><b>${out.stepLabel}</b></div>`);
+ $('#breakdown').innerHTML=rows.join('');
+ $('#notice').textContent=out.note;
+ last={kind:kindName,d,amount:out.value,rule:out.rule,note:out.note};
+}
+function toast(t){$('#toast').textContent=t;$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),2400)}
+$('#calculate').addEventListener('click',calculate);
+$('#reset').addEventListener('click',()=>{$('#qty').value=10;$('#family').value=10;$('#unit').value='decimal';$('#special').checked=false;$('#use').value='commercial';$('#rateStep').value='A';setKind('agri');toast('ফর্ম রিসেট হয়েছে')});
+$('#print').addEventListener('click',()=>{if(!last)return;const w=window.open('','_blank');if(!w){toast('প্রিন্ট পপ-আপ অনুমোদন করুন');return}w.document.write(`<html lang="bn"><meta charset="utf-8"><title>খাজনা হিসাব</title><style>body{font-family:Arial,sans-serif;padding:35px;color:#14243a}h1{color:#102b4b}p{line-height:1.8}.amt{font-size:28px;color:#9b7129;font-weight:bold}</style><h1>ভূমি সহায়ক — খাজনা হিসাব</h1><p>জমির শ্রেণি: ${last.kind}</p><p>জমির পরিমাণ: ${bn(last.d)} শতাংশ</p><p class="amt">${typeof last.amount==='number'?money(last.amount):last.amount}</p><p>${last.note||last.rule||''}</p><p>এটি প্রাথমিক হিসাব; চূড়ান্ত দাবির জন্য সরকারি পোর্টাল যাচাই করুন।</p></html>`);w.document.close();w.print()});
+const faqs=[
+['কৃষি জমিতে কি খাজনা দিতে হয়?','ব্যক্তি/পরিবারের মোট কৃষিজমি ২৫ বিঘা (৮.২৫ একর) পর্যন্ত হলে শর্তসাপেক্ষে ভূমি উন্নয়ন কর মওকুফ। তবে প্রতি খতিয়ানে বছরে ১০ টাকা দাখিলা/রেকর্ড সংরক্ষণ ফি ধার্য আছে।'],
+['২৫ বিঘার বেশি কৃষিজমি হলে কী হবে?','ভূমি মন্ত্রণালয়ের ৩০ জুন ২০১৫ তারিখের প্রজ্ঞাপন অনুযায়ী ব্যক্তি/পরিবারের মোট কৃষিজমি ৮.২৫ একরের (২৫ বিঘা) বেশি হলে সম্পূর্ণ কৃষিজমির ওপর প্রতি শতাংশে বছরে ২ টাকা হারে ভূমি উন্নয়ন কর প্রযোজ্য। মালিকানা, পরিবার ও জমির শ্রেণি অনুযায়ী সরকারি রেকর্ডে নিশ্চিত করুন।'],
+['চা, কফি, রাবার বা ফলের বাগানের ক্ষেত্রে কী নিয়ম?','এ ধরনের বিশেষ কৃষি ব্যবহারের জমি সাধারণ কৃষিজমির মওকুফের নিয়ম থেকে আলাদা হতে পারে। সঠিক হার ও শ্রেণিবিন্যাস ভূমি অফিস বা সরকারি পোর্টালে যাচাই করতে হবে।'],
+['বাণিজ্যিক জমির খাজনা কীভাবে নির্ধারিত হয়?','বাণিজ্যিক জমির কর নির্ধারণে জমির ব্যবহার, মৌজা, স্থানীয় শ্রেণি ও কার্যকর সরকারি প্রজ্ঞাপন বিবেচ্য। শুধু ইউনিয়ন, পৌরসভা বা সিটি কর্পোরেশন নির্বাচন করে নির্ভুল হার জানা যায় না।'],
+['শিল্প জমির খাজনা কি বাণিজ্যিক জমির সমান?','সব ক্ষেত্রে এক নয়। শিল্প ও বাণিজ্যিক ব্যবহার আলাদা শ্রেণি হিসেবে বিবেচিত হতে পারে। খতিয়ান/রেকর্ডে জমির শ্রেণি এবং কার্যকর হার যাচাই করুন।'],
+['আবাসিক জমির খাজনা কীভাবে হিসাব হয়?','আবাসিক বা অন্যান্য ব্যবহারভিত্তিক হার স্থানীয় এলাকা ও সরকারি শ্রেণিবিন্যাস অনুযায়ী নির্ধারিত হয়। সরকারি পোর্টালে মৌজা নির্বাচন করে হিসাব মিলিয়ে নিন।'],
+['ইউনিয়ন, পৌরসভা ও সিটি কর্পোরেশনে কি একই হার?','অবশ্যই একই নয়। স্থানীয় এলাকা, মৌজা এবং জমির শ্রেণির ভিত্তিতে হার ভিন্ন হতে পারে।'],
+['জমির পরিমাণ কীভাবে শতাংশে রূপান্তর করব?','এই ক্যালকুলেটরে ১ একর = ১০০ শতাংশ, ১ বিঘা = প্রচলিত ৩৩ শতাংশ এবং ১ কাঠা = প্রচলিত ১.৬৫ শতাংশ ধরে রূপান্তর করা হয়েছে। এলাকাভেদে প্রচলিত মাপ ভিন্ন হতে পারে।'],
+['অনলাইনে খাজনা কীভাবে পরিশোধ করব?','সরকারি ভূমি উন্নয়ন কর পোর্টালে নিবন্ধন/লগইন করে হোল্ডিং যুক্ত করুন, দাবি যাচাই করুন এবং অনুমোদিত পেমেন্ট পদ্ধতিতে পরিশোধ করুন।'],
+['দাখিলা কী?','ভূমি উন্নয়ন কর পরিশোধের পর সরকারি সিস্টেমে তৈরি হওয়া রসিদ বা প্রমাণপত্রই দাখিলা। এটি সংরক্ষণ করুন।'],
+['খাজনা না দিলে কী হতে পারে?','বকেয়া তৈরি হতে পারে এবং আইন অনুযায়ী আদায়ের প্রক্রিয়া শুরু হতে পারে। বকেয়া বা জটিলতা থাকলে সংশ্লিষ্ট ভূমি অফিসে যোগাযোগ করুন।'],
+['যৌথ মালিকানার জমির খাজনা কীভাবে দেব?','যৌথ মালিকানা, হোল্ডিং এবং অংশ অনুযায়ী রেকর্ড হালনাগাদ করে সরকারি পোর্টালের নির্দেশনা অনুসরণ করুন। প্রয়োজনে নামজারি/জমাভাগের তথ্য সংশোধন করুন।'],
+['খতিয়ান বা হোল্ডিং নম্বর কোথায় পাব?','খতিয়ান নম্বর ভূমি রেকর্ডে থাকে; হোল্ডিং নম্বর ভূমি উন্নয়ন কর ব্যবস্থায় সংশ্লিষ্ট জমির কর-হিসাব শনাক্ত করতে ব্যবহৃত হয়। দুটো এক জিনিস নয়।'],
+['এই ক্যালকুলেটরের ফল কি সরকারি চূড়ান্ত দাবি?','না। এটি তথ্যভিত্তিক প্রাথমিক সহায়ক। বিশেষ করে অকৃষি জমির ক্ষেত্রে সর্বশেষ সরকারি হার ও মৌজা-শ্রেণি যাচাই না করে নির্দিষ্ট কর দেখানো হয় না।']
+];
+$('#faqList').innerHTML=faqs.map((f,i)=>`<div class="faq ${i===0?'open':''}"><button type="button" aria-expanded="${i===0}"><span>${f[0]}</span><span>⌄</span></button><div class="answer"><div><p>${f[1]}</p></div></div></div>`).join('');
+$$('.faq button').forEach(b=>b.addEventListener('click',()=>{const p=b.parentElement,open=p.classList.toggle('open');b.setAttribute('aria-expanded',open)}));
+// lightweight animated point mesh, paused offscreen
+const c=$('#network'),ctx=c.getContext('2d');let pts=[],ww=0,hh=0,raf=0,active=true;
+function resize(){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);ww=r.width;hh=r.height;c.width=ww*d;c.height=hh*d;ctx.setTransform(d,0,0,d,0,0);pts=Array.from({length:Math.min(48,Math.round(ww*hh/14000))},()=>({x:Math.random()*ww,y:Math.random()*hh,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25}))}
+function frame(){if(!active||document.hidden)return;ctx.clearRect(0,0,ww,hh);pts.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>ww)p.vx*=-1;if(p.y<0||p.y>hh)p.vy*=-1;for(let j=i+1;j<pts.length;j++){let b=pts[j],dx=p.x-b.x,dy=p.y-b.y,dist=Math.hypot(dx,dy);if(dist<105){ctx.strokeStyle=`rgba(232,192,104,${(1-dist/105)*.23})`;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}ctx.fillStyle='rgba(232,192,104,.65)';ctx.beginPath();ctx.arc(p.x,p.y,1.3,0,Math.PI*2);ctx.fill()});raf=requestAnimationFrame(frame)}
+resize();frame();addEventListener('resize',resize);document.addEventListener('visibilitychange',()=>{if(!document.hidden){active=true;frame()}else{active=false;cancelAnimationFrame(raf)}});
+})();
+</script>
+</body></html>
