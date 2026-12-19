@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>দলিল তল্লাশি: কীভাবে করবেন ও ফি কত — ভূমি সহায়ক</title>
+<meta name="claude:search" content="বাংলাদেশে সাব-রেজিস্ট্রি অফিসে দলিল তল্লাশির বাংলা গাইড। সূচিবহি থেকে পুরনো দলিল খোঁজার ধাপ, ৩৬ নম্বর ফরম, তল্লাশ ও পরিদর্শন ফি এবং দায়মুক্ত সনদ (এনইসি) পাওয়ার নিয়ম আছে। নেভি ও সবুজ রঙের সরকারি-পোর্টাল ধাঁচের পেজ। deed search, sub-registry office নামে চেনা।">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f3f6fa;--surface:#fff;--ink:#12223a;--muted:#5a6b82;--line:#dbe3ee;--navy:#0f2a4a;--navy2:#17406f;--green:#0d7a4e;--green-soft:#e2f4ec;--blue-soft:#e6eef9;--gold:#d99a00;--gold-soft:#fff3d6;--shadow:0 1px 2px rgba(15,42,74,.06),0 8px 24px rgba(15,42,74,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--surface:#131d30;--ink:#e6edf7;--muted:#9db0c9;--line:#25344d;--navy:#0a1424;--navy2:#1b3a63;--green:#3fc48c;--green-soft:#12301f;--blue-soft:#172a47;--gold:#f2b632;--gold-soft:#2c2410;--shadow:0 8px 24px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1220;--surface:#131d30;--ink:#e6edf7;--muted:#9db0c9;--line:#25344d;--navy:#0a1424;--navy2:#1b3a63;--green:#3fc48c;--green-soft:#12301f;--blue-soft:#172a47;--gold:#f2b632;--gold-soft:#2c2410;--shadow:0 8px 24px rgba(0,0,0,.35);color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;font-size:17.5px;line-height:1.75;-webkit-text-size-adjust:100%;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px;position:relative;z-index:2}
+h1,h2,h3{margin:0;line-height:1.35;font-weight:700}
+
+/* =========================================
+   INTRO OVERLAY (3.8s Geometric Animation)
+   ========================================= */
+#intro-overlay{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:radial-gradient(circle at center, #17406f 0%, #0f2a4a 55%, #071426 100%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  overflow:hidden;
+  transition:opacity 0.7s ease, visibility 0.7s ease;
+}
+#intro-overlay.fade-out{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+#intro-geo-canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  opacity:0.65;
+  pointer-events:none;
+}
+.intro-stage{
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+/* Geometric Balam Book & Magnifier SVG */
+.balam-scene{
+  width:240px;
+  height:180px;
+  position:relative;
+  margin-bottom:18px;
+}
+.balam-svg{
+  width:100%;
+  height:100%;
+  overflow:visible;
+}
+.geo-ring{
+  transform-origin:120px 90px;
+  animation:spinSlow 10s linear infinite;
+}
+.geo-ring-rev{
+  transform-origin:120px 90px;
+  animation:spinRev 7s linear infinite;
+}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes spinRev{to{transform:rotate(-360deg)}}
+
+.book-page-flip{
+  transform-origin:120px 100px;
+  animation:pageFlip 1.4s ease-in-out infinite;
+}
+.book-page-flip.p2{animation-delay:0.45s}
+.book-page-flip.p3{animation-delay:0.9s}
+@keyframes pageFlip{
+  0%{transform:scaleX(1);opacity:0.95}
+  45%{transform:scaleX(0.05);opacity:0.6}
+  55%{transform:scaleX(-0.05);opacity:0.6}
+  100%{transform:scaleX(-1);opacity:0}
+}
+
+.scan-beam{
+  animation:scanMove 1.6s ease-in-out infinite alternate;
+}
+@keyframes scanMove{
+  0%{transform:translateY(-22px);opacity:0.25}
+  50%{opacity:0.95}
+  100%{transform:translateY(22px);opacity:0.25}
+}
+
+.magnifier-group{
+  transform-origin:120px 95px;
+  animation:magSearch 2.4s ease-in-out infinite;
+}
+@keyframes magSearch{
+  0%{transform:translate(-34px,-16px) rotate(-10deg)}
+  25%{transform:translate(26px,-10px) rotate(8deg)}
+  50%{transform:translate(18px,14px) rotate(-5deg)}
+  75%{transform:translate(-24px,12px) rotate(6deg)}
+  100%{transform:translate(-34px,-16px) rotate(-10deg)}
+}
+
+.intro-badge{
+  font-size:13px;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  color:#f2b632;
+  border:1px solid rgba(242,182,50,0.45);
+  background:rgba(242,182,50,0.1);
+  padding:4px 14px;
+  border-radius:999px;
+  margin-bottom:10px;
+  animation:fadeUp 0.6s ease both;
+}
+.intro-title{
+  font-size:clamp(26px,5vw,38px);
+  font-weight:700;
+  color:#fff;
+  text-shadow:0 4px 20px rgba(0,0,0,0.4);
+  animation:fadeUp 0.7s 0.15s ease both;
+}
+.intro-sub{
+  font-size:16px;
+  color:#dbe3ee;
+  margin-top:6px;
+  animation:fadeUp 0.7s 0.3s ease both;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.intro-progress-wrap{
+  width:220px;
+  height:4px;
+  background:rgba(255,255,255,0.15);
+  border-radius:999px;
+  overflow:hidden;
+  margin-top:20px;
+}
+.intro-progress-bar{
+  width:0%;
+  height:100%;
+  background:linear-gradient(90deg,#d99a00,#f2b632,#fff3d6);
+  border-radius:999px;
+  animation:loadBar 3.6s linear forwards;
+}
+@keyframes loadBar{to{width:100%}}
+
+.skip-intro-btn{
+  position:absolute;
+  top:max(18px,env(safe-area-inset-top,18px));
+  right:18px;
+  z-index:5;
+  background:rgba(255,255,255,0.1);
+  color:#f2b632;
+  border:1px solid rgba(242,182,50,0.45);
+  padding:6px 14px;
+  border-radius:999px;
+  font:inherit;
+  font-size:14px;
+  cursor:pointer;
+  transition:background .2s,transform .2s;
+}
+.skip-intro-btn:hover{background:rgba(242,182,50,0.2);transform:scale(1.04)}
+
+/* =========================================
+   MAIN PAGE GEOMETRIC BACKGROUND
+   ========================================= */
+#main-geo-canvas{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:0;
+  opacity:0.20;
+}
+main.wrap{position:relative;z-index:1}
+
+/* Moving gold geometric border & hero canvas */
+.top{position:sticky;top:0;z-index:20;background:rgba(15,42,74,0.96);backdrop-filter:blur(8px);color:#fff;padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid rgba(217,154,0,0.35)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:21}
+.bar{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
+.bar a{padding:8px 12px;border-radius:8px;font-size:16px}
+.bar a:hover{background:rgba(255,255,255,.12)}
+.bar b{font-size:18px;color:#fff}
+
+.hero{
+  position:relative;
+  background:linear-gradient(135deg,var(--navy),var(--navy2));
+  color:#fff;
+  padding:38px 0 68px;
+  overflow:hidden;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:auto 0 0 0;
+  height:3px;
+  background:linear-gradient(90deg,transparent,#d99a00,#f2b632,#d99a00,transparent);
+  background-size:200% 100%;
+  animation:shimmerGold 4s linear infinite;
+}
+@keyframes shimmerGold{
+  0%{background-position:200% 0}
+  100%{background-position:-200% 0}
+}
+.hero-geo-shapes{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:1;
+}
+.geo-float{
+  position:absolute;
+  border:1.5px solid rgba(242,182,50,0.32);
+  pointer-events:none;
+}
+.gf1{width:140px;height:140px;top:-30px;right:8%;transform:rotate(25deg);animation:floatRotate1 16s linear infinite}
+.gf2{width:90px;height:90px;bottom:14px;right:22%;border-radius:50%;border-style:dashed;border-color:rgba(242,182,50,0.4);animation:floatRotate2 12s linear infinite}
+.gf3{width:64px;height:64px;top:24px;left:4%;transform:rotate(45deg);border-color:rgba(255,255,255,0.18);animation:floatBob 7s ease-in-out infinite}
+.gf4{width:110px;height:110px;bottom:-45px;left:18%;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);background:rgba(217,154,0,0.08);border:none;animation:floatRotate1 20s linear infinite reverse}
+@keyframes floatRotate1{
+  0%{transform:rotate(0deg) translateY(0)}
+  50%{transform:rotate(180deg) translateY(-10px)}
+  100%{transform:rotate(360deg) translateY(0)}
+}
+@keyframes floatRotate2{
+  0%{transform:rotate(360deg) scale(1)}
+  50%{transform:rotate(180deg) scale(1.08)}
+  100%{transform:rotate(0deg) scale(1)}
+}
+@keyframes floatBob{
+  0%,100%{transform:rotate(45deg) translateY(0)}
+  50%{transform:rotate(65deg) translateY(-12px)}
+}
+
+.hero h1{font-size:clamp(28px,5.4vw,42px);color:#fff;text-shadow:0 2px 12px rgba(0,0,0,0.28);letter-spacing:-0.2px}
+.hero p{margin:12px 0 0;color:rgba(255,255,255,0.95);font-size:18px;max-width:36em;text-shadow:0 1px 6px rgba(0,0,0,0.22)}
+
+.sum{margin-top:-40px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:18px;box-shadow:var(--shadow);padding:20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;text-align:center;position:relative;z-index:3}
+.sum div{border-radius:12px;padding:12px 6px;background:var(--blue-soft);transition:transform .25s ease,box-shadow .25s ease}
+.sum div:hover{transform:translateY(-3px);box-shadow:0 6px 16px rgba(15,42,74,0.1)}
+.sum small{display:block;color:var(--muted);font-size:14px;line-height:1.4}
+.sum strong{display:block;font-size:26px;line-height:1.3}
+.sum .tot{background:var(--green-soft);color:var(--green)}
+
+h2{font-size:25px;margin:40px 0 8px;color:var(--navy);letter-spacing:-0.1px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h2{color:#f0f5fc}}
+:root[data-theme="dark"] h2{color:#f0f5fc}
+h2::after{content:"";display:block;width:56px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--navy2));margin-top:8px}
+.sub{color:#2f425c;margin:8px 0 18px;font-weight:500}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sub{color:#c5d4e8}}
+:root[data-theme="dark"] .sub{color:#c5d4e8}
+
+/* Scroll reveal animation for geometric cards */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{position:relative;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--navy2);border-radius:14px;padding:16px 18px 16px 64px;margin-bottom:14px;counter-increment:s;box-shadow:0 2px 10px rgba(15,42,74,0.06);transition:transform .25s ease,border-left-color .25s ease,box-shadow .25s ease}
+.steps li:hover{transform:translateX(4px);border-left-color:var(--gold);box-shadow:var(--shadow)}
+.steps li::before{content:counter(s,bengali);position:absolute;left:14px;top:14px;width:36px;height:36px;border-radius:50%;background:var(--navy2);color:#fff;display:grid;place-items:center;font-weight:700;transition:background .25s ease}
+.steps li:hover::before{background:var(--gold);color:#0f2a4a}
+.steps b{display:block;font-size:18px;color:var(--ink);margin-bottom:3px}
+.steps span.t{display:block;color:#33465f;font-size:16.5px;line-height:1.65}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .steps span.t{color:#bfd0e6}}
+:root[data-theme="dark"] .steps span.t{color:#bfd0e6}
+.fee{display:inline-block;margin-top:6px;font-size:14px;font-weight:600;padding:0 10px;border-radius:999px;background:var(--gold-soft);color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.fee.free{background:var(--green-soft);color:var(--green);border-color:transparent}
+.tbl{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.tbl th,.tbl td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line)}
+.tbl td:last-child,.tbl th:last-child{text-align:right;white-space:nowrap}
+.tbl tr:last-child td{border:0;background:var(--green-soft);color:var(--green);font-weight:700}
+.tbl th{background:var(--blue-soft)}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between}
+.stp{display:flex;align-items:center;gap:10px}
+.stp button{width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--blue-soft);color:var(--ink);font:inherit;font-size:22px;cursor:pointer}
+.stp output{min-width:2ch;text-align:center;font-size:22px;font-weight:700}
+.calc .res{font-size:20px;font-weight:700;color:var(--green)}
+.docs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.docs li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 46px;position:relative;box-shadow:0 2px 8px rgba(15,42,74,0.05);color:var(--ink);font-weight:500;transition:transform .2s ease,border-color .2s ease}
+.docs li:hover{transform:translateY(-2px);border-color:var(--gold)}
+.docs li::before{content:"✓";position:absolute;left:14px;top:10px;color:var(--green);font-weight:700}
+.note{background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-left:5px solid var(--gold);border-radius:12px;padding:14px 18px;margin:14px 0;color:var(--ink);box-shadow:0 2px 8px rgba(217,154,0,0.08)}
+.note b{display:block}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0}
+.cta a{padding:12px 22px;border-radius:10px;font-weight:600;background:var(--green);color:#fff;transition:filter .2s,transform .2s}
+.cta a.alt{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.cta a:hover{filter:brightness(1.1);transform:translateY(-2px)}
+footer{margin-top:30px;padding:20px 0 34px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
+@counter-style bengali{system:numeric;symbols:"০" "১" "২" "৩" "৪" "৫" "৬" "৭" "৮" "৯"}
+@media (max-width:600px){.sum{grid-template-columns:1fr}.docs{grid-template-columns:1fr}.sum strong{font-size:24px}}
+@media print{.top,body::before,.cta,.calc,#intro-overlay,#main-geo-canvas,.hero-geo-shapes{display:none!important}}
+.fld{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.fld label{flex:1 1 150px;font-size:15px;color:var(--muted)}
+.fld input[type=number]{display:block;width:100%;margin-top:4px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.chk{display:flex;align-items:center;gap:8px;margin-top:12px}
+.chk input{width:20px;height:20px;accent-color:var(--green)}
+.cres{margin-top:14px;font-size:20px;font-weight:700;color:var(--green)}
+.cres small{display:block;font-size:14px;font-weight:400;color:var(--muted)}
+.box{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;padding:16px;margin-top:14px;box-shadow:var(--shadow)}
+</style>
+</head>
+<body>
+
+<!-- ========== 3.8s GEOMETRIC INTRO OVERLAY ========== -->
+<div id="intro-overlay" role="dialog" aria-label="দলিল তল্লাশি অ্যানিমেশন">
+  <canvas id="intro-geo-canvas"></canvas>
+  <button class="skip-intro-btn" id="skip-intro" type="button">এড়িয়ে যান ✕</button>
+  <div class="intro-stage">
+    <div class="balam-scene" aria-hidden="true">
+      <svg class="balam-svg" viewBox="0 0 240 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Rotating Geometric Rings -->
+        <g class="geo-ring">
+          <circle cx="120" cy="90" r="78" stroke="rgba(242,182,50,0.28)" stroke-width="1.2" stroke-dasharray="6 8"/>
+          <polygon points="120,8 190,48 190,132 120,172 50,132 50,48" stroke="rgba(242,182,50,0.22)" stroke-width="1"/>
+        </g>
+        <g class="geo-ring-rev">
+          <circle cx="120" cy="90" r="62" stroke="rgba(255,255,255,0.16)" stroke-width="1" stroke-dasharray="2 6"/>
+        </g>
+
+        <!-- Open Balam Book (Geometric) -->
+        <path d="M120 128 L60 116 L60 54 L120 66 Z" fill="#17406f" stroke="#f2b632" stroke-width="2"/>
+        <path d="M120 128 L180 116 L180 54 L120 66 Z" fill="#0f2a4a" stroke="#f2b632" stroke-width="2"/>
+        <!-- Book Spine -->
+        <line x1="120" y1="64" x2="120" y2="132" stroke="#f2b632" stroke-width="3"/>
+
+        <!-- Static Record Lines on Left & Right Pages -->
+        <g stroke="rgba(242,182,50,0.55)" stroke-width="1.8" stroke-linecap="round">
+          <line x1="72" y1="70" x2="108" y2="77"/>
+          <line x1="72" y1="82" x2="108" y2="89"/>
+          <line x1="72" y1="94" x2="102" y2="100"/>
+          <line x1="72" y1="106" x2="106" y2="112"/>
+        </g>
+        <g stroke="rgba(255,255,255,0.45)" stroke-width="1.8" stroke-linecap="round">
+          <line x1="132" y1="77" x2="168" y2="70"/>
+          <line x1="132" y1="89" x2="168" y2="82"/>
+          <line x1="132" y1="100" x2="162" y2="94"/>
+          <line x1="132" y1="112" x2="168" y2="106"/>
+        </g>
+
+        <!-- Flipping Geometric Pages -->
+        <g class="book-page-flip">
+          <path d="M120 126 L174 114 L174 56 L120 67 Z" fill="rgba(217,154,0,0.22)" stroke="#f2b632" stroke-width="1.4"/>
+        </g>
+        <g class="book-page-flip p2">
+          <path d="M120 126 L174 114 L174 56 L120 67 Z" fill="rgba(255,255,255,0.12)" stroke="#f2b632" stroke-width="1"/>
+        </g>
+        <g class="book-page-flip p3">
+          <path d="M120 126 L174 114 L174 56 L120 67 Z" fill="rgba(217,154,0,0.15)" stroke="rgba(242,182,50,0.7)" stroke-width="1"/>
+        </g>
+
+        <!-- Scanning Gold Laser Line -->
+        <line class="scan-beam" x1="62" y1="90" x2="178" y2="90" stroke="#f2b632" stroke-width="2" stroke-dasharray="4 3"/>
+
+        <!-- Moving Magnifying Glass -->
+        <g class="magnifier-group">
+          <circle cx="120" cy="88" r="20" fill="rgba(242,182,50,0.12)" stroke="#f2b632" stroke-width="3.2"/>
+          <circle cx="120" cy="88" r="14" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+          <line x1="134" y1="102" x2="149" y2="117" stroke="#f2b632" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="114" cy="82" r="2.5" fill="rgba(255,255,255,0.65)"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="intro-badge">ভূমি সহায়ক • সাব-রেজিস্ট্রি রেকর্ড</div>
+    <h1 class="intro-title">বালাম বই থেকে দলিল তল্লাশি</h1>
+    <p class="intro-sub">সূচিবহি ও পুরনো দলিলের তথ্য যাচাই হচ্ছে...</p>
+    <div class="intro-progress-wrap">
+      <div class="intro-progress-bar"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Moving Geometric Background Canvas for Main Page -->
+<canvas id="main-geo-canvas" aria-hidden="true"></canvas>
+
+<header class="top">
+  <div class="wrap bar">
+    <a href="index.html">← ভূমি সহায়ক</a>
+    <b>দলিল তল্লাশি</b>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-geo-shapes" aria-hidden="true">
+    <div class="geo-float gf1"></div>
+    <div class="geo-float gf2"></div>
+    <div class="geo-float gf3"></div>
+    <div class="geo-float gf4"></div>
+  </div>
+  <div class="wrap">
+    <h1>দলিল তল্লাশি: কীভাবে করবেন</h1>
+    <p>জমি কেনার আগে বা পুরনো দলিল খুঁজতে সাব-রেজিস্ট্রি অফিসের সূচিবহি ঘেঁটে দেখাই দলিল তল্লাশি। কত ফি, কী কী লাগে, ধাপে ধাপে দেখুন।</p>
+  </div>
+</section>
+
+<main class="wrap">
+<div class="sum reveal" role="group" aria-label="ফি এক নজরে">
+    <div><small>তল্লাশ ফি<br>(প্রতি বছরের জন্য)</small><strong>১০ টাকা</strong></div>
+    <div><small>পরিদর্শন ফি<br>(প্রতিটি দলিলের জন্য)</small><strong>৫ টাকা</strong></div>
+    <div class="tot"><small>তল্লাশ ফি-র সর্বোচ্চ<br>(যত বছরই খুঁজুন)</small><strong>৮০ টাকা</strong></div>
+  </div>
+
+  <h2 id="ki" class="reveal">দলিল তল্লাশি কী</h2>
+  <p class="sub reveal">জমি রেজিস্ট্রি হলে দলিলের তথ্য সাব-রেজিস্ট্রি অফিসের সূচিবহিতে (ইনডেক্স) ওঠে, আর পুরো দলিল নকল হয় বালাম বইয়ে। সূচিবহি ঘেঁটে কোন জমির দলিল কার নামে, কবে, কত নম্বরে রেজিস্ট্রি হয়েছে তা বের করাই তল্লাশি। দলিলের নম্বর না জানলেও মৌজা ও নাম ধরে খোঁজা যায়।</p>
+
+  <h2 id="kokhon" class="reveal">কখন লাগে</h2>
+  <ul class="docs reveal">
+    <li>জমি কেনার আগে। সাব-রেজিস্ট্রি অফিসের নিজস্ব পাতাই বলছে, ক্রেতার উচিত গত ২৫ বছরের হস্তান্তরের তথ্য যাচাই করা।</li>
+    <li>একই জমি আগে অন্য কাউকে বিক্রি বা দান করা হয়েছে কি না দেখতে।</li>
+    <li>দলিলের নম্বর বা সাল হারিয়ে গেলে।</li>
+    <li>খতিয়ান বাবা-দাদার নামে না থাকলে, তাঁদের নামে দলিল আছে কি না দেখতে।</li>
+    <li>ব্যাংক বা আর্থিক প্রতিষ্ঠানের জন্য দায়মুক্ত সনদ (এনইসি) লাগলে।</li>
+  </ul>
+
+  <h2 id="dhap" class="reveal">তল্লাশির ধাপ</h2>
+  <p class="sub reveal">আবেদন সাব-রেজিস্ট্রারের কাছে। সবকিছু অফিসেই করতে হয়।</p>
+  <ol class="steps">
+    <li class="reveal"><b>কোন তথ্য দিয়ে খুঁজবেন, গুছিয়ে নিন</b><span class="t">দলিল নম্বর ও সাল জানা থাকলে সবচেয়ে সহজ। না জানলে মৌজার নাম, দাগ বা খতিয়ান নম্বর, দাতা ও গ্রহীতার নাম আর আনুমানিক সাল লিখে নিন।</span><br><span class="fee free">ফি নেই</span></li>
+    <li class="reveal"><b>সঠিক সাব-রেজিস্ট্রি অফিস বাছুন</b><span class="t">জমি যে উপজেলা বা থানার, সেখানকার সাব-রেজিস্ট্রি অফিস। আগে অন্য অফিসে রেজিস্ট্রি হয়ে থাকলে সেখানেও খুঁজতে হতে পারে।</span><br><span class="fee free">ফি নেই</span></li>
+    <li class="reveal"><b>তল্লাশকারকের সাহায্য নিন</b><span class="t">নিজে সূচিবহি ঘাঁটার অনুমতি সাধারণত থাকে না। সনদপ্রাপ্ত দলিল লেখক বা তল্লাশকারকের মাধ্যমে করাতে হয়। সরকারি ফি-র বাইরে তাঁর পারিশ্রমিক আলাদা, তাই আগে ঠিক করে নিন।</span><br><span class="fee">পারিশ্রমিক আলাদা</span></li>
+    <li class="reveal"><b>৩৬ নম্বর ফরমে আবেদন ও ফি জমা</b><span class="t">তল্লাশ ও পরিদর্শনের জন্য আবেদন এই ফরমে (রেজিস্ট্রেশন বিধিমালা ২০১৪, বিধি ১০৮)। ফি জমা দিয়ে রসিদ রাখুন।</span><br><span class="fee">১০ টাকা প্রতি বছর, সর্বোচ্চ ৮০ টাকা</span></li>
+    <li class="reveal"><b>সূচিবহি থেকে তথ্য টুকে নিন</b><span class="t">দলিল নম্বর, রেজিস্ট্রির সাল, বালাম বইয়ের নম্বর ও পৃষ্ঠা, দাতা-গ্রহীতার নাম এবং মৌজা-দাগ। দরকার হলে বালাম বই পরিদর্শনও করা যায়।</span><br><span class="fee">পরিদর্শন ৫ টাকা প্রতি দলিল</span></li>
+    <li class="reveal"><b>পুরো দলিল লাগলে নকল তুলুন</b><span class="t">তল্লাশিতে পাওয়া নম্বর আর বালামের তথ্য দিয়ে নকলের আবেদন করতে হয়। ধাপগুলো <a href="dolil-uttolon.html" style="text-decoration:underline">দলিল উত্তোলন</a> পেজে আছে।</span><br><span class="fee free">সেখানে আলাদা ফি</span></li>
+  </ol>
+  <p class="sub reveal">তল্লাশির কাজ সাধারণত ১ দিনেই হয়ে যায়, তবে অফিসভেদে ভিড়ে সময় লাগতে পারে।</p>
+
+  <h2 id="nec" class="reveal">দায়মুক্ত সনদ (এনইসি)</h2>
+  <div class="box reveal">ব্যাংক বা আর্থিক প্রতিষ্ঠান থেকে ঋণ নিতে জমির দায়মুক্ত সনদ লাগে। কোনো ব্যক্তি বা মৌজার নামে সূচিবহি তল্লাশ করে সাব-রেজিস্ট্রি অফিস থেকে এটি দেওয়া হয়। তল্লাশ ফি একই: প্রতি বছর ১০ টাকা, সর্বোচ্চ ৮০ টাকা। সময় ১ থেকে ৭ দিন।</div>
+
+  <h2 id="sotorko" class="reveal">জেনে রাখুন</h2>
+  <div class="note reveal"><b>তল্লাশিতে দলিল পাওয়া মানেই মালিকানার প্রমাণ নয়</b>দলিল শুধু হস্তান্তরের রেকর্ড। জমির আসল অবস্থা বুঝতে খতিয়ান, নামজারি, খাজনার দাখিলা ও দখলের সঙ্গে মেলাতে হয়। দেখুন <a href="porcha-tola.html" style="text-decoration:underline">পর্চা বা খতিয়ান তোলা</a>।</div>
+  <div class="note reveal"><b>দালাল এড়ান</b>সরকারি ফি-র জন্য রসিদ চেয়ে নিন। পারিশ্রমিকের অঙ্ক কাজ শুরুর আগে মুখে নয়, পরিষ্কার করে জেনে নিন।</div>
+  <div class="note reveal"><b>অনলাইনে তল্লাশি</b>এই লেখার সময় সরকারি সূত্রে তল্লাশির অনলাইন আবেদন চালুর কোনো নিশ্চিত তথ্য পাইনি। তাই অফিসে যাওয়ার আগে সাব-রেজিস্ট্রি অফিসে বা নিবন্ধন অধিদপ্তরে খোঁজ নিন।</div>
+
+  <div class="cta reveal">
+    <a href="dolil-uttolon.html">দলিল উত্তোলন (নকল)</a>
+    <a class="alt" href="porcha-tola.html">পর্চা বা খতিয়ান তোলা</a>
+    <a class="alt" href="kagojpotro-checklist.html">কাগজপত্র চেকলিস্ট</a>
+  </div>
+<footer>তথ্যসূত্র: সাব-রেজিস্ট্রি অফিসের সিটিজেন চার্টার (জাতীয় তথ্য বাতায়নের উপজেলা সাব-রেজিস্ট্রি অফিসের পাতা), রেজিস্ট্রেশন আইন ১৯০৮ (ধারা ৫৭) ও রেজিস্ট্রেশন বিধিমালা ২০১৪ (বিধি ১০৮) সম্পর্কিত সাব-রেজিস্ট্রি অফিসের পাতা এবং ২৪ আপডেট নিউজের প্রতিবেদন। ফি-র তালিকাটি যে চার্টার পাতা থেকে নেওয়া, সেটি ২০১৮ সালে হালনাগাদ হয়েছিল, তাই অফিসে ফি মিলিয়ে নিন। শেষ মেলানো: ২০ ডিসেম্বর ২০২৬। এই পেজ সাধারণ তথ্যের জন্য, আইনি পরামর্শ নয়।</footer>
+</main>
+
+<script>
+/* 1. Geometric Network Canvas Helper (Navy & Gold moving nodes + lines) */
+function startGeoCanvas(canvasId, nodeCount, lineColor, nodeColor, maxDist) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return null;
+  const ctx = canvas.getContext('2d');
+  let w, h, animId;
+  const nodes = [];
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for (let i = 0; i < nodeCount; i++) {
+    nodes.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.65,
+      vy: (Math.random() - 0.5) * 0.65,
+      r: 2 + Math.random() * 2.5,
+      shape: i % 3 // 0: circle, 1: diamond, 2: square
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      a.x += a.vx;
+      a.y += a.vy;
+      if (a.x < 0 || a.x > w) a.vx *= -1;
+      if (a.y < 0 || a.y > h) a.vy *= -1;
+
+      // Draw connecting lines
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const dx = a.x - b.x;
+        const dy = a.y - b.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < maxDist) {
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = lineColor.replace('ALPHA', ((1 - dist / maxDist) * 0.45).toFixed(3));
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+
+      // Draw geometric node
+      ctx.save();
+      ctx.translate(a.x, a.y);
+      ctx.fillStyle = nodeColor;
+      if (a.shape === 0) {
+        ctx.beginPath();
+        ctx.arc(0, 0, a.r, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (a.shape === 1) {
+        ctx.rotate(Math.PI / 4);
+        ctx.fillRect(-a.r, -a.r, a.r * 2, a.r * 2);
+      } else {
+        ctx.strokeStyle = nodeColor;
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(-a.r * 1.3, -a.r * 1.3, a.r * 2.6, a.r * 2.6);
+      }
+      ctx.restore();
+    }
+    animId = requestAnimationFrame(draw);
+  }
+  draw();
+  return () => cancelAnimationFrame(animId);
+}
+
+/* Start Intro & Main Page Geometric Animations */
+const stopIntroCanvas = startGeoCanvas('intro-geo-canvas', 38, 'rgba(242,182,50,ALPHA)', 'rgba(242,182,50,0.75)', 140);
+startGeoCanvas('main-geo-canvas', 26, 'rgba(217,154,0,ALPHA)', 'rgba(15,42,74,0.18)', 130);
+
+/* 2. Intro Timing (3.8 seconds) & Replay */
+const introOverlay = document.getElementById('intro-overlay');
+const skipBtn = document.getElementById('skip-intro');
+let introTimer;
+
+function hideIntro() {
+  clearTimeout(introTimer);
+  introOverlay.classList.add('fade-out');
+  document.body.style.overflow = '';
+  document.querySelectorAll('.reveal').forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < window.innerHeight + 120) el.classList.add('visible'); });
+}
+
+
+// Initial run on page load
+document.body.style.overflow = 'hidden';
+introTimer = setTimeout(hideIntro, 3800);
+
+skipBtn.addEventListener('click', hideIntro);
+
+/* 3. Scroll Reveal for Main Page Sections */
+const reveals = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach((el) => obs.observe(el));
+  // Safety fallback: ensure all text becomes fully visible shortly after intro
+  setTimeout(() => { reveals.forEach((el) => el.classList.add('visible')); }, 4600);
+} else {
+  reveals.forEach((el) => el.classList.add('visible'));
+}
+</script>
+</body>
+</html>
