@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ভূমি সহায়ক — জমির তথ্য ও টুল, সহজ বাংলায়</title>
+<meta name="claude:search" content="বাংলাদেশের জমি-সংক্রান্ত তথ্যের বাংলা পোর্টাল। নামজারি, পর্চা, খাজনা ও ওয়ারিশ ভাগের গাইড, খতিয়ান প্রো টুল এবং ৬৪ জেলা বাছাই আছে। নেভি ও সবুজ রঙের পেশাদার সরকারি-পোর্টাল ধাঁচের পেজ, ডেস্কটপ ও মোবাইলে চলে। land records, mutation, namjari guide Bangladesh নামে চেনা।">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f3f6fa;--surface:#fff;--ink:#12223a;--muted:#5a6b82;--line:#dbe3ee;
+  --navy:#0f2a4a;--navy2:#17406f;--green:#0d7a4e;--green-soft:#e2f4ec;--blue-soft:#e6eef9;--gold:#d99a00;--on-navy:#fff;
+  --shadow:0 1px 2px rgba(15,42,74,.06),0 8px 24px rgba(15,42,74,.08);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b1220;--surface:#131d30;--ink:#e6edf7;--muted:#9db0c9;--line:#25344d;
+  --navy:#0a1424;--navy2:#1b3a63;--green:#3fc48c;--green-soft:#12301f;--blue-soft:#172a47;--gold:#f2b632;--shadow:0 8px 24px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{
+  --bg:#0b1220;--surface:#131d30;--ink:#e6edf7;--muted:#9db0c9;--line:#25344d;
+  --navy:#0a1424;--navy2:#1b3a63;--green:#3fc48c;--green-soft:#12301f;--blue-soft:#172a47;--gold:#f2b632;--shadow:0 8px 24px rgba(0,0,0,.35);color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;font-size:17px;line-height:1.7;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2,h3{margin:0;line-height:1.3;font-weight:700}
+svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* header */
+.top{position:sticky;top:0;z-index:50;background:var(--navy);color:var(--on-navy);padding-top:env(safe-area-inset-top,0px)}
+.top .bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
+.logo{width:36px;height:36px;border-radius:9px;background:var(--green);display:grid;place-items:center}
+.logo svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2}
+.menu{display:flex;align-items:center;gap:4px}
+.menu a{padding:8px 13px;border-radius:8px;font-size:16px;opacity:.88;transition:background .2s,opacity .2s}
+.menu a:hover{background:rgba(255,255,255,.12);opacity:1}
+.menu a.cta{background:var(--green);opacity:1;font-weight:600;margin-left:8px;color:#fff;transition:transform .2s,filter .2s}
+.menu a.cta:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;width:42px;height:40px;cursor:pointer}
+.burger svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}
+/* hero */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:54px 0 70px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(30px,4.6vw,50px)}
+.hero .lead{margin:14px 0 24px;font-size:18px;opacity:.9;max-width:32em}
+.search{display:flex;background:#fff;border-radius:12px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:560px}
+.search input{flex:1;min-width:0;border:0;background:transparent;font:inherit;padding:10px 14px;color:#12223a;outline:none}
+.search button{font:inherit;font-weight:600;border:0;background:var(--green);color:#fff;padding:0 24px;border-radius:8px;cursor:pointer;transition:filter .2s}
+.search button:hover{filter:brightness(1.12)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;max-width:600px}
+.chips button{font:inherit;font-size:15px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 14px;cursor:pointer;transition:background .2s,transform .2s}
+.chips button:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
+#results{margin-top:14px;max-width:560px}
+#results ul{list-style:none;margin:0;padding:0;background:#fff;color:#12223a;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#results li+li{border-top:1px solid #e3e9f2}
+#results a,#results .s{display:flex;justify-content:space-between;gap:10px;padding:11px 16px}
+#results a:hover{background:#eef4fb}
+#results .tg{font-size:13px;color:#5a6b82;white-space:nowrap}
+#results .empty{background:#fff;color:#12223a;padding:12px 16px;border-radius:12px}
+.art{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:14px;animation:float 6s ease-in-out infinite}
+.art svg{display:block;width:100%;height:auto;border-radius:12px}
+@keyframes float{50%{transform:translateY(-8px)}}
+.rise{animation:rise .7s ease both}.rise.d2{animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* hero art animation */
+.pl{animation:draw 1.1s ease-out backwards;animation-delay:calc(var(--i)*.22s)}
+@keyframes draw{from{stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0}to{stroke-dasharray:1;stroke-dashoffset:0;fill-opacity:1}}
+.lb{animation:pop .5s ease-out backwards;animation-delay:calc(var(--i)*.22s + .9s)}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.gl{opacity:0;animation:scan 10.8s ease-in-out infinite;animation-delay:calc(var(--i)*1.8s + 3.4s)}
+@keyframes scan{0%{opacity:0}5%{opacity:.55}14%{opacity:0}100%{opacity:0}}
+.wv{animation:wave 9s linear infinite}.wv.w2{animation-duration:6s;animation-direction:reverse}
+@keyframes wave{to{transform:translateX(-210px)}}
+.pin{animation:drop 1s cubic-bezier(.3,1.5,.5,1) 2s backwards}
+@keyframes drop{from{opacity:0;transform:translateY(-70px)}to{opacity:1;transform:none}}
+.ring{transform-box:fill-box;transform-origin:center;animation:ping 2.2s ease-out 3s infinite}
+@keyframes ping{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(4.5)}}
+.bd{animation:slide .8s ease-out 2.6s backwards}
+@keyframes slide{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+.ck{animation:draw 0.6s ease-out 3.2s backwards}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;opacity:.45}
+.hero::before{width:340px;height:340px;background:#0d7a4e;left:-80px;top:-100px;animation:drift 14s ease-in-out infinite}
+.hero::after{width:300px;height:300px;background:#2a6bc4;right:-60px;bottom:-120px;animation:drift 18s ease-in-out infinite reverse}
+@keyframes drift{50%{transform:translate(50px,40px)}}
+.hero .wrap{position:relative;z-index:1}
+
+/* luxury geometry */
+body{background-image:linear-gradient(color-mix(in srgb,var(--ink) 4.5%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink) 4.5%,transparent) 1px,transparent 1px);background-size:56px 56px}
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--gold),#fff3c4,var(--gold));transform:scaleX(0);transform-origin:left;z-index:100}
+.geo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.geo .s{fill:none;stroke:var(--gold);stroke-opacity:.4;stroke-width:1.5;transform-box:fill-box;transform-origin:center}
+.s1{animation:spin 50s linear infinite}.s2{animation:spin 70s linear infinite reverse}.s3{animation:drift2 16s ease-in-out infinite}.s4{animation:spin 38s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes drift2{50%{transform:translate(30px,-24px) rotate(25deg)}}
+.rot{transform-box:fill-box;transform-origin:center;animation:spin 60s linear infinite}
+.sw{animation:sweep 6.5s ease-in-out 3s infinite}@keyframes sweep{0%{transform:translateX(0)}60%,100%{transform:translateX(560px)}}
+.dm path{animation:draw 1.3s ease-out 1.2s backwards}
+.art{border-color:rgba(232,192,104,.5);background:rgba(10,20,36,.55)}
+.art svg{transition:transform .25s ease-out;will-change:transform}
+.tick{overflow:hidden;margin-top:34px;border-block:1px solid var(--line);background:var(--surface)}
+.tk{display:flex;width:max-content;animation:mq 34s linear infinite}
+.tk span{padding:10px 26px;font-weight:600;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:26px}
+.tk span::after{content:"";width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+@keyframes mq{to{transform:translateX(-50%)}}.tick:hover .tk{animation-play-state:paused}
+.card,.g{position:relative;overflow:hidden}.card>*,.g>*{position:relative}
+.card::before,.g::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--gold) 22%,transparent),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before,.g:hover::before{opacity:1}
+.card::after{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--gold),var(--green));transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
+.card:hover::after{transform:scaleX(1)}
+.sh h2::after{content:"";display:block;height:3px;width:0;margin-top:8px;border-radius:3px;background:linear-gradient(90deg,var(--gold),transparent);transition:width .9s .25s ease}
+.rv.in h2::after{width:76px}
+.search button{position:relative;overflow:hidden}
+.search button::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);animation:shine 4.5s ease-in-out 2s infinite}
+@keyframes shine{40%,100%{transform:translateX(120%)}}
+.stats .grid{border-top:3px solid var(--gold)}
+.logo{transition:transform .6s}.brand:hover .logo{transform:rotate(180deg)}
+footer{border-top:3px solid var(--gold)}
+/* stats */
+.stats{margin-top:-34px;position:relative;z-index:2}
+.stats .grid{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.stat{padding:20px 12px;text-align:center}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{display:block;font-size:30px;color:var(--green);line-height:1.2}
+.stat span{color:var(--muted);font-size:15px}
+/* sections */
+section{padding:56px 0 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
+.sh h2{font-size:clamp(24px,3.2vw,32px)}
+.sh p{margin:4px 0 0;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);transition:transform .25s,border-color .25s}
+a.card:hover{transform:translateY(-5px);border-color:var(--green)}
+.ic{width:50px;height:50px;border-radius:13px;background:var(--blue-soft);color:var(--navy2);display:grid;place-items:center}
+.card.live .ic{background:var(--green);color:#fff}
+.card h3{font-size:19px}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.badge{align-self:flex-start;font-size:13px;font-weight:600;padding:1px 10px;border-radius:999px;background:var(--green-soft);color:var(--green)}
+.badge.soon{background:var(--blue-soft);color:var(--muted)}
+.card .more{margin-top:auto;padding-top:6px;color:var(--green);font-weight:600}
+/* tabs */
+.tabs{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.tl{display:flex;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--blue-soft)}
+.tl button{flex:1 0 auto;font:inherit;font-weight:600;border:0;background:none;color:var(--muted);padding:15px 22px;cursor:pointer;border-bottom:3px solid transparent;transition:color .2s,background .2s}
+.tl button:hover{color:var(--ink)}
+.tl button[aria-selected="true"]{color:var(--green);background:var(--surface);border-bottom-color:var(--green)}
+.tp{padding:26px;animation:rise .4s ease both}
+.tp[hidden]{display:none}
+.tp h3{font-size:20px;margin-bottom:12px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15.5px}
+.steps li::before{content:counter(s,bengali);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy2);color:#fff;font-weight:700;margin-bottom:8px}
+.tp .note{margin:16px 0 0;color:var(--muted);font-size:15px}
+/* guides */
+.glist{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:border-color .2s,transform .2s}
+.g:hover{border-color:var(--green);transform:translateX(4px)}
+.g b{display:block;font-weight:600}.g span.d{color:var(--muted);font-size:15px}
+.g .badge{margin-left:auto}
+/* jela */
+.jbox{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.jf{padding:28px;display:grid;gap:14px;align-content:start}
+.jf label{font-size:14px;color:var(--muted);display:block;margin-bottom:2px}
+.jf select{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.jf button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:13px;background:var(--green);color:#fff;cursor:pointer;transition:filter .2s}
+.jf button:hover{filter:brightness(1.1)}
+.jr{background:var(--blue-soft);padding:28px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.jr h3{font-size:22px}.jr p{margin:0;color:var(--muted)}
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.trust .card{box-shadow:none}
+/* footer */
+footer{margin-top:64px;background:var(--navy);color:#cdd9ea;padding:44px 0 28px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+footer h4{margin:0 0 10px;color:#fff;font-size:16px}
+footer a{display:block;padding:3px 0;opacity:.85;transition:opacity .2s}footer a:hover{opacity:1;text-decoration:underline}
+footer p{margin:0;font-size:15px}
+.disc{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16);font-size:14.5px}
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
+/* responsive */
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}.art{max-width:460px}
+  .cards,.trust{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}
+  .glist,.jbox{grid-template-columns:1fr}.fg{grid-template-columns:1fr 1fr}
+  .stats .grid{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:700px){
+  .burger{display:block}
+  .menu{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--navy);padding:0 20px;max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s}
+  .menu.open{max-height:340px;padding:10px 20px 18px}
+  .menu a.cta{margin:6px 0 0;text-align:center}
+  .hero{padding:36px 0 56px}.cards,.trust,.steps,.fg{grid-template-columns:1fr}
+  .search button{padding:0 16px}.tp{padding:18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="prog" id="pg"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="i-rule" viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a3 3 0 0 0-5 1.5c0 3 5 1.5 5 4.5a3 3 0 0 1-5 1.5M12 6v1.5M12 16.5V18"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+</defs></svg>
+
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="#"><span class="logo"><svg viewBox="0 0 24 24"><path d="M3 18 9 6l5 9 3-5 4 8z"/></svg></span>ভূমি সহায়ক</a>
+  <button class="burger" id="bg" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="mn"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="menu" id="mn" aria-label="প্রধান মেনু">
+    <a href="#tool">টুল</a><a href="#kaj">ধাপে ধাপে</a><a href="#guide">গাইড</a><a href="#jela">জেলা</a><a href="#trust">নির্ভরযোগ্যতা</a>
+    <a class="cta" href="khatian-pro.html">খতিয়ান প্রো</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="hero"><svg class="geo" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="hg" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern></defs><rect width="1200" height="600" fill="url(#hg)"/><rect class="s s1" x="90" y="70" width="120" height="120"/><polygon class="s s2" points="1020,60 1120,230 920,230"/><polygon class="s s3" points="640,480 700,445 760,480 760,545 700,580 640,545"/><circle class="s s4" cx="1010" cy="470" r="64" stroke-dasharray="4 8"/><path class="s s3" d="M150 430h60l30 52-30 52h-60l-30-52z"/></svg><div class="wrap">
+  <div>
+    <h1 class="rise">জমির কাগজ আর হিসাব, সহজ বাংলায়</h1>
+    <p class="lead rise d2">নামজারি, খতিয়ান, খাজনা ও ওয়ারিশ ভাগের ধাপ এবং হিসাবের টুল এক জায়গায়। লগইন লাগে না, কোনো টাকা লাগে না।</p>
+    <form class="search rise d2" id="sf" role="search">
+      <input id="q" type="search" placeholder="যেমন: নামজারি, খাজনা, ওয়ারিশ" aria-label="খুঁজুন" autocomplete="off">
+      <button type="submit">খুঁজুন</button>
+    </form>
+    <div class="chips" role="group" aria-label="সাধারণ সমস্যা">
+      <button type="button" data-q="নামজারি">নামজারি</button><button type="button" data-q="কেনা">জমি কেনা</button>
+      <button type="button" data-q="ওয়ারিশ">ওয়ারিশ ভাগ</button><button type="button" data-q="খাজনা">খাজনা</button><button type="button" data-q="বিরোধ">দখল ও বিরোধ</button>
+    </div>
+    <div id="results" aria-live="polite"></div>
+  </div>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 420 320">
+      <defs><clipPath id="cp"><rect width="420" height="320" rx="12"/></clipPath>
+      <pattern id="gr" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" stroke-opacity=".07"/></pattern>
+      <linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+      <g clip-path="url(#cp)">
+        <rect width="420" height="320" fill="#0c2240"/><rect width="420" height="320" fill="url(#gr)"/>
+        <g class="rot"><circle cx="210" cy="160" r="150" fill="none" stroke="#e8c068" stroke-opacity=".4" stroke-dasharray="2 9"/><circle cx="210" cy="160" r="118" fill="none" stroke="#fff" stroke-opacity=".12"/><path d="M210 4v26M210 290v26M54 160h26M340 160h26" stroke="#e8c068" stroke-width="2"/></g>
+        <g class="dm" fill="none" stroke="#e8c068" stroke-width="1.5" stroke-linecap="round"><path pathLength="1" d="M24 16H396M24 10v12M396 10v12"/><path pathLength="1" d="M10 28V212M4 28h12M4 212h12"/></g>
+        <g stroke="#e8c068" stroke-width="2" stroke-linejoin="round">
+          <path class="pl" style="--i:0" pathLength="1" d="M24 30h140l-8 96H30z" fill="#3fc48c" fill-opacity=".28"/>
+          <path class="pl" style="--i:1" pathLength="1" d="M164 30h112l10 88-130 8z" fill="#9ad66b" fill-opacity=".25"/>
+          <path class="pl" style="--i:2" pathLength="1" d="M276 30h120v92l-110-4z" fill="#e8c068" fill-opacity=".3"/>
+          <path class="pl" style="--i:3" pathLength="1" d="M30 128h126l-6 82H40z" fill="#6fa8e8" fill-opacity=".25"/>
+          <path class="pl" style="--i:4" pathLength="1" d="M156 128l130-8 14 90-150-4z" fill="#3fc48c" fill-opacity=".38"/>
+          <path class="pl" style="--i:5" pathLength="1" d="M286 120l110 4-8 88-88 2z" fill="#e8a068" fill-opacity=".28"/></g>
+        <g fill="#fff"><path class="gl" style="--i:0" d="M24 30h140l-8 96H30z"/><path class="gl" style="--i:1" d="M164 30h112l10 88-130 8z"/><path class="gl" style="--i:2" d="M276 30h120v92l-110-4z"/><path class="gl" style="--i:5" d="M286 120l110 4-8 88-88 2z"/><path class="gl" style="--i:4" d="M156 128l130-8 14 90-150-4z"/><path class="gl" style="--i:3" d="M30 128h126l-6 82H40z"/></g>
+        <g font-size="15" font-weight="700" fill="#fff" text-anchor="middle">
+          <text class="lb" style="--i:0" x="94" y="84">দাগ ২২৭</text><text class="lb" style="--i:1" x="222" y="82">দাগ ২২৮</text><text class="lb" style="--i:2" x="338" y="82">দাগ ২২৯</text>
+          <text class="lb" style="--i:3" x="92" y="174">দাগ ২৩০</text><text class="lb" style="--i:4" x="222" y="176">দাগ ২৩১</text><text class="lb" style="--i:5" x="342" y="172">দাগ ২৩২</text></g>
+        <g class="pin"><circle class="ring" cx="274" cy="198" r="6" fill="none" stroke="#ff8a7a" stroke-width="2"/>
+          <path d="M274 198c-9-11-14-17-14-24a14 14 0 0 1 28 0c0 7-5 13-14 24z" fill="#e0483b" stroke="#fff" stroke-width="2"/><circle cx="274" cy="174" r="5" fill="#fff"/></g>
+        <g class="bd"><rect x="272" y="254" width="134" height="46" rx="12" fill="#0a1828" stroke="#e8c068" stroke-width="1.5"/><circle cx="296" cy="277" r="10" fill="#0d7a4e"/>
+          <path class="ck" pathLength="1" d="m291 277 4 4 7-8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="312" y="283" font-size="15" font-weight="700" fill="#fff">খতিয়ান ১</text></g>
+        <rect class="sw" x="-130" y="0" width="130" height="320" fill="url(#sw)"/>
+      </g>
+    </svg>
+  </div>
+</div></div>
+
+<div class="wrap stats"><div class="grid" id="st">
+  <div class="stat"><b data-n="64">০</b><span>জেলার পেজ পরিকল্পিত</span></div>
+  <div class="stat"><b data-n="8">০</b><span>বিভাগ</span></div>
+  <div class="stat"><b>০ টাকা</b><span>ব্যবহারের খরচ</span></div>
+  <div class="stat"><b>লগইন নেই</b><span>তথ্য থাকে আপনার ফোনে</span></div>
+</div></div>
+
+<div class="tick" aria-hidden="true"><div class="tk"><span>শতাংশ</span><span>কাঠা</span><span>বিঘা</span><span>একর</span><span>আনা</span><span>গন্ডা</span><span>কড়া</span><span>ক্রান্তি</span><span>দাগ</span><span>খতিয়ান</span><span>মৌজা</span><span>পর্চা</span><span>শতাংশ</span><span>কাঠা</span><span>বিঘা</span><span>একর</span><span>আনা</span><span>গন্ডা</span><span>কড়া</span><span>ক্রান্তি</span><span>দাগ</span><span>খতিয়ান</span><span>মৌজা</span><span>পর্চা</span></div></div>
+
+<section id="tool"><div class="wrap">
+  <div class="sh rv"><div><h2>হিসাবের টুল</h2><p>ফোন বা কম্পিউটারে সরাসরি চলে</p></div></div>
+  <div class="cards">
+    <a class="card live rv" href="khatian-pro.html"><div class="ic"><svg class="i"><use href="#i-users"/></svg></div><span class="badge">চালু</span><h3>খতিয়ান প্রো</h3><p>ওয়ারিশ ভাগ, বিক্রয়, ক্রয় ও সমন্বয়ের হিসাব। ভুল থাকলে সেই ঘর দেখিয়ে দেয়।</p><span class="more">টুলটি খুলুন</span></a>
+    <div class="card rv"><div class="ic"><svg class="i"><use href="#i-rule"/></svg></div><span class="badge soon">আসছে</span><h3>জমির একক কনভার্টার</h3><p>শতাংশ, কাঠা, বিঘা, একর ও আনা-গন্ডার রূপান্তর।</p></div>
+    <div class="card rv"><div class="ic"><svg class="i"><use href="#i-coin"/></svg></div><span class="badge soon">আসছে</span><h3>খাজনা হিসাব</h3><p>বর্তমান হারে খাজনা ও বকেয়ার হিসাব, সূত্রসহ।</p></div>
+    <div class="card rv"><div class="ic"><svg class="i"><use href="#i-check"/></svg></div><span class="badge soon">আসছে</span><h3>কাগজপত্র চেকলিস্ট</h3><p>নামজারি, বিক্রয়, হেবা ও বণ্টনের কাগজের তালিকা।</p></div>
+    <div class="card rv"><div class="ic"><svg class="i"><use href="#i-doc"/></svg></div><span class="badge soon">আসছে</span><h3>ওয়ারিশ শেয়ার</h3><p>ধর্মভেদে উত্তরাধিকার অংশের হিসাব।</p></div>
+    <div class="card rv"><div class="ic"><svg class="i"><use href="#i-compass"/></svg></div><span class="badge soon">আসছে</span><h3>সমস্যা বাছাই</h3><p>কয়েকটি প্রশ্নের উত্তরে সঠিক গাইডে পৌঁছান।</p></div>
+  </div>
+</div></section>
+
+<section id="kaj"><div class="wrap">
+  <div class="sh rv"><div><h2>আপনার কাজ বাছুন</h2><p>সাধারণ ধাপগুলো এক নজরে</p></div></div>
+  <div class="tabs rv">
+    <div class="tl" role="tablist" id="tl">
+      <button role="tab" aria-selected="true" data-t="0">নামজারি</button><button role="tab" aria-selected="false" data-t="1">জমি কেনা</button>
+      <button role="tab" aria-selected="false" data-t="2">ওয়ারিশ ভাগ</button><button role="tab" aria-selected="false" data-t="3">দখল ও বিরোধ</button>
+    </div>
+    <div class="tp" role="tabpanel"><h3>নামজারি করানোর সাধারণ ধাপ</h3><ol class="steps"><li>দলিল, খতিয়ান ও খাজনার রশিদসহ কাগজ গুছিয়ে নিন</li><li>সরকারি অনলাইন পোর্টালে বা ভূমি অফিসে আবেদন করুন</li><li>নোটিশ ও শুনানির তারিখে হাজির থাকুন</li><li>অনুমোদনের পর নতুন খতিয়ান সংগ্রহ করুন</li></ol><p class="note">ফি ও সময় বদলাতে পারে। আবেদনের আগে সরকারি সূত্রে মিলিয়ে নিন।</p></div>
+    <div class="tp" role="tabpanel" hidden><h3>জমি কেনার আগে যাচাই</h3><ol class="steps"><li>বিক্রেতা আসল মালিক কি না খতিয়ান ও দলিলের ধারায় মেলান</li><li>জমি বন্ধক বা মামলায় আছে কি না খোঁজ নিন</li><li>খাজনা ও দখলের অবস্থা সরেজমিনে দেখুন</li><li>নিবন্ধনের পর নামজারি করাতে ভুলবেন না</li></ol><p class="note">বড় লেনদেনে আইনজীবীকে দিয়ে কাগজ দেখিয়ে নিন।</p></div>
+    <div class="tp" role="tabpanel" hidden><h3>ওয়ারিশ ভাগ বোঝার ধাপ</h3><ol class="steps"><li>মৃত ব্যক্তির সব ওয়ারিশের তালিকা করুন</li><li>ধর্ম অনুযায়ী উত্তরাধিকার আইন দেখুন</li><li>খতিয়ান প্রো-তে অংশ বসিয়ে হিসাব মেলান</li><li>প্রয়োজনে ওয়ারিশ সনদ ও বণ্টননামা করুন</li></ol><p class="note">টুলের ফলাফল আনুমানিক। চূড়ান্ত ভাগের আগে বিশেষজ্ঞের পরামর্শ নিন।</p></div>
+    <div class="tp" role="tabpanel" hidden><h3>দখল বা বিরোধ হলে প্রথম করণীয়</h3><ol class="steps"><li>সব দলিল ও খতিয়ানের কপি একসাথে রাখুন</li><li>ঘটনার তারিখসহ লিখিত নোট করুন</li><li>স্থানীয় ভূমি অফিস বা ইউনিয়ন পরিষদে জানান</li><li>জরুরি হলে আইনজীবী বা সরকারি লিগ্যাল এইডে যান</li></ol><p class="note">নিজে আইন হাতে নেবেন না।</p></div>
+  </div>
+</div></section>
+
+<section id="guide"><div class="wrap">
+  <div class="sh rv"><div><h2>গাইড</h2><p>বিস্তারিত গাইড লেখা হচ্ছে</p></div></div>
+  <div class="glist">
+    <div class="g rv"><div><b>অনলাইনে নামজারি</b><span class="d">আবেদন থেকে খতিয়ান পাওয়া পর্যন্ত</span></div><span class="badge soon">আসছে</span></div>
+    <div class="g rv"><div><b>পর্চা বা খতিয়ান তোলা</b><span class="d">অনলাইনে ও অফিসে</span></div><span class="badge soon">আসছে</span></div>
+    <div class="g rv"><div><b>জমি কেনার আগে যাচাই</b><span class="d">মালিকানা, দলিল, খাজনা, দখল</span></div><span class="badge soon">আসছে</span></div>
+    <div class="g rv"><div><b>ওয়ারিশ সনদ ও উত্তরাধিকার</b><span class="d">কে কতটুকু পায়</span></div><span class="badge soon">আসছে</span></div>
+  </div>
+</div></section>
+
+<section id="jela"><div class="wrap">
+  <div class="sh rv"><div><h2>আপনার জেলা</h2><p>বিভাগ ও জেলা বাছুন</p></div></div>
+  <div class="jbox rv">
+    <div class="jf">
+      <div><label for="bv">বিভাগ</label><select id="bv"></select></div>
+      <div><label for="jl">জেলা</label><select id="jl"></select></div>
+      <button type="button" id="go">জেলার তথ্য দেখুন</button>
+    </div>
+    <div class="jr" id="jr"><h3>৬৪ জেলার পেজ আসছে</h3><p>প্রতিটি জেলায় ডিসি, এসি (ল্যান্ড) ও নিবন্ধন অফিসের যোগাযোগ এবং সেই জেলার বিশেষ ভূমি-সমস্যা থাকবে। শুধু যাচাই করা সরকারি তথ্য বসানো হবে।</p></div>
+  </div>
+</div></section>
+
+<section id="trust"><div class="wrap">
+  <div class="sh rv"><div><h2>কেন ভরসা করবেন</h2></div></div>
+  <div class="trust">
+    <div class="card rv"><h3>সূত্রসহ তথ্য</h3><p>প্রতিটি তথ্যের পাশে সরকারি উৎসের লিংক ও হালনাগাদের তারিখ থাকবে।</p></div>
+    <div class="card rv"><h3>আপনার তথ্য আপনার কাছে</h3><p>নাম ও জমির পরিমাণ শুধু আপনার ব্রাউজারে থাকে, কোনো সার্ভারে যায় না।</p></div>
+    <div class="card rv"><h3>বিজ্ঞাপনহীন ও বিনামূল্যে</h3><p>কোনো বিজ্ঞাপন নেই, কোনো টাকা লাগে না।</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <div><h4>ভূমি সহায়ক</h4><p>বাংলাদেশের জমি-সংক্রান্ত তথ্য ও টুল, সহজ বাংলায়।</p></div>
+    <div><h4>টুল</h4><a href="khatian-pro.html">খতিয়ান প্রো</a><a href="#tool">সব টুল</a></div>
+    <div><h4>শিখুন</h4><a href="#kaj">ধাপে ধাপে</a><a href="#guide">গাইড</a><a href="#jela">জেলা</a></div>
+    <div><h4>সাইট</h4><a href="#trust">উৎস নীতি</a><a href="#trust">গোপনীয়তা</a><a href="#trust">ভুল জানান</a></div>
+  </div>
+  <p class="disc">এই সাইটের তথ্য আইনি পরামর্শ নয়। জটিল ক্ষেত্রে আইনজীবী বা এসি (ল্যান্ড) অফিসে যোগাযোগ করুন।</p>
+</div></footer>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var bg=$('#bg'),mn=$('#mn');
+bg.addEventListener('click',function(){var o=mn.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+mn.addEventListener('click',function(e){if(e.target.tagName==='A'){mn.classList.remove('open');bg.setAttribute('aria-expanded','false')}});
+
+var items=[
+{t:'খতিয়ান প্রো',k:'ওয়ারিশ ভাগ বিক্রয় কেনা সমন্বয় হিসাব খতিয়ান',y:'টুল',u:'khatian-pro.html'},
+{t:'জমির একক কনভার্টার',k:'শতাংশ কাঠা বিঘা একর আনা গন্ডা',y:'টুল'},
+{t:'খাজনা হিসাব',k:'খাজনা ভূমি উন্নয়ন কর বকেয়া',y:'টুল'},
+{t:'কাগজপত্র চেকলিস্ট',k:'নামজারি বিক্রয় হেবা বণ্টন কাগজ',y:'টুল'},
+{t:'অনলাইনে নামজারি',k:'নামজারি মিউটেশন খতিয়ান',y:'গাইড'},
+{t:'পর্চা বা খতিয়ান তোলা',k:'পর্চা খতিয়ান কপি',y:'গাইড'},
+{t:'জমি কেনার আগে যাচাই',k:'কেনা কিনতে দলিল মালিকানা',y:'গাইড'},
+{t:'ওয়ারিশ সনদ ও উত্তরাধিকার',k:'ওয়ারিশ উত্তরাধিকার সনদ ভাগ',y:'গাইড'},
+{t:'দখল ও বিরোধ',k:'বিরোধ দখল জবরদখল সীমানা',y:'গাইড'}];
+var q=$('#q'),res=$('#results');
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function run(v){v=v.trim();if(!v){res.innerHTML='';return}
+  var h=items.filter(function(i){return (i.t+' '+i.k).indexOf(v)>-1});
+  if(!h.length){res.innerHTML='<div class="empty">“'+esc(v)+'” নিয়ে কিছু পাওয়া যায়নি। যেমন নামজারি বা খাজনা লিখে দেখুন।</div>';return}
+  res.innerHTML='<ul>'+h.map(function(i){return i.u?'<li><a href="'+i.u+'"><span>'+esc(i.t)+'</span><span class="tg">'+i.y+' · চালু</span></a></li>':'<li><div class="s"><span>'+esc(i.t)+'</span><span class="tg">'+i.y+' · আসছে</span></div></li>'}).join('')+'</ul>'}
+$('#sf').addEventListener('submit',function(e){e.preventDefault();run(q.value)});
+q.addEventListener('input',function(){run(q.value)});
+[].forEach.call(document.querySelectorAll('.chips button'),function(b){b.addEventListener('click',function(){q.value=b.getAttribute('data-q');run(q.value)})});
+
+var tabs=[].slice.call(document.querySelectorAll('#tl button')),panels=[].slice.call(document.querySelectorAll('.tp'));
+tabs.forEach(function(b,i){b.addEventListener('click',function(){tabs.forEach(function(x,j){x.setAttribute('aria-selected',i===j);panels[j].hidden=i!==j})})});
+
+var D={'ঢাকা':'ঢাকা,গাজীপুর,নারায়ণগঞ্জ,নরসিংদী,মানিকগঞ্জ,মুন্সীগঞ্জ,টাঙ্গাইল,কিশোরগঞ্জ,ফরিদপুর,গোপালগঞ্জ,মাদারীপুর,রাজবাড়ী,শরীয়তপুর',
+'চট্টগ্রাম':'চট্টগ্রাম,কক্সবাজার,কুমিল্লা,ফেনী,ব্রাহ্মণবাড়িয়া,চাঁদপুর,লক্ষ্মীপুর,নোয়াখালী,রাঙামাটি,খাগড়াছড়ি,বান্দরবান',
+'রাজশাহী':'রাজশাহী,নাটোর,নওগাঁ,চাঁপাইনবাবগঞ্জ,পাবনা,সিরাজগঞ্জ,বগুড়া,জয়পুরহাট',
+'খুলনা':'খুলনা,বাগেরহাট,সাতক্ষীরা,যশোর,নড়াইল,মাগুরা,ঝিনাইদহ,কুষ্টিয়া,চুয়াডাঙ্গা,মেহেরপুর',
+'বরিশাল':'বরিশাল,ভোলা,পটুয়াখালী,পিরোজপুর,বরগুনা,ঝালকাঠি','সিলেট':'সিলেট,মৌলভীবাজার,হবিগঞ্জ,সুনামগঞ্জ',
+'রংপুর':'রংপুর,দিনাজপুর,গাইবান্ধা,কুড়িগ্রাম,লালমনিরহাট,নীলফামারী,পঞ্চগড়,ঠাকুরগাঁও','ময়মনসিংহ':'ময়মনসিংহ,জামালপুর,শেরপুর,নেত্রকোনা'};
+var bv=$('#bv'),jl=$('#jl'),jr=$('#jr');
+Object.keys(D).forEach(function(k){var o=document.createElement('option');o.textContent=k;bv.appendChild(o)});
+function fill(){jl.innerHTML='';D[bv.value].split(',').forEach(function(n){var o=document.createElement('option');o.textContent=n;jl.appendChild(o)})}
+bv.addEventListener('change',fill);fill();
+$('#go').addEventListener('click',function(){jr.innerHTML='<h3>'+jl.value+' জেলা, '+bv.value+' বিভাগ</h3><p>এই জেলার পেজ তৈরি হচ্ছে। যাচাই করা সরকারি তথ্য পাওয়া গেলেই ভূমি অফিসের যোগাযোগ এখানে যোগ হবে।</p>'});
+
+var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var bn='০১২৩৪৫৬৭৮৯';function toBn(n){return String(n).replace(/\d/g,function(d){return bn[d]})}
+[].forEach.call(document.querySelectorAll('[data-n]'),function(el){
+  var n=+el.getAttribute('data-n');if(rm){el.textContent=toBn(n);return}
+  var s=null;function f(t){if(!s)s=t;var p=Math.min((t-s)/1200,1);el.textContent=toBn(Math.round(n*p));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)});
+var rv=[].slice.call(document.querySelectorAll('.rv'));
+if('IntersectionObserver' in window&&!rm){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(function(){t.style.transitionDelay='0s'},1500)}})},{threshold:.12});rv.forEach(function(e){io.observe(e)})}
+else rv.forEach(function(e){e.classList.add('in')});
+var pgb=$('#pg');function pr(){var h=document.documentElement.scrollHeight-innerHeight;pgb.style.transform='scaleX('+(h>0?Math.min(scrollY/h,1):0)+')'}
+addEventListener('scroll',pr,{passive:true});pr();
+[].forEach.call(document.querySelectorAll('.card,.g'),function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+if(!rm){rv.forEach(function(e){var k=[].indexOf.call(e.parentNode.children,e);e.style.transitionDelay=(k%6*90)+'ms'});
+ if(matchMedia('(hover:hover)').matches){var hero=$('.hero'),sv=$('.art svg');
+  hero.addEventListener('pointermove',function(e){var r=sv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;sv.style.transform='perspective(800px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg)'});
+  hero.addEventListener('pointerleave',function(){sv.style.transform=''})}}
+})();
+</script>
+</body>
+</html>
