@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>দলিল ফি ক্যালকুলেটর — ভূমি সহায়ক</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f3f6fa;--surface:#fff;--ink:#12223a;--muted:#5a6b82;--line:#dbe3ee;--navy:#0f2a4a;--navy2:#17406f;--green:#0d7a4e;--gold:#d99a00;--warn:#fff4d6;--warn-ink:#6b4a00;--soft:#e6eef9;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--surface:#131d30;--ink:#e6edf7;--muted:#9db0c9;--line:#25344d;--navy:#0a1424;--green:#3fc48c;--gold:#f2b632;--warn:#3a2f0e;--warn-ink:#f4d98a;--soft:#172a47}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#0a1c36;color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;font-size:17px;line-height:1.65}
+a{color:inherit}
+.top{position:relative;z-index:2;background:rgba(10,20,36,.55);backdrop-filter:blur(6px);color:#fff;padding:env(safe-area-inset-top,0px) 0 0}
+.bar{max-width:760px;margin:0 auto;padding:0 18px;height:58px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bar b{font-size:19px}.bar a{text-decoration:none;font-size:15px;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:5px 12px}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:22px 18px 40px}
+h1{font-size:28px;margin:0 0 4px;color:#fff}.sub{color:#c9d6e8;margin:0 0 18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 1px 2px rgba(15,42,74,.06)}
+label{display:block;font-weight:600;margin:12px 0 5px}label:first-child{margin-top:0}
+select,input{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+select:focus,input:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{color:var(--muted);font-size:14.5px;margin:4px 0 0}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg label{margin:0;font-weight:500;display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;background:var(--bg)}
+.seg input{width:auto}
+.warn{background:var(--warn);color:var(--warn-ink);border-left:4px solid var(--gold);border-radius:10px;padding:10px 14px;font-size:15px;margin:12px 0 0}
+.tot{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.tot small{opacity:.85;display:block}.tot b{font-size:34px;line-height:1.2}
+h2{font-size:18px;margin:16px 0 6px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.row span:first-child small{display:block;color:var(--muted);font-size:13.5px;line-height:1.4}
+.row b{white-space:nowrap;align-self:flex-start}.sum{font-weight:700;border-bottom:2px solid var(--line)}
+.src{font-size:15px;padding-left:20px;margin:6px 0}.src li{margin-bottom:5px}
+.src a{color:var(--navy2);text-decoration:underline}@media (prefers-color-scheme:dark){.src a{color:var(--gold)}}
+@media(max-width:520px){.two{grid-template-columns:1fr}h1{font-size:24px}}
+
+.geo{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 85% 0,rgba(232,192,104,.22),transparent 50%),radial-gradient(ellipse at 0 100%,rgba(232,192,104,.12),transparent 50%),linear-gradient(180deg,#12315a,#0a1c36 60%,#07111f)}
+.geo svg{width:100%;height:100%;display:block}
+.geo polygon,.geo circle.ln{fill:none;stroke:#e8c068;stroke-opacity:.3;stroke-width:1.5}
+.g1{transform-origin:400px 400px;animation:gr 80s linear infinite}.g2{transform-origin:400px 400px;animation:gr 55s linear infinite reverse}
+@keyframes gr{to{transform:rotate(360deg)}}
+.dm{fill:#e8c068;fill-opacity:.4;transform-box:fill-box;transform-origin:center;animation:dm 9s ease-in-out infinite alternate}
+@keyframes dm{to{transform:translate(var(--x),var(--y)) rotate(90deg)}}
+.pl{fill:none;stroke:#ffd466;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pl 5s ease-out infinite}
+@keyframes pl{from{opacity:.6;transform:scale(.5)}to{opacity:0;transform:scale(3.2)}}
+#in{position:fixed;inset:0;z-index:100;display:grid;place-items:center;transition:opacity .7s}
+#in.out{opacity:0;pointer-events:none}
+#in .stage{position:relative;z-index:2;width:min(94vw,560px);aspect-ratio:400/300}
+#in .stage svg{width:100%;height:100%;overflow:visible;animation:sfade .5s ease 5.9s forwards}
+#in .stage svg *{transform-box:fill-box;transform-origin:center}
+@keyframes sfade{to{opacity:0}}
+.cap{position:absolute;z-index:3;left:0;right:0;margin:auto;width:max-content;max-width:92vw;top:calc(50% - min(47vw,280px)*.75 - 46px);padding:8px 18px;border-radius:999px;background:rgba(7,17,31,.85);color:#fff;font-weight:600;font-size:clamp(14px,3.8vw,18px);animation:sin .4s ease}
+#in.end .cap{opacity:0}
+.skip{position:absolute;z-index:4;top:calc(14px + env(safe-area-inset-top,0px));right:14px;font:inherit;font-size:14px;color:#fff;background:rgba(7,17,31,.55);border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:7px 14px;cursor:pointer}
+.si{opacity:0;animation:sin .6s ease var(--t) forwards}
+@keyframes sin{from{opacity:0;transform:translateY(14px) scale(.85)}to{opacity:1;transform:none}}
+.sd{stroke-dasharray:1;stroke-dashoffset:1;animation:sdr 1s ease var(--t) forwards}
+@keyframes sdr{to{stroke-dashoffset:0}}
+.deed{opacity:0;animation:sdeed .7s cubic-bezier(.2,1.2,.4,1) 1.5s forwards}
+@keyframes sdeed{from{opacity:0;transform:translateY(-34px) rotate(-6deg)}to{opacity:1;transform:none}}
+.seal{opacity:0;animation:sseal .5s cubic-bezier(.3,1.6,.5,1) 3s forwards}
+@keyframes sseal{from{opacity:0;transform:scale(2.4) rotate(-20deg)}to{opacity:1;transform:none}}
+.rip{opacity:0;animation:srip .9s ease-out 3.15s forwards}
+@keyframes srip{from{opacity:.9;transform:scale(.6)}to{opacity:0;transform:scale(3.4)}}
+.parcel{animation:spar 1.4s cubic-bezier(.5,0,.2,1) 4s forwards}
+@keyframes spar{50%{transform:translate(75px,-30px) scale(1.08)}to{transform:translate(150px,0)}}
+.coin{opacity:0;animation:scoin 1.4s cubic-bezier(.5,0,.2,1) 4s forwards}
+@keyframes scoin{15%{opacity:1}50%{transform:translate(-140px,-36px)}85%{opacity:1}to{opacity:0;transform:translate(-280px,0)}}
+.glow{opacity:0;animation:sglow 1.3s ease-out 5.4s infinite}
+@keyframes sglow{from{opacity:.9;transform:scale(.8)}to{opacity:0;transform:scale(1.8)}}
+.ttl{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:#fff;opacity:0;animation:sin .6s ease 6.1s forwards}
+.ttl b{font-size:clamp(30px,9vw,52px);line-height:1.2}.ttl span{font-size:clamp(14px,3.8vw,18px);background:rgba(7,17,31,.7);padding:5px 14px;border-radius:999px}
+@media(prefers-reduced-motion:reduce){.geo *{animation:none!important}#in{display:none!important}}
+.law-band{position:relative;z-index:1;background:#f4f6fa;color:#12223a;padding:34px 18px 42px;margin-top:10px;border-top:1px solid #dbe3ee}
+.law-inner{max-width:760px;margin:0 auto}
+.sh2{margin:0 0 18px}
+.sh2 small{display:block;color:#b8860b;font-weight:600;font-size:14px;margin-bottom:2px}
+.sh2 h2{font-size:26px;line-height:1.3;color:#0f2a4a;margin:2px 0 6px}
+.sh2 p{color:#4b5d75;margin:0;font-size:15.5px}
+.dc{background:#fff;color:#12223a;border:1px solid #e2e8f0;border-radius:14px;padding:20px 22px;margin-bottom:14px;box-shadow:0 2px 8px rgba(15,42,74,.05)}
+.dc h3{font-size:18.5px;line-height:1.45;color:#0f2a4a;margin:0 0 8px;font-weight:700}
+.dc p{margin:0 0 10px;color:#3b4b63;font-size:15.5px;line-height:1.6}
+.dc a{display:inline-block;margin:4px 14px 0 0;color:#1d4ed8;font-weight:500;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.dc a:hover{color:#0f2a4a}
+.dn{font-size:13.5px;line-height:1.6;color:#5a6b82;margin:16px 0 0;padding-top:12px;border-top:1px solid #dbe3ee}
+</style>
+</head>
+<body>
+<div class="geo" id="geo" aria-hidden="true"></div>
+<div class="top"><div class="bar"><b>ভূমি সহায়ক</b><a href="index.html">‹ হোমে ফিরুন</a></div></div>
+<main>
+<h1>দলিল ফি ক্যালকুলেটর</h1>
+<p class="sub">স্ট্যাম্প শুল্ক, রেজিস্ট্রেশন ফি ও স্থানীয় সরকার করের আনুমানিক হিসাব, সরকারি তালিকা অনুযায়ী।</p>
+
+<section class="card">
+ <label for="dt">দলিলের ধরন</label>
+ <select id="dt"></select>
+ <div id="vw">
+  <label for="val" id="vl">দলিলে লেখা মূল্য (টাকা)</label>
+  <input id="val" inputmode="decimal" placeholder="যেমন: ১০,০০,০০০" autocomplete="off">
+ </div>
+ <div id="aw">
+  <label>সম্পত্তি কোথায়?</label>
+  <div class="seg"><label><input type="radio" name="ar" value="3" checked> ইউনিয়ন, উপজেলা, পৌরসভা বা অন্য এলাকা</label><label><input type="radio" name="ar" value="2"> সিটি কর্পোরেশন বা ক্যান্টনমেন্ট বোর্ড</label></div>
+  <p class="hint">এলাকাভেদে স্থানীয় সরকার কর ৩% বা ২%।</p>
+ </div>
+ <div class="two">
+  <div><label for="pg">দলিলের পৃষ্ঠা সংখ্যা</label><input id="pg" inputmode="numeric" value="১০"><p class="hint">প্রতি ৩০০ শব্দে ১ পৃষ্ঠা ধরা হয়।</p></div>
+  <div id="tw"><label for="tx">উৎসে কর, ভ্যাট বা অন্যান্য (টাকা)</label><input id="tx" inputmode="decimal" value="০"><p class="hint">আয়কর আইন ২০২৩-এর ধারা ১২৫ অনুযায়ী এলাকা ও সম্পত্তির ধরনে আলাদা। নিচের সূত্রে দেখে নিজে বসান।</p></div>
+ </div>
+ <div class="warn" id="fl" hidden></div>
+</section>
+
+<div class="tot"><small>মোট আনুমানিক খরচ</small><b id="gt">৳ ০</b></div>
+<section class="card" id="out"></section>
+
+</main>
+<section class="law-band"><div class="law-inner">
+<section class="sh2"><small>সরকারি নথিপত্র</small><h2>দলিল ফি: তালিকা, আইন ও সূত্র</h2><p>রেজিস্ট্রেশন ফি, স্ট্যাম্প শুল্ক ও করের হার, সরকারি পাতা থেকে এক জায়গায়।</p></section>
+<div class="dc"><h3>১. নিবন্ধন অধিদপ্তরের ফি ও শুল্কের হার — ১৬ সেপ্টেম্বর ২০২৫</h3><p>দলিলভেদে রেজিস্ট্রেশন ফি, স্ট্যাম্প শুল্ক ও করাদির সর্বশেষ হারের তালিকা।</p><a href="https://rd.gov.bd/pages/static-pages/6922dc81933eb65569e10b8b" rel="noopener">সরকারি তালিকা ও PDF দেখুন ↗</a></div>
+<div class="dc"><h3>২. জেলা রেজিস্ট্রার, ঢাকা: ফিস, স্ট্যাম্প শুল্ক ও করের তালিকা — ৩০ অক্টোবর ২০২০</h3><p>বায়নানামা, বন্ধকী, পাওয়ার অব অ্যাটর্নিসহ বিভিন্ন দলিলের ফি ও স্ট্যাম্প শুল্ক।</p><a href="https://dr.dhaka.gov.bd/pages/office-process-maps/%E0%A6%B0%E0%A7%87%E0%A6%9C%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%B6%E0%A6%A8-%E0%A6%B8%E0%A6%82%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A4-%E0%A6%AB%E0%A6%BF%E0%A6%B8-%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AA-%E0%A6%B6%E0%A7%82%E0%A6%B2%E0%A7%8D%E0%A6%95-%E0%A6%93-%E0%A6%95%E0%A6%B0%E0%A7%87%E0%A6%B0-%E0%A6%A4%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%95%E0%A6%BE-10f4a0-69956486f2b99fa8d1562504" rel="noopener">সরকারি পাতা দেখুন ↗</a></div>
+<div class="dc"><h3>৩. সাব-রেজিস্ট্রার কার্যালয়, কুমারখালী: সাফ কবলার খরচ</h3><p>সাফ কবলা দলিলের রেজিস্ট্রেশন ফি, স্ট্যাম্প শুল্ক, স্থানীয় সরকার কর ও আনুষঙ্গিক ফিসহ উদাহরণ।</p><a href="https://sr.kumarkhali.kushtia.gov.bd/pages/static-pages/69811b1ca31054345f1de98b" rel="noopener">সরকারি পাতা দেখুন ↗</a></div>
+<div class="dc"><h3>৪. সাব-রেজিস্ট্রার কার্যালয়, শ্যামনগর: এওয়াজ বা বিনিময়ের খরচ</h3><p>বিনিময় দলিলের শুল্ক, কর ও ফি। দুই সম্পত্তির বেশি মূল্যটির ওপর হিসাব হয়।</p><a href="https://sr.shyamnagar.satkhira.gov.bd/site/page/d9a6e3e9-08d9-4cbf-a835-2f41b02ec1be" rel="noopener">সরকারি পাতা দেখুন ↗</a></div>
+<div class="dc"><h3>৫. আয়কর আইন, ২০২৩ — ধারা ১২৫</h3><p>সম্পত্তি হস্তান্তরে উৎসে কর সংগ্রহের বিধান। এই কর ক্যালকুলেটরে আপনি নিজে বসান।</p><a href="http://bdlaws.minlaw.gov.bd/act-1429/section-51955.html" rel="noopener">ধারা ১২৫ পড়ুন ↗</a></div>
+<div class="dc"><h3>৬. দলিল সেবা: বণ্টননামা ও পাওয়ার অব অ্যাটর্নির ফি (সরকারি নয়, যাচাই করুন)</h3><p>এই দুই দলিলের হার সরকারি সাব-রেজিস্ট্রি পাতায় পুরো পাইনি, তাই এখান থেকে নেওয়া।</p><a href="https://dolil.com/partition-deed-registration-fees/" rel="noopener">বণ্টননামার ফি দেখুন ↗</a><a href="https://dolil.com/special-power-attorney-registration-fees/" rel="noopener">বিশেষ পাওয়ার অব অ্যাটর্নির ফি দেখুন ↗</a></div>
+<p class="dn">দ্রষ্টব্য: ক্যালকুলেটরের ফল আনুমানিক। উৎসে কর (ধারা ১২৫) নিজে বসাতে হয়। হার ও আনুষঙ্গিক ফি অফিসভেদে বদলাতে পারে, তাই দলিল জমার আগে নিজ এলাকার সাব-রেজিস্ট্রি অফিস বা দলিল লেখকের সঙ্গে মিলিয়ে নিন।</p>
+</div></section>
+
+<div id="in" aria-hidden="true"><div class="geo" id="geo2"></div><button type="button" class="skip" id="sk">এড়িয়ে যান ›</button><div class="cap" id="cp">১. জমি বিক্রির সিদ্ধান্ত</div>
+<div class="stage"><svg viewBox="0 0 400 300"><defs><pattern id="gp" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" fill="none" stroke="#e8c068" stroke-opacity=".6" stroke-width=".6"/></pattern></defs>
+<path class="sd" pathLength="1" d="M20 225H380" stroke="#e8c068" stroke-opacity=".5" stroke-width="1.5" style="--t:.2s"/>
+<g class="si" style="--t:.3s" fill="#e8c068"><circle cx="60" cy="150" r="10"/><path d="M42 196q0-26 18-26 18 0 18 26z"/></g>
+<text class="si" style="--t:.5s" x="60" y="214" text-anchor="middle" fill="#fff" font-size="13">বিক্রেতা</text>
+<g class="si" style="--t:.3s" fill="#fff"><circle cx="340" cy="150" r="10"/><path d="M322 196q0-26 18-26 18 0 18 26z"/></g>
+<text class="si" style="--t:.5s" x="340" y="214" text-anchor="middle" fill="#fff" font-size="13">ক্রেতা</text>
+<g class="si" style="--t:.8s"><g class="parcel"><polygon points="95,150 150,142 158,190 100,198" fill="rgba(232,192,104,.28)"/><polygon points="95,150 150,142 158,190 100,198" fill="url(#gp)" stroke="#ffd466" stroke-width="2.5" stroke-linejoin="round"/></g></g>
+<g class="deed"><rect x="150" y="44" width="100" height="86" rx="6" fill="#fbf4df" stroke="#cdb77a"/><text x="200" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#3d2f10">সাফ কবলা দলিল</text><path d="M164 78H236M164 90H236M164 102H222M164 114H208" stroke="#b79c4a" stroke-width="2" stroke-linecap="round"/></g>
+<circle class="rip" cx="228" cy="112" r="16" fill="none" stroke="#ffd466" stroke-width="2"/>
+<g class="seal"><circle cx="228" cy="112" r="16" fill="#c9951a" stroke="#ffd466" stroke-width="2"/><text x="228" y="117" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">রেজি.</text></g>
+<circle class="glow" cx="340" cy="172" r="34" fill="none" stroke="#ffd466" stroke-width="2"/>
+<g class="coin"><circle cx="340" cy="168" r="10" fill="#ffd466" stroke="#c9951a"/><text x="340" y="173" text-anchor="middle" font-size="13" font-weight="700" fill="#5a4300">৳</text></g>
+<g class="si" style="--t:5.4s"><circle cx="372" cy="146" r="11" fill="#0d7a4e"/><path d="M366 146l4 4 8-8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg><div class="ttl"><b>দলিল ফি ক্যালকুলেটর</b><span>জমি হস্তান্তরের খরচ, সরকারি হারে</span></div></div></div>
+<script>
+(function(){
+ var $=function(s){return document.querySelector(s)};
+ var B='০১২৩৪৫৬৭৮৯';
+ function poly(k,R,a){var o=[];for(var i=0;i<k;i++){var t=(a+i*360/k)*Math.PI/180;o.push((400+R*Math.cos(t)).toFixed(1)+','+(400+R*Math.sin(t)).toFixed(1))}return o.join(' ')}
+ function geo(id){var dm=[[120,140,30,-40],[640,210,-50,60],[200,620,60,-30],[610,590,-40,-50],[400,90,20,50],[90,420,50,30]].map(function(d){return '<polygon class="dm" style="--x:'+d[2]+'px;--y:'+d[3]+'px" points="'+(d[0])+','+(d[1]-14)+' '+(d[0]+10)+','+d[1]+' '+d[0]+','+(d[1]+14)+' '+(d[0]-10)+','+d[1]+'"/>'}).join('');
+  return '<svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice"><defs><pattern id="gg'+id+'" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#e8c068" stroke-opacity=".08"/></pattern></defs><rect width="800" height="800" fill="url(#gg'+id+')"/><g class="g1"><polygon points="'+poly(6,330,0)+'"/><polygon points="'+poly(6,230,30)+'"/><polygon points="'+poly(3,190,-90)+'"/></g><g class="g2"><polygon points="'+poly(4,270,45)+'"/><polygon points="'+poly(4,190,0)+'"/><circle class="ln" cx="400" cy="400" r="120" stroke-dasharray="6 10"/></g>'+dm+'<circle class="pl" cx="400" cy="400" r="60"/></svg>'}
+ $('#geo').innerHTML=geo('a');$('#geo2').innerHTML=geo('b');
+ var inn=$('#in'),rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,done=false;
+ function fin(){if(done)return;done=true;document.body.style.overflow='';inn.classList.add('out');setTimeout(function(){inn.remove()},800)}
+ if(rm){inn.remove()}else{
+  document.body.style.overflow='hidden';
+  var PH=[[0,'১. জমি বিক্রির সিদ্ধান্ত'],[1500,'২. দলিল লেখা হচ্ছে'],[3000,'৩. স্ট্যাম্প ও রেজিস্ট্রেশন'],[4000,'৪. মালিকানা হস্তান্তর']];
+  PH.forEach(function(p){setTimeout(function(){if(done)return;var c=$('#cp');c.textContent=p[1];c.style.animation='none';void c.offsetWidth;c.style.animation=''},p[0])});
+  setTimeout(function(){inn.classList.add('end')},5800);setTimeout(fin,7800);$('#sk').addEventListener('click',fin)}
+
+ function en(s){return String(s).replace(/[০-৯]/g,function(d){return B.indexOf(d)})}
+ function bn(s){return String(s).replace(/[0-9]/g,function(d){return B.charAt(d)})}
+ function n(id){return parseFloat(en($(id).value).replace(/[,\s]/g,''))||0}
+ function m(x){return '৳ '+bn((Math.round(x*100)/100).toLocaleString('en-IN',{maximumFractionDigits:2}))}
+ function tier(v,t){for(var i=0;i<t.length;i++)if(v<=t[i][0])return t[i][1];return null}
+ function cl(x,a,b){return Math.min(Math.max(x,a),b)}
+ var L5=500000,L20=2000000,L50=5000000,C1=10000000;
+ var D=[
+ {k:'sale',n:'সাফ কবলা (বিক্রয়)',lg:1,tx:1,aff:200,ct:1,
+  reg:function(v){return[Math.max(v*.01,100),'মূল্যের ১%, সর্বনিম্ন ১০০ টাকা']},
+  st:function(v){return[v*.015,'মূল্যের ১.৫%']}},
+ {k:'gift',n:'হেবা বা দানপত্র (বিল এওয়াজ হেবাসহ)',lg:1,aff:200,ct:1,
+  reg:function(v){return[Math.max(v*.01,100),'মূল্যের ১%, সর্বনিম্ন ১০০ টাকা']},
+  st:function(v){return[v*.015,'মূল্যের ১.৫%']},
+  fl:'নিবন্ধিত ধর্মীয়, দাতব্য, ক্রীড়া ও সাংস্কৃতিক প্রতিষ্ঠানকে দান করলে স্থানীয় সরকার কর লাগে না। সেক্ষেত্রে ওই সারি বাদ দিয়ে মেলান।'},
+ {k:'gd',n:'হেবা বা দানের ঘোষণা',nv:1,aff:200,
+  reg:function(){return[100,'নির্ধারিত']},st:function(){return[200,'নির্ধারিত']}},
+ {k:'exch',n:'বিনিময় বা এওয়াজ',vl:'দুই সম্পত্তির মধ্যে বেশি মূল্যটি (টাকা)',lg:1,tx:1,aff:200,ct:1,
+  reg:function(v){return[Math.max(v*.01,100),'বেশি মূল্যের ১%, সর্বনিম্ন ১০০ টাকা']},
+  st:function(v){return[v*.015,'বেশি মূল্যের ১.৫%']}},
+ {k:'part',n:'বণ্টননামা',aff:200,fl:'যাচাই করুন: বণ্টননামার স্ট্যাম্প শুল্ক ও ফি বিভিন্ন সূত্রে ভিন্ন পেয়েছি। এখানে দলিল সেবার তালিকা ধরেছি। ৫০ লক্ষ টাকার বেশি হলে ফি দেখাতে পারিনি, অফিসে জেনে নিন।',
+  reg:function(v){var r=tier(v,[[300000,500],[1000000,700],[3000000,1200],[5000000,1800]]);return[r,'মূল্যের স্তর অনুযায়ী (৫০ লক্ষ পর্যন্ত)']},
+  st:function(){return[100,'যাচাই করুন']}},
+ {k:'bay',n:'বায়নানামা (বিক্রয় চুক্তি)',aff:200,
+  reg:function(v){return[tier(v,[[L5,500],[L50,1000],[1e18,2000]]),'৫ লক্ষ পর্যন্ত ৫০০; ৫০ লক্ষ পর্যন্ত ১,০০০; তার বেশি ২,০০০']},
+  st:function(){return[300,'নির্ধারিত']}},
+ {k:'mort',n:'বন্ধকী দলিল (ব্যাংক বা আর্থিক প্রতিষ্ঠানের নামে)',vl:'জামানতকৃত ঋণের পরিমাণ (টাকা)',aff:200,
+  reg:function(v){var r=v<=L5?cl(v*.01,200,500):v<=L20?cl(v*.0025,1500,2000):cl(v*.001,3000,5000);return[r,'৫ লক্ষ পর্যন্ত ১%; ২০ লক্ষ পর্যন্ত ০.২৫%; তার বেশি ০.১%, নির্ধারিত সর্বনিম্ন-সর্বোচ্চসহ']},
+  st:function(v){var r=v<=L20?2000:v<=C1?5000:5000+(v-C1)*.001;return[r,'২০ লক্ষ পর্যন্ত ২,০০০; ১ কোটি পর্যন্ত ৫,০০০; তার বেশি হলে অতিরিক্তের ০.১%']}},
+ {k:'poas',n:'বিশেষ পাওয়ার অব অ্যাটর্নি',nv:1,aff:300,fl:'যাচাই করুন: এই হার দলিল সেবা থেকে নেওয়া, সরকারি পাতায় মেলাইনি।',
+  reg:function(){return[100,'নির্ধারিত']},st:function(){return[800,'নির্ধারিত']}},
+ {k:'poag',n:'সাধারণ পাওয়ার অব অ্যাটর্নি',nv:1,aff:300,fl:'যাচাই করুন: এই হার দলিল সেবা থেকে নেওয়া, সরকারি পাতায় মেলাইনি। পণমূল্যসহ অপ্রত্যাহারযোগ্য পাওয়ার অব অ্যাটর্নির রেজিস্ট্রেশন ফি আলাদা (মূল্যের ২%, সর্বোচ্চ ৪০,০০০ টাকা)।',
+  reg:function(){return[100,'নির্ধারিত']},st:function(){return[1500,'নির্ধারিত']}},
+ {k:'will',n:'উইল বা অছিয়তনামা',nv:1,aff:0,fl:'উইলের স্ট্যাম্প শুল্ক এখানে ধরিনি, কারণ নির্ভরযোগ্য সরকারি সূত্রে পাইনি। অফিসে জেনে নিন।',
+  reg:function(){return[100,'নির্ধারিত']},st:function(){return[null,'অফিসে জেনে নিন']}}
+ ];
+ var sel=$('#dt');D.forEach(function(d,i){var o=document.createElement('option');o.value=i;o.textContent=d.n;sel.appendChild(o)});
+ var NF=16,NNF=24;
+ function row(a,b,c,cls){return '<div class="row'+(cls?' '+cls:'')+'"><span>'+a+(b?'<small>'+b+'</small>':'')+'</span><b>'+c+'</b></div>'}
+ function esc(s){var e=document.createElement('i');e.textContent=s;return e.innerHTML}
+ function calc(){
+  var d=D[sel.value],v=d.nv?0:n('#val'),pg=Math.max(1,Math.round(n('#pg'))),tx=n('#tx'),rate=+document.querySelector('input[name=ar]:checked').value;
+  $('#vw').hidden=!!d.nv;$('#aw').hidden=!d.lg;$('#tw').hidden=!d.tx;
+  $('#vl').textContent=d.vl||'দলিলে লেখা মূল্য (টাকা)';
+  var f=$('#fl');f.hidden=!d.fl;f.textContent=d.fl||'';
+  var g=[],g0=0,e=[],e0=0,miss=false;
+  function add(l,note,x){if(x==null){miss=true;g.push(row(esc(l),esc(note),'—'));return}g0+=x;g.push(row(esc(l),esc(note),m(x)))}
+  var r=d.reg(v),s=d.st(v);
+  add('রেজিস্ট্রেশন ফি',r[1],r[0]);add('স্ট্যাম্প শুল্ক',s[1],s[0]);
+  if(d.lg)add('স্থানীয় সরকার কর',bn(rate)+'% (দলিলের মূল্যের)',v*rate/100);
+  if(d.tx&&tx)add('উৎসে কর, ভ্যাট ও অন্যান্য','আপনার বসানো অঙ্ক',tx);
+  function ex(l,note,x){if(!x)return;e0+=x;e.push(row(esc(l),esc(note),m(x)))}
+  ex('ই-ফি','নির্ধারিত',100);ex('এন-ফি',bn(pg)+' পৃষ্ঠা × ১৬ টাকা (বাংলা)',pg*NF);ex('এন-এন ফি',bn(pg)+' পৃষ্ঠা × ২৪ টাকা',pg*NNF);
+  ex('হলফনামার স্ট্যাম্প','স্থাবর সম্পত্তির দলিলে',d.aff);ex('কোর্ট ফি','নির্ধারিত',d.ct?10:0);
+  $('#out').innerHTML='<h2 style="margin-top:0">সরকারি শুল্ক ও কর</h2>'+g.join('')+row('উপমোট','',m(g0),'sum')+'<h2>আনুষঙ্গিক ফি</h2>'+e.join('')+row('উপমোট','',m(e0),'sum')+(miss?'<p class="hint">"—" চিহ্নিত সারি মোটে ধরা হয়নি।</p>':'');
+  $('#gt').textContent=m(g0+e0);
+ }
+ ['change','input'].forEach(function(t){document.addEventListener(t,function(e){if(e.target.closest('main'))calc()})});
+ calc();
+})();
+</script>
+</body>
+</html>
