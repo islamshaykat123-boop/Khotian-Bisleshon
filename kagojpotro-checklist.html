@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07152d">
+<title>কাগজপত্র চেকলিস্ট — ভূমি সহায়ক</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+:root{--navy:#07152d;--navy2:#0d2345;--gold:#e8c068;--gold2:#f5d995;--ink:#17243a;--muted:#66738a;--line:#e8dfca;--paper:#fbfaf6;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font-family:'Hind Siliguri',sans-serif;background:var(--paper);color:var(--ink);overflow-x:clip}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{background:#07152d;color:white;position:sticky;top:0;z-index:20;border-bottom:1px solid #b98d3d55}
+.bar{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px}.brandmark{display:grid;place-items:center;width:39px;height:39px;border:1px solid var(--gold);color:var(--gold);transform:rotate(45deg);border-radius:8px;animation:brandOrbit 18s linear infinite}.brandmark span{transform:rotate(-45deg);animation:brandCounter 18s linear infinite}nav{display:flex;gap:24px;color:#d5deeb;font-size:14px}nav a:hover{color:var(--gold)}.back{color:var(--gold);font-size:14px}
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 78% 30%,#193762 0,transparent 30%),linear-gradient(125deg,#061329,#10284b 65%,#08172f);color:white;padding:76px 0 68px;isolation:isolate}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;border:1px solid #e8c06855;transform:rotate(45deg);animation:float 13s ease-in-out infinite}.hero:before{width:260px;height:260px;right:9%;top:-80px}.hero:after{width:145px;height:145px;right:25%;bottom:-85px;animation-delay:-5s}
+.hero-geo-layer{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.hero-shape{position:absolute;border:1px solid #e8c0683b;pointer-events:none}
+.hero-shape.diamond{width:92px;height:92px;left:6%;top:22%;border-radius:14px;animation:diamondSpin 22s linear infinite}
+.hero-shape.ring{width:190px;height:190px;right:22%;top:14%;border-radius:50%;border-style:dashed;animation:ringSpin 34s linear infinite}
+.hero-shape.tri{width:68px;height:68px;left:46%;bottom:12%;transform:rotate(30deg);border-color:#f5d99540;animation:geoPulse 7s ease-in-out infinite}
+.hero-shape.node{width:10px;height:10px;background:var(--gold);border-radius:50%;box-shadow:0 0 14px #e8c068aa;right:14%;top:54%;animation:nodeDrift 9s ease-in-out infinite}
+.gridline{position:absolute;inset:0;z-index:-1;opacity:.15;background-image:linear-gradient(#e8c06833 1px,transparent 1px),linear-gradient(90deg,#e8c06833 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,transparent,#000)}
+.eyebrow{color:var(--gold);letter-spacing:2px;font-size:12px;font-weight:600}.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.2;margin:14px 0}.hero p{color:#d3dcec;max-width:680px;font-size:17px;line-height:1.8;margin:0}.goldline{width:72px;height:3px;background:var(--gold);margin:22px 0;position:relative;overflow:hidden}.goldline:after{content:"";position:absolute;inset:0;width:36%;background:#fff;opacity:.75;animation:shimmerLine 2.8s ease-in-out infinite}
+.heroStats{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.stat{border:1px solid #e8c06855;background:#ffffff0b;padding:9px 15px;border-radius:7px;color:#f5e8c7;font-size:13px}
+main{padding:42px 0 80px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.intro h2{font-size:26px;margin:0 0 4px;color:#102443}.intro p{margin:0;color:var(--muted)}.progressBox{min-width:190px}.progressTop{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px}.track{height:8px;background:#e8e4da;border-radius:30px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#b58a3a,var(--gold));border-radius:30px;transition:width .35s}
+.layout{display:grid;grid-template-columns:270px 1fr;gap:22px;align-items:start}.side,.panel{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px #182b4508}.side{padding:14px;position:sticky;top:88px}.side h3{margin:4px 8px 12px;font-size:16px}.tab{display:flex;width:100%;align-items:center;gap:10px;text-align:left;padding:12px 11px;border:0;border-radius:9px;background:transparent;font:inherit;color:#42516a;cursor:pointer;margin:3px 0}.tab:hover{background:#f7f3e9}.tab.active{background:#102443;color:#fff}.tab .num{width:27px;height:27px;border-radius:7px;display:grid;place-items:center;background:#f2e7cf;color:#8c6728;font-size:12px}.tab.active .num{background:var(--gold);color:#17243a}.tab small{display:block;color:inherit;opacity:.7;font-size:11px}
+.panel{padding:24px;min-height:500px}.panelHead{display:flex;justify-content:space-between;gap:14px;align-items:start;border-bottom:1px solid #eee7d9;padding-bottom:18px;margin-bottom:16px}.panelHead h2{margin:0;font-size:23px;color:#102443}.panelHead p{margin:5px 0 0;color:var(--muted);font-size:14px}.count{background:#f7f0df;color:#8b672c;padding:6px 10px;border-radius:20px;font-size:12px;white-space:nowrap}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:10px}.item{display:flex;gap:11px;padding:13px;border:1px solid #eee9df;border-radius:10px;align-items:flex-start;cursor:pointer;transition:.2s}.item:hover{border-color:#d6b66d;transform:translateY(-1px)}.item input{accent-color:#b58a3a;width:18px;height:18px;margin:3px 0 0;flex:none}.item b{display:block;font-size:14px;font-weight:600}.item small{display:block;color:#7b8798;font-size:12px;line-height:1.5;margin-top:3px}.item.done{background:#f5f8f2;border-color:#b9d1b2}.item.done b{text-decoration:line-through;color:#72836b}
+.note{margin-top:18px;padding:13px 15px;background:#fbf7ec;border-left:3px solid var(--gold);border-radius:6px;color:#66583d;font-size:13px;line-height:1.7}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.btn{border:1px solid #d8c28f;background:white;color:#26344b;padding:10px 16px;border-radius:8px;font:600 14px inherit;cursor:pointer}.btn.primary{background:#102443;color:white;border-color:#102443}.btn.gold{background:var(--gold);border-color:var(--gold);color:#17243a}.btn:hover{filter:brightness(.97);transform:translateY(-1px)}
+.summary{margin-top:22px;background:#0b1d39;color:white;border-radius:14px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:20px;position:relative;overflow:hidden}.summary:after{content:"";position:absolute;right:-35px;top:-35px;width:130px;height:130px;border:1px solid #e8c06838;transform:rotate(45deg);animation:diamondSpin 26s linear infinite}.summary h3{margin:0 0 4px;font-size:19px}.summary p{margin:0;color:#c5d0df;font-size:13px}.summary strong{font-size:28px;color:var(--gold);white-space:nowrap}
+footer{background:#061329;color:#c6d0df;padding:28px 0;font-size:13px}footer b{color:var(--gold)}
+@keyframes float{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(55deg) translateY(20px)}}
+@keyframes brandOrbit{to{transform:rotate(405deg)}}
+@keyframes brandCounter{to{transform:rotate(-405deg)}}
+@keyframes diamondSpin{to{transform:rotate(405deg)}}
+@keyframes geoPulse{0%,100%{transform:rotate(30deg) scale(1);opacity:.35}50%{transform:rotate(52deg) scale(1.12);opacity:.7}}
+@keyframes nodeDrift{0%,100%{transform:translate(0,0)}50%{transform:translate(-16px,-12px)}}
+@keyframes shimmerLine{0%{transform:translateX(-120%)}100%{transform:translateX(380%)}}
+@media(max-width:760px){nav{display:none}.hero{padding:55px 0}.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto;gap:5px;padding:9px}.side h3{display:none}.tab{min-width:165px;margin:0}.items{grid-template-columns:1fr}.intro{align-items:start;flex-direction:column}.progressBox{width:100%}.panel{padding:17px}.panelHead h2{font-size:20px}.summary{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+@media print{header,.hero,.side,.actions,footer{display:none!important}body{background:white}.wrap{width:100%}main{padding:0}.layout{display:block}.panel,.summary{box-shadow:none;break-inside:avoid}.items{grid-template-columns:1fr 1fr}.item{break-inside:avoid}.summary{background:white;color:#111;border:1px solid #aaa}.summary p{color:#444}.summary strong{color:#8a6420}}
+
+/* Added modules */
+.extraSection{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 10px 30px #182b4508}
+.extraSection h2{margin:0 0 6px;color:#102443;font-size:23px}
+.extraSection .sub{margin:0 0 18px;color:var(--muted);font-size:14px}
+.moduleGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.moduleCard{border:1px solid #eee9df;border-radius:11px;padding:16px;min-width:0}
+.moduleCard h3{margin:0 0 8px;color:#102443;font-size:17px}
+.fieldGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fieldGrid label{display:block;font-size:13px;color:#59677d}
+.fieldGrid input,.fieldGrid select{width:100%;margin-top:5px;border:1px solid #dcd6c9;border-radius:7px;padding:10px;font:inherit;background:#fff;color:var(--ink)}
+.fileRow{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #eee9df;border-radius:8px;padding:10px;margin-top:8px;font-size:13px}
+.fileRow small{display:block;color:var(--muted)}
+.lawList{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lawItem{border:1px solid #eee9df;border-radius:9px;padding:12px}
+.lawItem b{display:block;color:#172b49;margin-bottom:4px}
+.lawItem p{font-size:12px;color:#68758a;margin:0 0 7px}
+.lawItem a{color:#876322;text-decoration:underline;font-size:13px}
+.resultBox{background:#f7f3e9;border-radius:9px;padding:14px;margin-top:12px}
+.resultBox strong{font-size:23px;color:#8a6420}
+@media(max-width:760px){.moduleGrid,.lawList{grid-template-columns:1fr}.fieldGrid{grid-template-columns:1fr}.extraSection{padding:16px}}
+@media print{.extraSection .noPrint{display:none!important}.extraSection{break-inside:avoid}.lawItem a:after{content:" (" attr(href) ")";font-size:9px;word-break:break-all}}
+
+/* Land workspace additions */
+.workspace{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 10px 30px #182b4508}
+.workspace h2{margin:0 0 6px;color:#102443;font-size:22px}
+.workspace .hint{margin:0 0 16px;color:var(--muted);font-size:13px;line-height:1.6}
+.wsGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wsCard{border:1px solid #eee9df;border-radius:10px;padding:15px;min-width:0}
+.wsCard h3{margin:0 0 10px;font-size:17px;color:#102443}
+.wsFields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.wsFields label{font-size:12px;color:#5e6b80}
+.wsFields input,.wsFields select,.wsFields textarea{width:100%;margin-top:4px;border:1px solid #ddd6c8;border-radius:7px;padding:9px;font:inherit;color:var(--ink);background:#fff}
+.wsFields textarea{min-height:70px;resize:vertical}
+.wsList{display:grid;gap:8px;margin-top:12px}
+.wsEntry{border:1px solid #eee9df;border-radius:8px;padding:11px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;font-size:13px}
+.wsEntry small{display:block;color:var(--muted);margin-top:3px}
+.wsEntry button{flex:none}
+.wsActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.riskFlag{background:#fbf7ec;border-left:3px solid var(--gold);padding:10px 12px;margin:7px 0;border-radius:5px;font-size:13px}
+@media(max-width:760px){.wsGrid{grid-template-columns:1fr}.wsFields{grid-template-columns:1fr}.workspace{padding:16px}}
+@media print{.workspace .noPrint{display:none!important}.workspace{break-inside:avoid}}
+
+/* Upgraded geometric document-matching intro + desktop-mode zoom fix */
+#startupIntro{
+  position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:100%;
+  z-index:99999;display:grid;place-items:center;overflow:hidden;
+  transform:none!important;zoom:1!important;contain:layout style paint;
+  background:radial-gradient(ellipse at 50% 45%,#1b3d6b 0,#0b1d38 52%,#050f20 100%);
+  color:#fff;transition:opacity .55s ease,visibility .55s ease
+}
+#startupIntro.hide{opacity:0;visibility:hidden;pointer-events:none}
+#startupIntro .geo{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#startupIntro .geo-grid{
+  position:absolute;inset:-20%;opacity:.14;
+  background-image:
+    linear-gradient(#e8c06844 1px,transparent 1px),
+    linear-gradient(90deg,#e8c06844 1px,transparent 1px);
+  background-size:52px 52px;animation:gridPan 12s linear infinite
+}
+#startupIntro .geo-poly{position:absolute;border:1px solid #e8c06848;border-radius:18px}
+#startupIntro .geo-poly.p1{width:340px;height:340px;left:-120px;top:-120px;animation:geoDrift 9s linear infinite}
+#startupIntro .geo-poly.p2{width:260px;height:260px;right:-90px;bottom:-95px;animation:geoDriftRev 11s linear infinite}
+#startupIntro .geo-poly.p3{width:140px;height:140px;left:14%;bottom:16%;border-radius:50%;border-style:dashed;animation:ringSpin 16s linear infinite}
+#startupIntro .geo-poly.p4{width:110px;height:110px;right:16%;top:18%;transform:rotate(45deg);animation:diamondSpin 14s linear infinite}
+
+.intro-inner{position:relative;z-index:1;width:min(600px,92vw);max-height:94dvh;text-align:center;padding:8px 0}
+.intro-mark{position:relative;width:104px;height:104px;margin:0 auto 16px;display:grid;place-items:center}
+.intro-mark .ring{position:absolute;inset:2px;border:1px solid #e8c068;border-radius:24px;transform:rotate(45deg);animation:ringSpin 6s linear infinite}
+.intro-mark .ring:nth-child(2){inset:13px;border-color:#f5d99599;border-radius:50%;animation-direction:reverse;animation-duration:4s}
+.intro-mark .ring:nth-child(3){inset:24px;border-style:dashed;border-color:#e8c06866;animation-duration:9s}
+.intro-mark .mark-core{font-size:34px;color:#f5d995;text-shadow:0 0 22px #e8c06899;animation:corePulse 1.4s ease-in-out infinite}
+.intro-title{font-size:clamp(26px,3.2vw,38px);font-weight:700;margin:0;color:#fff;line-height:1.15}.intro-title span{color:#e8c068}
+.intro-sub{margin:6px 0 20px;color:#c7d2e3;font-size:clamp(13px,1.3vw,15px)}
+
+.intro-stage{position:relative;width:min(490px,100%);margin:0 auto 16px}
+.match-rail{
+  position:relative;height:34px;display:flex;align-items:center;justify-content:center;margin-bottom:10px
+}
+.match-line{
+  position:absolute;left:12%;right:12%;height:2px;
+  background:linear-gradient(90deg,transparent,#e8c06855 20%,#f5d995 50%,#e8c06855 80%,transparent)
+}
+.match-beam{
+  position:absolute;left:0;top:50%;width:92px;height:6px;margin-top:-3px;border-radius:99px;
+  background:linear-gradient(90deg,transparent,#ffe6a0,#fff,transparent);
+  box-shadow:0 0 18px #f5d995;
+  animation:beamScan 2.5s ease-in-out infinite
+}
+.match-hub{
+  position:relative;z-index:2;padding:4px 14px;border-radius:99px;
+  background:#08172f;border:1px solid #e8c068;color:#f5d995;
+  font-size:12px;font-weight:600;letter-spacing:.3px;
+  box-shadow:0 0 20px #e8c06833
+}
+
+.intro-checks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}
+.intro-check{
+  position:relative;min-height:106px;padding:13px 8px 11px;
+  border:1px solid #d9b45e66;border-radius:14px;
+  background:linear-gradient(155deg,#183963e8,#091830f2);
+  opacity:0;transform:translateY(22px) scale(.92);
+  animation:docArrive .55s cubic-bezier(.2,.8,.2,1) forwards
+}
+.intro-check:nth-child(1){animation-delay:.25s}
+.intro-check:nth-child(2){animation-delay:.85s}
+.intro-check:nth-child(3){animation-delay:1.45s}
+.intro-check.synced{
+  border-color:#f5d995;
+  box-shadow:0 0 0 1px #e8c06855,0 10px 26px #e8c06824
+}
+.intro-check .doc-icon{display:block;font-size:26px;line-height:1.2;color:#f2cf80}
+.intro-check .doc-name{display:block;margin-top:5px;font-size:14px;font-weight:600;color:#f8f4ea}
+.intro-check .doc-tag{display:block;margin-top:3px;font-size:11px;color:#b8c7dc}
+.intro-check .tick{
+  position:absolute;right:8px;top:7px;width:22px;height:22px;border-radius:50%;
+  display:grid;place-items:center;background:#e8c068;color:#07152d;font-size:13px;font-weight:700;
+  opacity:0;transform:scale(.2);animation:tickPop .35s ease-out forwards
+}
+.intro-check:nth-child(1) .tick{animation-delay:.7s}
+.intro-check:nth-child(2) .tick{animation-delay:1.3s}
+.intro-check:nth-child(3) .tick{animation-delay:1.9s}
+
+.intro-result{height:26px;color:#f5d995;font-size:14px;font-weight:600;opacity:0;animation:resultShow .5s ease-out 2.25s forwards}
+.intro-track{height:4px;width:min(340px,78vw);margin:10px auto 0;border-radius:10px;background:#ffffff20;overflow:hidden}
+.intro-track i{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,#b98d3d,#ffe6a0);animation:introLoad 3.1s ease-out forwards}
+.intro-skip{margin-top:14px;border:1px solid #e8c06870;border-radius:20px;background:transparent;color:#dce5f2;padding:6px 16px;font:inherit;font-size:12px;cursor:pointer}
+.intro-skip:hover{background:#e8c0681c;color:#fff}
+
+@keyframes gridPan{to{transform:translate3d(52px,52px,0)}}
+@keyframes ringSpin{to{transform:rotate(405deg)}}
+@keyframes corePulse{50%{transform:scale(1.12)}}
+@keyframes geoDrift{0%,100%{transform:rotate(35deg) translate(0,0)}50%{transform:rotate(65deg) translate(16px,-12px)}}
+@keyframes geoDriftRev{0%,100%{transform:rotate(-35deg) translate(0,0)}50%{transform:rotate(-65deg) translate(-16px,12px)}}
+@keyframes beamScan{0%{left:8%;opacity:0}20%{opacity:1}80%{opacity:1}100%{left:78%;opacity:0}}
+@keyframes docArrive{to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes tickPop{to{opacity:1;transform:scale(1)}}
+@keyframes resultShow{to{opacity:1}}
+@keyframes introLoad{to{width:100%}}
+@media(max-width:480px){.intro-checks{gap:7px}.intro-check{min-height:94px;padding:10px 4px}.intro-check .doc-name{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#startupIntro *{animation:none!important;opacity:1!important;transform:none!important}.intro-track i{width:100%!important}}
+
+/* Additional ornamental geometry throughout the workspace */
+@keyframes innerGeoRotate{0%{transform:rotate(0deg) translate3d(0,0,0)}50%{transform:rotate(180deg) translate3d(9px,-7px,0)}100%{transform:rotate(360deg) translate3d(0,0,0)}}
+@keyframes innerGeoSlide{0%,100%{transform:translateX(-12px) rotate(0deg);opacity:.18}50%{transform:translateX(16px) rotate(35deg);opacity:.42}}
+.hero:after{animation:float 8s ease-in-out infinite,innerGeoRotate 28s linear infinite}
+.hero:before{animation:float 10s ease-in-out infinite,innerGeoRotate 34s linear infinite reverse}
+.panel,.workspace,.extraSection,.wsCard,.lawCard,.riskCard{position:relative;isolation:isolate}
+.panel:after,.workspace:after,.extraSection:after,.wsCard:after,.lawCard:after,.riskCard:after{content:"";position:absolute;z-index:-1;right:-34px;top:-42px;width:118px;height:118px;border:1px solid #d8b45f55;transform:rotate(45deg);border-radius:16px;animation:innerGeoRotate 24s linear infinite}
+.panel:before,.workspace:before,.extraSection:before,.wsCard:before,.lawCard:before,.riskCard:before{content:"";position:absolute;z-index:-1;left:-44px;bottom:-55px;width:105px;height:105px;border:1px solid #d8b45f44;transform:rotate(45deg);border-radius:50%;animation:innerGeoSlide 13s ease-in-out infinite}
+.workspace,.extraSection{overflow:hidden}
+.workspace{background-image:linear-gradient(135deg,transparent 0 48%,#e8c0680b 48.2% 48.6%,transparent 48.8%),linear-gradient(45deg,transparent 0 70%,#0d234508 70.2% 70.6%,transparent 70.8%)}
+.wsCard:after{width:76px;height:76px;right:-22px;top:-28px;animation-duration:18s}
+.panel:after{width:92px;height:92px;animation-duration:30s}
+#checklist .progressBox{position:relative}
+#checklist .progressBox:after{content:"";position:absolute;right:8px;top:8px;width:24px;height:24px;border:1px solid #d8b45f88;transform:rotate(45deg);animation:innerGeoRotate 9s linear infinite}
+@media(prefers-reduced-motion:reduce){.panel:before,.panel:after,.workspace:before,.workspace:after,.extraSection:before,.extraSection:after,.wsCard:before,.wsCard:after,.lawCard:before,.lawCard:after,.riskCard:before,.riskCard:after,.hero:before,.hero:after,.hero-shape,.goldline:after,.brandmark,.brandmark span{animation:none!important}}
+</style></head>
+<body>
+
+<div id="startupIntro" role="status" aria-label="ভূমি সহায়ক চালু হচ্ছে">
+  <div class="geo" aria-hidden="true">
+    <div class="geo-grid"></div>
+    <span class="geo-poly p1"></span>
+    <span class="geo-poly p2"></span>
+    <span class="geo-poly p3"></span>
+    <span class="geo-poly p4"></span>
+  </div>
+  <div class="intro-inner">
+    <div class="intro-mark" aria-hidden="true"><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="mark-core">⌂</span></div>
+    <h1 class="intro-title">ভূমি <span>সহায়ক</span></h1>
+    <p class="intro-sub">দলিল, খতিয়ান ও নামজারি পরস্পর যাচাই করা হচ্ছে</p>
+    <div class="intro-stage">
+      <div class="match-rail" aria-hidden="true">
+        <div class="match-line"></div>
+        <div class="match-beam"></div>
+        <div class="match-hub" id="introMatchStatus">⇄ তথ্য মিলছে...</div>
+      </div>
+      <div class="intro-checks">
+        <div class="intro-check" id="docCardDeed"><span class="doc-icon">▧</span><span class="doc-name">দলিল</span><span class="doc-tag">দাগ ও মালিক</span><span class="tick">✓</span></div>
+        <div class="intro-check" id="docCardKhatian"><span class="doc-icon">▤</span><span class="doc-name">খতিয়ান</span><span class="doc-tag">জরিপ রেকর্ড</span><span class="tick">✓</span></div>
+        <div class="intro-check" id="docCardMutation"><span class="doc-icon">▣</span><span class="doc-name">নামজারি</span><span class="doc-tag">হালনাগাদ মিউটেশন</span><span class="tick">✓</span></div>
+      </div>
+    </div>
+    <div class="intro-result">✓ দলিল, খতিয়ান ও নামজারি মিলেছে — প্রস্তুত!</div>
+    <div class="intro-track"><i></i></div>
+    <button class="intro-skip" type="button" onclick="document.getElementById('startupIntro')?.classList.add('hide')">এড়িয়ে যান</button>
+  </div>
+</div>
+
+<header><div class="wrap bar"><a class="brand" href="index.html"><span class="brandmark"><span>⌂</span></span><span>ভূমি সহায়ক</span></a><nav><a href="index.html">মূল পেজ</a><a href="#checklist">চেকলিস্ট</a><a href="#documents">ডকুমেন্ট</a><a href="#lawLibrary">আইন ও গেজেট</a></nav><a class="back" href="index.html">← মূল পেজ</a></div></header>
+<section class="hero">
+  <div class="gridline"></div>
+  <div class="hero-geo-layer" aria-hidden="true">
+    <span class="hero-shape diamond"></span>
+    <span class="hero-shape ring"></span>
+    <span class="hero-shape tri"></span>
+    <span class="hero-shape node"></span>
+  </div>
+  <div class="wrap"><div class="eyebrow">BANGLADESH LAND DOCUMENT GUIDE</div><h1>জমির কাগজপত্র<br><span style="color:#e8c068">ও মালিকানা যাচাই</span></h1><div class="goldline"></div><p>জমি কেনা, নামজারি, ওয়ারিশ, হেবা বা জমির বিরোধ—আপনার কাজ অনুযায়ী প্রয়োজনীয় কাগজের তালিকা দেখুন। প্রতিটি কাগজ হাতে পেলে টিক দিন, অগ্রগতি সংরক্ষিত থাকবে আপনার এই ব্রাউজারেই।</p><div class="heroStats"><span class="stat">✦ সম্পূর্ণ বিনামূল্যে</span><span class="stat">✦ ফোনেই ব্যবহারযোগ্য</span></div></div>
+</section>
+<main class="wrap" id="checklist">
+<div class="intro"><div><div class="eyebrow">DOCUMENT CHECK / ০১</div><h2>আপনার কাজ বাছুন</h2><p>কাজের ধরন অনুযায়ী চেকলিস্ট বদলে যাবে।</p></div><div class="progressBox"><div class="progressTop"><span>সামগ্রিক অগ্রগতি</span><b id="progressText">০%</b></div><div class="track"><div class="fill" id="progressFill"></div></div></div></div>
+<div class="layout"><aside class="side"><h3>কাজের ধরন</h3><div id="tabs"></div></aside><section class="panel"><div class="panelHead"><div><h2 id="listTitle">জমি কেনার আগে</h2><p id="listDesc">বিক্রেতার মালিকানা ও জমির অবস্থা যাচাই করুন।</p></div><span class="count" id="count">০ / ০ সম্পন্ন</span></div><div class="items" id="items"></div><div class="note" id="note">মনে রাখবেন: শুধু কাগজের কপি দেখলেই যথেষ্ট নয়—মূল দলিল, সরকারি রেকর্ড, দখল ও মামলা/বন্ধকের অবস্থা আলাদাভাবে যাচাই করুন।</div><div class="actions"><button class="btn primary" onclick="window.print()">প্রিন্ট / PDF সংরক্ষণ</button><button class="btn" id="reset">এই তালিকা রিসেট</button><button class="btn gold" id="allCheck">সবগুলো টিক দিন</button></div></section></div>
+<section class="summary" id="report"><div><h3>আপনার যাচাই রিপোর্ট</h3><p id="reportText">চেকলিস্ট পূরণ করলে এখানে অগ্রগতি দেখা যাবে। প্রিন্ট / PDF দিয়ে রিপোর্ট সংরক্ষণ করুন।</p></div><strong id="reportPct">০%</strong></section>
+</main>
+
+<section class="extraSection" id="documents">
+  <h2>ডকুমেন্ট ম্যানেজমেন্ট</h2>
+  <p class="sub">আপনার জমির কাগজের কপি এই ব্রাউজারেই সংরক্ষণ করুন। সংবেদনশীল কাগজ আপলোডের আগে ডিভাইসটি নিরাপদ কি না নিশ্চিত করুন।</p>
+  <div class="moduleGrid">
+    <div class="moduleCard">
+      <h3>নতুন ডকুমেন্ট যোগ করুন</h3>
+      <div class="fieldGrid">
+        <label>জমি / ফাইলের নাম<input id="docLand" placeholder="যেমন: মিরপুরের জমি"></label>
+        <label>কাগজের ধরন<select id="docType"><option>দলিল</option><option>খতিয়ান / পর্চা</option><option>নামজারি / DCR</option><option>খাজনার দাখিলা</option><option>মৌজা ম্যাপ</option><option>NID / পরিচয়পত্র</option><option>ওয়ারিশ সনদ</option><option>অন্যান্য</option></select></label>
+      </div>
+      <p><input id="docFile" type="file" accept=".pdf,image/*"></p>
+      <button class="btn primary noPrint" id="uploadDoc">ফাইল সংরক্ষণ</button>
+      <p class="sub" id="docStatus" aria-live="polite">PDF বা ছবি নির্বাচন করুন।</p>
+    </div>
+    <div class="moduleCard">
+      <h3>সংরক্ষিত ডকুমেন্ট</h3>
+      <div id="docList"><p class="sub">এখনও কোনো ফাইল যোগ করা হয়নি।</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="extraSection" id="cost">
+  <h2>জমি কেনা-বেচার খরচের হিসাব</h2>
+  <p class="sub">এটি আনুমানিক বাজেট তৈরির ক্যালকুলেটর। হারগুলো নিজে সংশ্লিষ্ট সাব-রেজিস্ট্রি অফিস / সরকারি প্রজ্ঞাপন থেকে যাচাই করে বসান।</p>
+  <div class="moduleGrid">
+    <div class="moduleCard">
+      <h3>হিসাবের তথ্য</h3>
+      <div class="fieldGrid">
+        <label>দলিলে ঘোষিত মূল্য (৳)<input id="dealValue" type="number" min="0" value="0"></label>
+        <label>স্ট্যাম্প ডিউটি (%)<input id="stampRate" type="number" min="0" step="0.01" value="0"></label>
+        <label>রেজিস্ট্রেশন ফি (%)<input id="regRate" type="number" min="0" step="0.01" value="0"></label>
+        <label>স্থানীয় / উৎসে কর (%)<input id="taxRate" type="number" min="0" step="0.01" value="0"></label>
+        <label>অন্যান্য খরচ (৳)<input id="otherCost" type="number" min="0" value="0"></label>
+      </div>
+      <button class="btn gold noPrint" id="calcCost" style="margin-top:12px">হিসাব করুন</button>
+    </div>
+    <div class="moduleCard">
+      <h3>আনুমানিক হিসাব</h3>
+      <div class="resultBox"><span>মোট আনুমানিক অতিরিক্ত খরচ</span><br><strong id="costTotal">৳০</strong></div>
+      <p id="costBreakdown" class="sub">মূল্য ও হার বসিয়ে হিসাব করুন।</p>
+      <p class="sub">এই ফলাফল সরকারি ফি-র চূড়ান্ত কোটেশন নয়। এলাকা, সম্পত্তির শ্রেণি, দলিলের ধরন ও সর্বশেষ অর্থ আইন / গেজেট অনুযায়ী হার বদলাতে পারে।</p>
+    </div>
+  </div>
+</section>
+
+<section class="extraSection" id="lawLibrary">
+  <h2>জমি কেনা-বেচা সংক্রান্ত আইন ও সরকারি গেজেট</h2>
+  <p class="sub">নিচে জমি হস্তান্তর, রেজিস্ট্রি, কর, মালিকানা, দখল ও বিরোধে প্রাসঙ্গিক প্রধান আইন/বিধিমালার সরকারি উৎস দেওয়া হলো। পূর্ণ ও সর্বশেষ তালিকার জন্য ভূমি পিডিয়ার আইন সূচি দেখুন।</p>
+  <div class="lawList">
+    <div class="lawItem"><b>সম্পত্তি হস্তান্তর আইন, ১৮৮২</b><p>বিক্রয়, হস্তান্তর, বন্ধক ও স্থাবর সম্পত্তির অধিকার।</p><a href="https://bdlaws.minlaw.gov.bd/act-print-48.html" target="_blank" rel="noopener">সরকারি আইনপাঠ</a></div>
+    <div class="lawItem"><b>রেজিস্ট্রেশন আইন, ১৯০৮</b><p>দলিল নিবন্ধন, বাধ্যতামূলক নিবন্ধন ও রেজিস্ট্রি প্রক্রিয়া।</p><a href="https://bdlaws.minlaw.gov.bd/act-print-90.html" target="_blank" rel="noopener">সরকারি আইনপাঠ</a></div>
+    <div class="lawItem"><b>স্ট্যাম্প আইন, ১৮৯৯</b><p>দলিলের স্ট্যাম্প শুল্ক ও সংশ্লিষ্ট বিধান।</p><a href="https://bdlaws.minlaw.gov.bd/act-print-77.html" target="_blank" rel="noopener">সরকারি আইনপাঠ</a></div>
+    <div class="lawItem"><b>রাষ্ট্রীয় অধিগ্রহণ ও প্রজাস্বত্ব আইন, ১৯৫০</b><p>রেকর্ড, প্রজাস্বত্ব ও ভূমি ব্যবস্থাপনার গুরুত্বপূর্ণ বিধান।</p><a href="https://bdlaws.minlaw.gov.bd/act-print-241.html" target="_blank" rel="noopener">সরকারি আইনপাঠ</a></div>
+    <div class="lawItem"><b>ভূমি সংস্কার আইন, ২০২৩</b><p>ভূমি সংস্কার-সংক্রান্ত বর্তমান আইন।</p><a href="https://bhumipedia.land.gov.bd/ebook/pdf/view/294" target="_blank" rel="noopener">সরকারি গেজেট / আইনপাঠ</a></div>
+    <div class="lawItem"><b>ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন, ২০২৩</b><p>ভূমি জালিয়াতি, প্রতারণা ও অবৈধ দখল বিষয়ে বিধান।</p><a href="https://bhumipedia.land.gov.bd/last/act/view/669" target="_blank" rel="noopener">সরকারি আইনপাঠ</a></div>
+    <div class="lawItem"><b>ভূমি অপরাধ প্রতিরোধ ও প্রতিকার বিধিমালা, ২০২৪</b><p>২০২৩ সালের আইনের অধীন প্রণীত বিধিমালা।</p><a href="https://bhumipedia.land.gov.bd/last/act/view/331" target="_blank" rel="noopener">সরকারি বিধিমালা</a></div>
+    <div class="lawItem"><b>ভূমি উন্নয়ন কর আইন, ২০২৩</b><p>ভূমি উন্নয়ন কর নির্ধারণ ও আদায়।</p><a href="https://bhumipedia.land.gov.bd/last/act/view/751" target="_blank" rel="noopener">সরকারি আইনপাঠ</a></div>
+    <div class="lawItem"><b>স্থাবর সম্পত্তি অধিগ্রহণ ও হুকুমদখল আইন, ২০১৭</b><p>সরকারি অধিগ্রহণ / হুকুমদখল সংক্রান্ত বিধান।</p><a href="https://bhumipedia.land.gov.bd/acts" target="_blank" rel="noopener">ভূমি পিডিয়ার আইন সূচি</a></div>
+    <div class="lawItem"><b>চুক্তি আইন, ১৮৭২</b><p>বায়না, চুক্তি, সম্মতি ও চুক্তিগত দায়।</p><a href="https://bdlaws.minlaw.gov.bd/act-print-26.html" target="_blank" rel="noopener">সরকারি আইনপাঠ</a></div>
+    <div class="lawItem"><b>সুনির্দিষ্ট প্রতিকার আইন, ১৮৭৭</b><p>সম্পত্তির দখল পুনরুদ্ধার ও চুক্তি বাস্তবায়নসহ প্রতিকার।</p><a href="https://bdlaws.minlaw.gov.bd/act-36/act-part-print-31.html" target="_blank" rel="noopener">সরকারি আইনপাঠ</a></div>
+    <div class="lawItem"><b>তামাদি আইন, ১৯০৮</b><p>মামলা ও আবেদনের সময়সীমা-সংক্রান্ত বিধান।</p><a href="https://bdlaws.minlaw.gov.bd/act-print-88.html" target="_blank" rel="noopener">সরকারি আইনপাঠ</a></div>
+    <div class="lawItem"><b>বণ্টন আইন, ১৮৯৩</b><p>যৌথ সম্পত্তির বণ্টন ও আদালতের মাধ্যমে বিক্রয় সংক্রান্ত বিধান।</p><a href="https://bdlaws.minlaw.gov.bd/act-print-68.html" target="_blank" rel="noopener">সরকারি আইনপাঠ</a></div>
+  </div>
+  <div class="note">এটি জমি কেনা-বেচায় প্রাসঙ্গিক প্রধান আইনগুলোর একটি প্রাথমিক তালিকা—বাংলাদেশের সব গেজেট / সব সংশোধনী এখানে সংযুক্ত হয়েছে এমন দাবি নয়। নতুন আইন, সংশোধনী, বিধিমালা, প্রজ্ঞাপন ও স্থানীয় প্রযোজ্যতা যাচাই করতে <a href="https://bhumipedia.land.gov.bd/acts" target="_blank" rel="noopener"><b>ভূমি পিডিয়ার সরকারি আইন সূচি</b></a> এবং <a href="https://bdlaws.minlaw.gov.bd/" target="_blank" rel="noopener"><b>বাংলাদেশ কোড</b></a> দেখুন।</div>
+</section>
+
+<section class="workspace" id="myLand">
+  <h2>আমার জমির পোর্টফোলিও</h2>
+  <p class="hint">নিজের জমির মৌলিক তথ্য এক জায়গায় রাখুন। তথ্য এই ডিভাইসের ব্রাউজারেই থাকবে; এখানে কোনো সরকারি রেকর্ড যাচাই করা হয় না।</p>
+  <div class="wsGrid">
+    <div class="wsCard">
+      <h3>নতুন জমি যোগ করুন</h3>
+      <div class="wsFields">
+        <label>জমির নাম<input id="landName" placeholder="যেমন: গ্রামের বাড়ির জমি"></label>
+        <label>জেলা<input id="landDistrict" placeholder="জেলা"></label>
+        <label>উপজেলা<input id="landUpazila" placeholder="উপজেলা"></label>
+        <label>মৌজা<input id="landMouza" placeholder="মৌজার নাম"></label>
+        <label>JL নম্বর<input id="landJL" placeholder="JL নম্বর"></label>
+        <label>খতিয়ান নম্বর<input id="landKhatian" placeholder="খতিয়ান"></label>
+        <label>দাগ নম্বর<input id="landDag" placeholder="দাগ"></label>
+        <label>জমির পরিমাণ / একক<input id="landArea" placeholder="যেমন: ৫ শতাংশ"></label>
+        <label>বর্তমান মালিক<input id="landOwner" placeholder="মালিকের নাম"></label>
+        <label>অবস্থা<select id="landStatus"><option>নিজ মালিকানাধীন</option><option>যৌথ / ওয়ারিশি</option><option>কেনার প্রক্রিয়ায়</option><option>বিক্রির প্রক্রিয়ায়</option><option>বিরোধ / যাচাই চলমান</option></select></label>
+      </div>
+      <div class="wsActions"><button class="btn primary noPrint" id="addLand">জমি সংরক্ষণ</button></div>
+    </div>
+    <div class="wsCard">
+      <h3>সংরক্ষিত জমি</h3>
+      <div id="landList" class="wsList"><p class="hint">এখনও কোনো জমি যোগ করা হয়নি।</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="workspace" id="ownershipHistory">
+  <h2>মালিকানা ইতিহাস / টাইমলাইন</h2>
+  <p class="hint">নির্বাচিত জমির পূর্ববর্তী ও বর্তমান মালিকানা পরিবর্তনের তথ্য নিজে যোগ করুন। এটি দলিল বা সরকারি রেকর্ডের বিকল্প নয়।</p>
+  <div class="wsFields">
+    <label>জমি নির্বাচন<select id="historyLand"></select></label>
+    <label>তারিখ<input id="historyDate" type="date"></label>
+    <label>পূর্ববর্তী মালিক<input id="historyFrom" placeholder="পূর্ববর্তী মালিক"></label>
+    <label>নতুন মালিক<input id="historyTo" placeholder="নতুন মালিক"></label>
+    <label>পরিবর্তনের ধরন<select id="historyType"><option>ক্রয়-বিক্রয়</option><option>ওয়ারিশ</option><option>হেবা / দান</option><option>বণ্টন</option><option>আদালতের আদেশ</option><option>অন্যান্য</option></select></label>
+    <label>দলিল / রেফারেন্স নম্বর<input id="historyRef" placeholder="দলিল নম্বর (ঐচ্ছিক)"></label>
+  </div>
+  <div class="wsActions"><button class="btn primary noPrint" id="addHistory">ইতিহাস যোগ করুন</button></div>
+  <div id="historyList" class="wsList"></div>
+</section>
+
+<section class="workspace" id="reminders">
+  <h2>রিমাইন্ডার ও কাজের তালিকা</h2>
+  <p class="hint">খাজনা, অফিসে যোগাযোগ, কাগজ সংগ্রহ বা অন্যান্য কাজের তারিখ লিখে রাখুন। ব্রাউজার বন্ধ থাকলে স্বয়ংক্রিয় নোটিফিকেশন নাও আসতে পারে।</p>
+  <div class="wsFields">
+    <label>কাজের নাম<input id="remTitle" placeholder="যেমন: ভূমি উন্নয়ন কর পরিশোধ"></label>
+    <label>তারিখ<input id="remDate" type="date"></label>
+    <label>সংশ্লিষ্ট জমি<select id="remLand"></select></label>
+    <label>নোট<input id="remNote" placeholder="প্রয়োজনীয় তথ্য"></label>
+  </div>
+  <div class="wsActions"><button class="btn primary noPrint" id="addReminder">রিমাইন্ডার যোগ করুন</button></div>
+  <div id="reminderList" class="wsList"></div>
+</section>
+
+<section class="workspace" id="compare">
+  <h2>দলিল ও খতিয়ান তথ্য তুলনা</h2>
+  <p class="hint">দলিল ও খতিয়ান থেকে তথ্য হাতে লিখে তুলনা করুন। এটি OCR বা সরকারি ডাটাবেস যাচাই নয়; বানান/ফরম্যাটের পার্থক্যও থাকতে পারে।</p>
+  <div class="wsGrid">
+    <div class="wsCard"><h3>দলিলের তথ্য</h3><div class="wsFields">
+      <label>মালিকের নাম<input id="deedOwner"></label><label>দাগ নম্বর<input id="deedDag"></label><label>খতিয়ান নম্বর<input id="deedKhatian"></label><label>জমির পরিমাণ<input id="deedArea"></label>
+    </div></div>
+    <div class="wsCard"><h3>খতিয়ানের তথ্য</h3><div class="wsFields">
+      <label>মালিকের নাম<input id="recordOwner"></label><label>দাগ নম্বর<input id="recordDag"></label><label>খতিয়ান নম্বর<input id="recordKhatian"></label><label>জমির পরিমাণ<input id="recordArea"></label>
+    </div></div>
+  </div>
+  <div class="wsActions"><button class="btn gold noPrint" id="compareDocs">তুলনা করুন</button></div>
+  <div id="compareResult" aria-live="polite"></div>
+</section>
+
+<section class="workspace" id="riskAnalysis">
+  <h2>Land Risk Analysis</h2>
+  <p class="hint">লেনদেনের আগে কোন কোন বিষয় যাচাই করা বাকি তা চিহ্নিত করুন। এটি ঝুঁকির প্রাথমিক চেকলিস্ট, আইনি মতামত বা মালিকানা নিশ্চয়তা নয়।</p>
+  <div class="wsGrid" id="riskChecks">
+    <label class="item"><input type="checkbox" value="মূল ও বায়া দলিলের ধারাবাহিকতা যাচাই হয়েছে"><span><b>মূল ও বায়া দলিলের ধারাবাহিকতা যাচাই হয়েছে</b></span></label>
+    <label class="item"><input type="checkbox" value="সর্বশেষ খতিয়ান ও নামজারি মিলেছে"><span><b>সর্বশেষ খতিয়ান ও নামজারি মিলেছে</b></span></label>
+    <label class="item"><input type="checkbox" value="দাগ, পরিমাণ ও মৌজা ম্যাপ মিলেছে"><span><b>দাগ, পরিমাণ ও মৌজা ম্যাপ মিলেছে</b></span></label>
+    <label class="item"><input type="checkbox" value="বাস্তব দখল ও সীমানা দেখা হয়েছে"><span><b>বাস্তব দখল ও সীমানা দেখা হয়েছে</b></span></label>
+    <label class="item"><input type="checkbox" value="ওয়ারিশ ও বিক্রয়যোগ্য অংশ যাচাই হয়েছে"><span><b>ওয়ারিশ ও বিক্রয়যোগ্য অংশ যাচাই হয়েছে</b></span></label>
+    <label class="item"><input type="checkbox" value="বন্ধক, মামলা ও নিষেধাজ্ঞা খোঁজ নেওয়া হয়েছে"><span><b>বন্ধক, মামলা ও নিষেধাজ্ঞা খোঁজ নেওয়া হয়েছে</b></span></label>
+    <label class="item"><input type="checkbox" value="অধিগ্রহণ ও সরকারি শ্রেণি যাচাই হয়েছে"><span><b>অধিগ্রহণ ও সরকারি শ্রেণি যাচাই হয়েছে</b></span></label>
+    <label class="item"><input type="checkbox" value="ভূমি আইনজীবী / সংশ্লিষ্ট অফিসে যাচাই হয়েছে"><span><b>ভূমি আইনজীবী / সংশ্লিষ্ট অফিসে যাচাই হয়েছে</b></span></label>
+  </div>
+  <div class="wsActions"><button class="btn primary noPrint" id="runRisk">ঝুঁকি রিপোর্ট তৈরি</button></div>
+  <div id="riskResult"></div>
+</section>
+
+<section class="workspace" id="govServices">
+  <h2>সরকারি ভূমি সেবা ও অফিস</h2>
+  <p class="hint">সরকারি পোর্টালে যাওয়ার লিংক। সেবা ও ওয়েব ঠিকানা পরিবর্তিত হতে পারে; ব্যক্তিগত তথ্য দেওয়ার আগে ঠিকানাটি সরকারি কি না যাচাই করুন।</p>
+  <div class="lawList">
+    <div class="lawItem"><b>ভূমি মন্ত্রণালয়</b><p>নীতিমালা, নোটিশ ও মন্ত্রণালয়ের তথ্য।</p><a href="https://minland.gov.bd/" target="_blank" rel="noopener">সরকারি ওয়েবসাইট</a></div>
+    <div class="lawItem"><b>ভূমি সেবা</b><p>ভূমি-সংক্রান্ত অনলাইন সেবা ও নির্দেশনা।</p><a href="https://land.gov.bd/" target="_blank" rel="noopener">সরকারি পোর্টাল</a></div>
+    <div class="lawItem"><b>ই-পর্চা</b><p>খতিয়ান / পর্চা সংক্রান্ত অনলাইন সেবা।</p><a href="https://eporcha.gov.bd/" target="_blank" rel="noopener">সরকারি পোর্টাল</a></div>
+    <div class="lawItem"><b>ভূমি উন্নয়ন কর</b><p>ভূমি উন্নয়ন কর সংক্রান্ত সেবা।</p><a href="https://ldtax.gov.bd/" target="_blank" rel="noopener">সরকারি পোর্টাল</a></div>
+    <div class="lawItem"><b>ভূমি পিডিয়া</b><p>আইন, বিধিমালা ও পরিপত্রের সংগ্রহ।</p><a href="https://bhumipedia.land.gov.bd/" target="_blank" rel="noopener">সরকারি তথ্যভান্ডার</a></div>
+    <div class="lawItem"><b>বাংলাদেশ আইন</b><p>প্রচলিত আইন ও আইনপাঠ।</p><a href="https://bdlaws.minlaw.gov.bd/" target="_blank" rel="noopener">বাংলাদেশ কোড</a></div>
+  </div>
+</section>
+
+<section class="workspace" id="localSecurity">
+  <h2>ডেটা সুরক্ষা ও ব্যাকআপ ফাইল</h2>
+  <p class="hint">Cloud Backup যোগ করা হয়নি। তবে এই ডিভাইসে রাখা পোর্টফোলিও, টাইমলাইন ও রিমাইন্ডারের JSON ব্যাকআপ ডাউনলোড করে পরে Restore করতে পারবেন। সংবেদনশীল তথ্য শেয়ার করবেন না।</p>
+  <div class="wsActions noPrint">
+    <button class="btn primary" id="exportData">ডেটা Export</button>
+    <label class="btn">JSON Restore<input id="importData" type="file" accept="application/json" hidden></label>
+  </div>
+  <p class="hint" id="backupStatus" aria-live="polite"></p>
+  <div class="note">এই সংস্করণে অনলাইন User Login, Google Login, সার্ভার-ভিত্তিক এনক্রিপশন বা বহু-ডিভাইস সিঙ্ক নেই—এসব চালু করতে নিরাপদ ব্যাকএন্ড ও অ্যাকাউন্ট সিস্টেম প্রয়োজন।</div>
+</section>
+
+<footer><div class="wrap"><b>ভূমি সহায়ক</b> · বাংলাদেশের জমি-সংক্রান্ত তথ্য, সহজ বাংলায়।<br>এই চেকলিস্ট সাধারণ তথ্যের সহায়ক; এটি আইনি মতামত বা সরকারি মালিকানা-নিশ্চয়তা নয়। জমি কেনার আগে আইনজীবী/সংশ্লিষ্ট ভূমি অফিসে কাগজ যাচাই করুন।</div></footer>
+<script>
+const groups=[
+{title:"জমি কেনার আগে",desc:"বিক্রেতার মালিকানা, জমির পরিমাণ ও ঝুঁকি যাচাই করুন।",note:"বায়া দলিলের ধারাবাহিকতা, সাব-রেজিস্ট্রি অফিসের রেকর্ড, দখল, বন্ধক ও মামলা যাচাই না করে বায়না বা টাকা পরিশোধ করবেন না।",items:[
+["মূল দলিল","মূল দলিলের দাগ, খতিয়ান, পরিমাণ ও মালিকের নাম মিলিয়ে দেখুন।"],["বায়া দলিল / পূর্ববর্তী দলিল","মালিকানা কীভাবে বর্তমান বিক্রেতার কাছে এসেছে তা ধারাবাহিকভাবে যাচাই করুন।"],["সিএস, এসএ, আরএস ও বিএস খতিয়ান","প্রযোজ্য সব জরিপের রেকর্ড ও মালিকের নাম মিলিয়ে নিন।"],["নামজারি খতিয়ান ও DCR","নামজারি আদেশ, খতিয়ান ও ডিসিআর যাচাই করুন।"],["সর্বশেষ ভূমি উন্নয়ন করের দাখিলা","দাখিলার হোল্ডিং, জমির পরিমাণ ও মালিকের তথ্য মিলিয়ে নিন।"],["মৌজা ম্যাপ / নকশা","দাগের অবস্থান, সীমানা ও রাস্তার সংযোগ বুঝে নিন।"],["বিক্রেতার NID ও ছবি","দলিলের বিক্রেতা ও বর্তমান বিক্রেতা একই ব্যক্তি কি না যাচাই করুন।"],["দখল ও সীমানা সরেজমিনে","জমি বাস্তবে বুঝে দেখুন; প্রতিবেশী ও স্থানীয়ভাবে সীমানা নিশ্চিত করুন।"],["বন্ধক, মামলা ও অধিগ্রহণ যাচাই","ব্যাংক ঋণ, আদালতের নিষেধাজ্ঞা, অধিগ্রহণ বা খাস/অর্পিত সম্পত্তির ঝুঁকি যাচাই করুন।"],["ওয়ারিশ / বণ্টন সংক্রান্ত কাগজ","বিক্রেতা ওয়ারিশ হলে সব ওয়ারিশ এবং তাঁর বিক্রয়যোগ্য অংশ যাচাই করুন।"]]},
+{title:"নামজারি / মিউটেশন",desc:"মালিকানা পরিবর্তনের পর রেকর্ড হালনাগাদের কাগজ গুছিয়ে নিন।",items:[
+["রেজিস্ট্রি করা দলিল","ক্রয়, হেবা, বিনিময় বা অন্য উৎসের প্রযোজ্য দলিল।"],["পূর্ববর্তী খতিয়ান","সর্বশেষ প্রযোজ্য CS/SA/RS/BS বা BRS খতিয়ান।"],["আবেদনকারীর NID","জাতীয় পরিচয়পত্রের কপি ও প্রয়োজনীয় পরিচয় তথ্য।"],["ভূমি উন্নয়ন করের দাখিলা","প্রযোজ্য ক্ষেত্রে হালনাগাদ কর পরিশোধের প্রমাণ।"],["ওয়ারিশ সনদ / মৃত্যু সনদ","উত্তরাধিকার সূত্রে হলে প্রযোজ্য সনদ।"],["বণ্টননামা / আপসনামা","যদি জমি ভাগ বা অংশ নির্ধারণ হয়ে থাকে।"],["আদালতের রায় / ডিক্রি","মালিকানা আদালতের আদেশে এলে সত্যায়িত/প্রযোজ্য কপি।"],["মৌজা, দাগ ও জমির পরিমাণের বিবরণ","আবেদনের তথ্যের সঙ্গে দলিল ও রেকর্ডের মিল।"]]},
+{title:"ওয়ারিশ সূত্রে জমি",desc:"মৃত মালিকের উত্তরাধিকারী ও প্রাপ্য অংশের কাগজ যাচাই করুন।",items:[
+["মৃত্যু সনদ","মৃত মালিকের মৃত্যু নিবন্ধনের প্রমাণ।"],["ওয়ারিশ সনদ","সকল বৈধ ওয়ারিশের নামসহ সংশ্লিষ্ট কর্তৃপক্ষের সনদ।"],["মৃত ব্যক্তির মূল দলিল","মৃত ব্যক্তির মালিকানার উৎস ও দলিলের ধারাবাহিকতা।"],["মৃত ব্যক্তির খতিয়ান","প্রযোজ্য CS/SA/RS/BS ও নামজারি রেকর্ড।"],["সকল ওয়ারিশের NID / জন্মনিবন্ধন","পরিচয় ও সম্পর্ক যাচাইয়ের কাগজ।"],["ওয়ারিশদের অংশের হিসাব","প্রযোজ্য ব্যক্তিগত আইন অনুযায়ী অংশ নির্ধারণের কাগজ/হিসাব।"],["বণ্টননামা / আদালতের আদেশ","বণ্টন হয়ে থাকলে নিবন্ধিত বণ্টননামা বা প্রযোজ্য আদেশ।"],["খাজনার দাখিলা","সর্বশেষ ভূমি উন্নয়ন করের প্রমাণ।"]]},
+{title:"হেবা / দান সূত্রে জমি",desc:"দাতা, গ্রহীতা ও দানের দলিলের বৈধতা-সংক্রান্ত কাগজ গুছিয়ে নিন।",items:[
+["হেবা / দান দলিল","প্রযোজ্য আইন অনুযায়ী দলিল ও নিবন্ধন যাচাই করুন।"],["দাতার মালিকানার মূল দলিল","দাতা নিজে কতটুকু জমির মালিক ছিলেন তা যাচাই করুন।"],["দাতার খতিয়ান ও নামজারি","প্রযোজ্য জরিপ ও হালনাগাদ রেকর্ড।"],["দাতা ও গ্রহীতার পরিচয়পত্র","NID/প্রযোজ্য পরিচয়পত্র।"],["দখল হস্তান্তরের প্রমাণ","প্রযোজ্য ক্ষেত্রে দখল হস্তান্তরের বাস্তব তথ্য।"],["সাক্ষী ও দলিলের আনুষঙ্গিক কাগজ","দলিলের সাক্ষী, ছবি, টিপসই ও সংযুক্তি যাচাই।"],["খাজনার দাখিলা","প্রযোজ্য কর পরিশোধের প্রমাণ।"],["নামজারি সংক্রান্ত কাগজ","দানের পর রেকর্ড হালনাগাদের আবেদন/আদেশ।"]]},
+{title:"দাগ ও খতিয়ান যাচাই",desc:"বিভিন্ন জরিপে দাগ নম্বর, মালিক ও জমির পরিমাণের মিল দেখুন।",items:[
+["CS খতিয়ান ও দাগ নম্বর","প্রাথমিক জরিপের দাগ ও মালিকানা তথ্য।"],["SA খতিয়ান ও দাগ নম্বর","এসএ রেকর্ডের দাগ ও জমির পরিমাণ।"],["RS খতিয়ান ও দাগ নম্বর","আরএস রেকর্ডের দাগ, মালিক ও অংশ।"],["BS / BRS খতিয়ান ও দাগ নম্বর","সর্বশেষ প্রযোজ্য জরিপের তথ্য।"],["দাগ পরিবর্তন / সাবেক-হাল তালিকা","এক জরিপের দাগ থেকে পরের জরিপের দাগের যোগসূত্র।"],["মৌজা ম্যাপ","দাগের অবস্থান ও সীমানা মিলিয়ে নিন।"],["দলিল বনাম খতিয়ানের পরিমাণ","দলিল, খতিয়ান ও বাস্তব জমির পরিমাণ তুলনা করুন।"],["অংশ / হিস্যা যাচাই","মোট দাগে বিক্রেতার অংশ এবং বিক্রয়যোগ্য পরিমাণ হিসাব করুন।"]]},
+{title:"মামলা ও জমির বিরোধ",desc:"বিতর্ক, দখল, বন্ধক বা সরকারি অধিগ্রহণের ঝুঁকি যাচাই করুন।",items:[
+["মামলার আরজি / plaint ও নথি","জমি নিয়ে চলমান মামলা আছে কি না খোঁজ নিন।"],["আদালতের আদেশ / নিষেধাজ্ঞা","অস্থায়ী বা স্থায়ী নিষেধাজ্ঞা এবং স্থিতাবস্থা আদেশ যাচাই।"],["রায় / ডিক্রি / আপিলের অবস্থা","মামলার সর্বশেষ অবস্থা ও আপিল আছে কি না।"],["বন্ধক / ঋণ সংক্রান্ত কাগজ","ব্যাংক বা আর্থিক প্রতিষ্ঠানে বন্ধক আছে কি না।"],["অধিগ্রহণ / LA নোটিশ","সরকারি অধিগ্রহণ বা হুকুমদখলের নোটিশ আছে কি না।"],["খাস / অর্পিত / পরিত্যক্ত সম্পত্তি যাচাই","জমির সরকারি শ্রেণি ও রেকর্ড পরীক্ষা করুন।"],["দখলের প্রমাণ ও সাক্ষ্য","বাস্তব দখল, সীমানা ও স্থানীয় বিরোধের তথ্য।"],["আইনজীবীর লিখিত মতামত","জটিল বিরোধে অভিজ্ঞ ভূমি আইনজীবীর মতামত নিন।"]]}
+];
+const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+let active=0, checked=JSON.parse(localStorage.getItem("bhumiChecklist")||"{}");
+const tabs=document.getElementById("tabs"),items=document.getElementById("items");
+function save(){localStorage.setItem("bhumiChecklist",JSON.stringify(checked))}
+function renderTabs(){tabs.innerHTML=groups.map((g,i)=>`<button class="tab ${i===active?'active':''}" data-i="${i}"><span class="num">${bn(i+1)}</span><span>${g.title}<small>${bn(g.items.length)}টি কাগজ</small></span></button>`).join("");tabs.querySelectorAll("button").forEach(b=>b.onclick=()=>{active=+b.dataset.i;render()})}
+function render(){const g=groups[active];renderTabs();document.getElementById("listTitle").textContent=g.title;document.getElementById("listDesc").textContent=g.desc;document.getElementById("note").textContent=g.note||"কাগজের নাম ও তথ্য আপনার জমির ধরন, এলাকা এবং আবেদনের পরিস্থিতি অনুযায়ী ভিন্ন হতে পারে। প্রয়োজনীয়তা সংশ্লিষ্ট ভূমি অফিসে নিশ্চিত করুন।";items.innerHTML=g.items.map((it,i)=>{const key=active+"-"+i,done=!!checked[key];return `<label class="item ${done?'done':''}"><input type="checkbox" data-key="${key}" ${done?'checked':''}><span><b>${it[0]}</b><small>${it[1]}</small></span></label>`}).join("");items.querySelectorAll("input").forEach(c=>c.onchange=()=>{checked[c.dataset.key]=c.checked;save();render()});const done=g.items.filter((_,i)=>checked[active+"-"+i]).length;document.getElementById("count").textContent=bn(done)+" / "+bn(g.items.length)+" সম্পন্ন";const total=groups.reduce((s,x)=>s+x.items.length,0),all=Object.values(checked).filter(Boolean).length,pct=Math.round(all/total*100);document.getElementById("progressText").textContent=bn(pct)+"%";document.getElementById("progressFill").style.width=pct+"%";document.getElementById("reportPct").textContent=bn(pct)+"%";document.getElementById("reportText").textContent=`মোট ${bn(all)}টি কাজ সম্পন্ন হয়েছে। ${bn(total-all)}টি বাকি। বর্তমান বিভাগ: ${g.title} — ${bn(done)} / ${bn(g.items.length)} সম্পন্ন।`}
+document.getElementById("reset").onclick=()=>{groups[active].items.forEach((_,i)=>delete checked[active+"-"+i]);save();render()};
+document.getElementById("allCheck").onclick=()=>{groups[active].items.forEach((_,i)=>checked[active+"-"+i]=true);save();render()};
+render();
+
+// Document storage uses IndexedDB so selected PDF/image files stay in this browser.
+const DB_NAME='BhumiSohayokDocs', STORE='documents';
+function openDocDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE,{keyPath:'id',autoIncrement:true})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function refreshDocs(){const db=await openDocDB();const docs=await new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});db.close();const el=document.getElementById('docList');if(!docs.length){el.innerHTML='<p class="sub">এখনও কোনো ফাইল যোগ করা হয়নি।</p>';return}el.innerHTML=docs.map(d=>`<div class="fileRow"><div><b>${escapeDoc(d.name)}</b><small>${escapeDoc(d.land||'জমির নাম দেওয়া হয়নি')} · ${escapeDoc(d.type)} · ${(d.size/1024).toFixed(0)} KB</small></div><div class="noPrint"><button class="btn" onclick="downloadDoc(${d.id})">খুলুন</button> <button class="btn" onclick="deleteDoc(${d.id})">মুছুন</button></div></div>`).join('')}
+function escapeDoc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function downloadDoc(id){const db=await openDocDB();const d=await new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).get(id);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});db.close();if(d){const url=URL.createObjectURL(d.file);const a=document.createElement('a');a.href=url;a.download=d.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}}
+async function deleteDoc(id){const db=await openDocDB();await new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close();refreshDocs()}
+document.getElementById('uploadDoc').addEventListener('click',async()=>{const f=document.getElementById('docFile').files[0],status=document.getElementById('docStatus');if(!f){status.textContent='আগে একটি PDF বা ছবি নির্বাচন করুন।';return}if(f.size>15*1024*1024){status.textContent='ফাইল ১৫ MB-এর কম হতে হবে।';return}try{const db=await openDocDB();await new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).add({name:f.name,type:document.getElementById('docType').value,land:document.getElementById('docLand').value,file:f,size:f.size,added:new Date().toISOString()});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close();document.getElementById('docFile').value='';status.textContent='ফাইলটি এই ব্রাউজারে সংরক্ষিত হয়েছে।';refreshDocs()}catch(e){status.textContent='সংরক্ষণ করা যায়নি। ব্রাউজারের স্টোরেজ অনুমতি পরীক্ষা করুন।'}});
+const money=n=>'৳'+Math.round(n).toLocaleString('bn-BD');
+function calculateCost(){const val=Math.max(0,+document.getElementById('dealValue').value||0),stamp=Math.max(0,+document.getElementById('stampRate').value||0),reg=Math.max(0,+document.getElementById('regRate').value||0),tax=Math.max(0,+document.getElementById('taxRate').value||0),other=Math.max(0,+document.getElementById('otherCost').value||0);const a=val*stamp/100,b=val*reg/100,c=val*tax/100,total=a+b+c+other;document.getElementById('costTotal').textContent=money(total);document.getElementById('costBreakdown').textContent=`স্ট্যাম্প: ${money(a)} · রেজিস্ট্রেশন: ${money(b)} · কর: ${money(c)} · অন্যান্য: ${money(other)} · মোট: ${money(total)}`}
+document.getElementById('calcCost').addEventListener('click',calculateCost);
+refreshDocs().catch(()=>{document.getElementById('docStatus').textContent='এই ব্রাউজারে ফাইল সংরক্ষণ সুবিধা চালু করা যায়নি।'});
+
+// Local-only land workspace (no cloud sync)
+const WS_KEY='bhumiWorkspaceV1';
+let wsData=(()=>{try{return JSON.parse(localStorage.getItem(WS_KEY)||'{"lands":[],"history":[],"reminders":[]}')}catch(e){return {lands:[],history:[],reminders:[]}}})();
+function wsSave(){localStorage.setItem(WS_KEY,JSON.stringify(wsData))}
+function wsEsc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function wsLandOptions(){const opts=wsData.lands.map((l,i)=>`<option value="${i}">${wsEsc(l.name)}</option>`).join('');['historyLand','remLand'].forEach(id=>{const el=document.getElementById(id),old=el.value;el.innerHTML='<option value="">জমি নির্বাচন (ঐচ্ছিক)</option>'+opts;if(old!=='')el.value=old})}
+function renderLands(){const el=document.getElementById('landList');el.innerHTML=wsData.lands.length?wsData.lands.map((l,i)=>`<div class="wsEntry"><div><b>${wsEsc(l.name)}</b><small>${wsEsc([l.district,l.upazila,l.mouza?'মৌজা '+l.mouza:'',l.jl?'JL '+l.jl:'',l.dag?'দাগ '+l.dag:'',l.khatian?'খতিয়ান '+l.khatian:'',l.area,l.owner,l.status].filter(Boolean).join(' · '))}</small></div><button class="btn noPrint" onclick="removeLand(${i})">মুছুন</button></div>`).join(''):'<p class="hint">এখনও কোনো জমি যোগ করা হয়নি।</p>';wsLandOptions()}
+function removeLand(i){if(!confirm('এই জমি এবং এর সঙ্গে যুক্ত ইতিহাস মুছবেন?'))return;wsData.lands.splice(i,1);wsData.history=wsData.history.filter(h=>h.land!==i).map(h=>({...h,land:h.land>i?h.land-1:h.land}));wsData.reminders=wsData.reminders.filter(r=>r.land!==i).map(r=>({...r,land:r.land>i?r.land-1:r.land}));wsSave();renderWorkspace()}
+function renderHistory(){const el=document.getElementById('historyList');el.innerHTML=wsData.history.length?wsData.history.map((h,i)=>`<div class="wsEntry"><div><b>${wsEsc(h.date||'তারিখ নেই')} · ${wsEsc(h.type)}</b><small>${wsEsc(h.from||'অজ্ঞাত')} → ${wsEsc(h.to||'অজ্ঞাত')} · ${wsEsc(wsData.lands[h.land]?.name||'জমি নির্বাচন করা হয়নি')} · ${wsEsc(h.ref||'')}</small></div><button class="btn noPrint" onclick="removeHistory(${i})">মুছুন</button></div>`).join(''):'<p class="hint">এখনও ইতিহাস যোগ করা হয়নি।</p>'}
+function removeHistory(i){wsData.history.splice(i,1);wsSave();renderHistory()}
+function renderReminders(){const el=document.getElementById('reminderList');const today=new Date().toISOString().slice(0,10);el.innerHTML=wsData.reminders.length?wsData.reminders.slice().sort((a,b)=>a.date.localeCompare(b.date)).map((r,i)=>`<div class="wsEntry"><div><b>${wsEsc(r.title)} · ${wsEsc(r.date)}</b><small>${r.date<today?'তারিখ পেরিয়েছে':r.date===today?'আজকের কাজ':'আসন্ন'} · ${wsEsc(r.landName||'সাধারণ')} · ${wsEsc(r.note||'')}</small></div><button class="btn noPrint" onclick="removeReminder(${i})">মুছুন</button></div>`).join(''):'<p class="hint">এখনও রিমাইন্ডার নেই।</p>'}
+function removeReminder(i){wsData.reminders.splice(i,1);wsSave();renderReminders()}
+function renderWorkspace(){renderLands();renderHistory();renderReminders()}
+document.getElementById('addLand').onclick=()=>{const v=id=>document.getElementById(id).value.trim(),name=v('landName');if(!name){alert('জমির নাম লিখুন।');return}wsData.lands.push({name,district:v('landDistrict'),upazila:v('landUpazila'),mouza:v('landMouza'),jl:v('landJL'),khatian:v('landKhatian'),dag:v('landDag'),area:v('landArea'),owner:v('landOwner'),status:v('landStatus')});wsSave();['landName','landDistrict','landUpazila','landMouza','landJL','landKhatian','landDag','landArea','landOwner'].forEach(id=>document.getElementById(id).value='');renderWorkspace()};
+document.getElementById('addHistory').onclick=()=>{const land=document.getElementById('historyLand').value;if(land===''){alert('আগে একটি জমি যোগ করুন এবং নির্বাচন করুন।');return}wsData.history.push({land:+land,date:document.getElementById('historyDate').value,from:document.getElementById('historyFrom').value,to:document.getElementById('historyTo').value,type:document.getElementById('historyType').value,ref:document.getElementById('historyRef').value});wsSave();renderHistory();['historyDate','historyFrom','historyTo','historyRef'].forEach(id=>document.getElementById(id).value='')};
+document.getElementById('addReminder').onclick=()=>{const title=document.getElementById('remTitle').value.trim(),date=document.getElementById('remDate').value,land=document.getElementById('remLand').value;if(!title||!date){alert('কাজের নাম ও তারিখ দিন।');return}wsData.reminders.push({title,date,land:land===''?-1:+land,landName:land===''?'সাধারণ':wsData.lands[+land]?.name,note:document.getElementById('remNote').value});wsSave();renderReminders();['remTitle','remDate','remNote'].forEach(id=>document.getElementById(id).value='')};
+document.getElementById('compareDocs').onclick=()=>{const pairs=[['মালিকের নাম','deedOwner','recordOwner'],['দাগ নম্বর','deedDag','recordDag'],['খতিয়ান নম্বর','deedKhatian','recordKhatian'],['জমির পরিমাণ','deedArea','recordArea']];let matches=0;const rows=pairs.map(([label,a,b])=>{const x=document.getElementById(a).value.trim().toLocaleLowerCase('bn-BD').replace(/\s+/g,' '),y=document.getElementById(b).value.trim().toLocaleLowerCase('bn-BD').replace(/\s+/g,' '),ok=x!==''&&y!==''&&x===y;if(ok)matches++;return `<div class="riskFlag">${label}: <b>${ok?'মিলেছে':(!x||!y?'তথ্য অসম্পূর্ণ':'অমিল / পুনরায় যাচাই প্রয়োজন')}</b><small> · দলিল: ${wsEsc(x||'—')} · খতিয়ান: ${wsEsc(y||'—')}</small></div>`}).join('');document.getElementById('compareResult').innerHTML=rows+`<p class="hint">${matches}/4টি ঘরে হুবহু মিল পাওয়া গেছে। বানান, একক ও রেকর্ডের প্রেক্ষাপট বিশেষজ্ঞ দিয়ে যাচাই করুন।</p>`};
+document.getElementById('runRisk').onclick=()=>{const boxes=[...document.querySelectorAll('#riskChecks input')],done=boxes.filter(b=>b.checked),pending=boxes.filter(b=>!b.checked);document.getElementById('riskResult').innerHTML=`<div class="resultBox"><b>${done.length}/${boxes.length}টি যাচাই ধাপ চিহ্নিত</b><p>${pending.length?`এখনও যাচাই বাকি: ${pending.map(b=>wsEsc(b.value)).join(' · ')}`:'সবগুলো ধাপ সম্পন্ন হিসেবে চিহ্নিত। তবুও আইনজীবী ও সংশ্লিষ্ট অফিসে চূড়ান্ত যাচাই করুন।'}</p></div>`};
+document.getElementById('exportData').onclick=()=>{const data={version:1,exportedAt:new Date().toISOString(),workspace:wsData,checklist:JSON.parse(localStorage.getItem('bhumiChecklist')||'{}')};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='bhumi-sohayok-backup.json';a.click();URL.revokeObjectURL(url);document.getElementById('backupStatus').textContent='ব্যাকআপ ফাইল ডাউনলোড শুরু হয়েছে। নিরাপদ স্থানে রাখুন।'};
+document.getElementById('importData').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.workspace||!Array.isArray(d.workspace.lands)||!Array.isArray(d.workspace.history)||!Array.isArray(d.workspace.reminders))throw Error('bad');if(!confirm('বর্তমান লোকাল ডেটার জায়গায় ব্যাকআপের ডেটা বসবে। চালিয়ে যাবেন?'))return;wsData=d.workspace;wsSave();if(d.checklist)localStorage.setItem('bhumiChecklist',JSON.stringify(d.checklist));renderWorkspace();document.getElementById('backupStatus').textContent='ডেটা Restore হয়েছে।'}catch(err){document.getElementById('backupStatus').textContent='ফাইলটি সঠিক ব্যাকআপ JSON নয়।'}e.target.value=''};
+renderWorkspace();
+</script>
+<script>
+(function(){
+  const intro=document.getElementById('startupIntro');
+  if(!intro) return;
+  const hub=document.getElementById('introMatchStatus');
+  const cards=[
+    {el:document.getElementById('docCardDeed'),t:720,msg:'⇄ দলিল ↔ খতিয়ান মিলছে...'},
+    {el:document.getElementById('docCardKhatian'),t:1320,msg:'⇄ খতিয়ান ↔ নামজারি মিলছে...'},
+    {el:document.getElementById('docCardMutation'),t:1920,msg:'✓ সব নথি মিলেছে'}
+  ];
+  cards.forEach(({el,t,msg})=>{
+    window.setTimeout(()=>{
+      el?.classList.add('synced');
+      if(hub) hub.textContent=msg;
+    },t);
+  });
+  window.setTimeout(()=>intro.classList.add('hide'),3700);
+  window.setTimeout(()=>intro.remove(),4350);
+})();
+</script>
+</body></html>
