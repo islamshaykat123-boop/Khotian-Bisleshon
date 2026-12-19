@@ -1,0 +1,1236 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>জমির একক কনভার্টার ও পরিমাপ সূত্র — ভূমি সহায়ক</title>
+<meta name="description" content="বাংলাদেশের জমির একক রূপান্তর ও পরিমাপ সূত্রাবলি। পাকি, বিঘা, শতাংশ, কাঠা, ছটাক, কানি, গন্ডা, কড়া, ক্রান্তি, তিল, অযুতাংশ, অয়ুত, হেক্টর, একর, বর্গফুট, বর্গমিটার, বর্গগজ, বর্গহাত, বর্গলিংক ও নল ক্যালকুলেটর।">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f3f6fa;--surface:#fff;--ink:#12223a;--muted:#5a6b82;--line:#dbe3ee;
+  --num:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;
+  --navy:#091d3d;--navy2:#14407f;--blue:#2a67c2;--gold:#c8a24a;--green:#0d7a4e;--soft:#eef3fb;
+  --shadow:0 1px 2px rgba(9,29,61,.06),0 10px 28px rgba(9,29,61,.09);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#060b16;--surface:#0d1524;--ink:#e6edf7;--muted:#9db0c9;--line:#22324d;
+    --blue:#3d86f0;--gold:#e2bd6a;--green:#3fc48c;--soft:#12203a;
+    --shadow:0 10px 28px rgba(0,0,0,.4)
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#060b16;--surface:#0d1524;--ink:#e6edf7;--muted:#9db0c9;--line:#22324d;
+  --blue:#3d86f0;--gold:#e2bd6a;--green:#3fc48c;--soft:#12203a;
+  --shadow:0 10px 28px rgba(0,0,0,.4);color-scheme:dark
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 14px);scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;font-size:17px;line-height:1.65;
+  background-image:linear-gradient(color-mix(in srgb,var(--gold) 12%,transparent) 1px,transparent 1px),
+    linear-gradient(90deg,color-mix(in srgb,var(--gold) 12%,transparent) 1px,transparent 1px);
+  background-size:48px 48px
+}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.wrap{max-width:820px;margin:0 auto;padding:0 14px}
+
+/* ===== INTRO OVERLAY ===== */
+#intro{
+  position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 42%,rgba(200,162,74,.22),transparent 54%),
+    linear-gradient(145deg,#040a16 0%,#091d3d 52%,#103366 100%);
+  color:#fff;overflow:hidden;
+  transition:opacity .45s cubic-bezier(.4,0,.2,1),transform .45s cubic-bezier(.4,0,.2,1)
+}
+#intro::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(226,189,106,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(226,189,106,.08) 1px,transparent 1px),
+    linear-gradient(rgba(226,189,106,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(226,189,106,.035) 1px,transparent 1px);
+  background-size:72px 72px,72px 72px,18px 18px,18px 18px
+}
+#intro.hide{opacity:0;transform:scale(1.03);pointer-events:none}
+.i-stage{position:relative;width:min(350px,88vw);height:min(230px,54vw);display:flex;align-items:center;justify-content:center;z-index:2}
+.i-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 18px rgba(226,189,106,.22))}
+.i-ring{fill:none;stroke:#e2bd6a;transform-origin:175px 120px;opacity:.45}
+.i-ring1{stroke-width:1.1;stroke-dasharray:4 7;animation:iSpin 14s linear infinite}
+.i-ring2{stroke-width:1.6;stroke-dasharray:22 10 4 10;animation:iSpin 9s linear infinite reverse;opacity:.65}
+.i-box{fill:rgba(9,29,61,.9);stroke:#e2bd6a;stroke-width:1.6}
+.i-box-main{fill:rgba(226,189,106,.16);stroke:#fff3c4;stroke-width:2}
+.i-lbl{fill:#fff3c4;font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:13px;font-weight:700;text-anchor:middle}
+.i-val{fill:#e2bd6a;font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:11px;font-weight:600;text-anchor:middle}
+.i-conn{fill:none;stroke:#e2bd6a;stroke-width:1.6;opacity:.75}
+.i-hub{fill:#091d3d;stroke:#fff3c4;stroke-width:2.4;transform-origin:175px 120px}
+.i-swap{fill:none;stroke:#e2bd6a;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transform-origin:175px 120px;animation:iSwapSpin 2.4s cubic-bezier(.4,0,.2,1) infinite}
+.i-corner{position:absolute;width:22px;height:22px;border:2px solid rgba(226,189,106,.55)}
+.i-corner.tl{top:-4px;left:-4px;border-right:0;border-bottom:0}
+.i-corner.tr{top:-4px;right:-4px;border-left:0;border-bottom:0}
+.i-corner.bl{bottom:-4px;left:-4px;border-right:0;border-top:0}
+.i-corner.br{bottom:-4px;right:-4px;border-left:0;border-top:0}
+.i-text{position:relative;z-index:2;text-align:center;margin-top:10px}
+.i-title{margin:0;font-size:clamp(24px,5.2vw,36px);font-weight:700;letter-spacing:.4px;color:#fff}
+.i-title span{color:#e2bd6a}
+.i-sub{margin:4px 0 0;font-size:15.5px;color:rgba(255,243,196,.88)}
+.i-bar{position:relative;z-index:2;width:min(240px,70vw);height:3px;border-radius:99px;background:rgba(255,255,255,.14);margin-top:16px;overflow:hidden}
+.i-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#c8a24a,#fff3c4,#c8a24a);transform:scaleX(0);transform-origin:left;animation:iBar 2s cubic-bezier(.22,.61,.36,1) forwards}
+.i-skip{position:absolute;top:calc(env(safe-area-inset-top,0px) + 18px);right:18px;z-index:3;
+  background:rgba(255,255,255,.08);border:1px solid rgba(226,189,106,.45);color:#fff3c4;
+  font:inherit;font-size:13.5px;padding:5px 13px;border-radius:99px;cursor:pointer;transition:background .2s}
+.i-skip:hover{background:rgba(226,189,106,.22)}
+@keyframes iSpin{to{transform:rotate(360deg)}}
+@keyframes iSwapSpin{0%{transform:rotate(0deg)}45%{transform:rotate(180deg)}100%{transform:rotate(360deg)}}
+@keyframes iBar{to{transform:scaleX(1)}}
+body.intro-lock{overflow:hidden}
+@media(prefers-reduced-motion:reduce){#intro{display:none!important}body.intro-lock{overflow:auto}}
+
+header{
+  background:radial-gradient(circle at 92% -10%,rgba(200,162,74,.32),transparent 46%),
+    linear-gradient(135deg,#050d1e,#091d3d 45%,#14407f);
+  color:#fff;padding:22px 0 58px;position:relative;overflow:hidden;isolation:isolate
+}
+header::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.top-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.back{display:inline-flex;gap:8px;align-items:center;opacity:.88;font-size:15px;padding:4px 0}
+.back:hover{opacity:1}
+.theme-toggle{
+  background:rgba(255,255,255,.1);border:1px solid rgba(226,189,106,.45);color:#fff3c4;
+  font:inherit;font-size:13.5px;padding:5px 12px;border-radius:99px;cursor:pointer
+}
+.theme-toggle:hover{background:rgba(226,189,106,.2)}
+h1{margin:14px 0 6px;font-size:clamp(28px,5vw,44px);line-height:1.2}
+header p{margin:0;max-width:44em;opacity:.9}
+.quick-jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.qj-link{
+  font-size:14px;padding:6px 13px;border-radius:99px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(226,189,106,.35);color:#fff3c4;
+  transition:background .2s,border-color .2s
+}
+.qj-link:hover{background:rgba(226,189,106,.24);border-color:var(--gold)}
+
+main{margin-top:-32px;position:relative}
+.grid,.sub-grid,.formula-grid{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
+
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--shadow);padding:22px;position:relative;overflow:hidden
+}
+.card>*{position:relative}
+.card h2{margin:0 0 6px;font-size:22px}
+.card h3{margin:0 0 6px;font-size:20px}
+.card .sub{margin:0 0 16px;color:var(--muted);font-size:15.5px}
+label{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
+input,select{
+  width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;
+  background:var(--bg);color:var(--ink);transition:border-color .2s,box-shadow .2s
+}
+input[readonly]{opacity:.9;background:var(--soft)}
+input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 25%,transparent)}
+.row{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-bottom:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:14px}
+.set{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;
+  padding:14px;border:1px dashed var(--line);border-radius:12px;background:var(--soft)
+}
+.set small{grid-column:1/3;color:var(--muted);font-size:13.5px;line-height:1.45}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.r{
+  position:relative;border:1px solid var(--line);border-radius:12px;padding:11px 13px;
+  background:var(--bg);text-align:left;font:inherit;color:inherit;cursor:pointer;
+  transition:transform .2s,border-color .2s
+}
+.r:hover{transform:translateY(-2px);border-color:var(--gold)}
+.r.src{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--bg))}
+.r span{display:block;font-size:13.5px;color:var(--muted)}
+.r b{display:block;font-size:18.5px;word-break:break-word;font-weight:600}
+.r em{position:absolute;right:9px;top:8px;font-style:normal;font-size:12px;color:var(--green);opacity:0;transition:opacity .2s}
+.r.ok em{opacity:1}
+
+.sh5{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.sh5 .w2{grid-column:1/3}
+.sh5 label{font-size:14px}
+.sh5 select{padding:11px 10px}
+.pc{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:14px}
+
+.out{border-radius:14px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:18px}
+/* ===== ANA-GONDA CARD GEOMETRIC BG ===== */
+.out{position:relative;overflow:hidden;isolation:isolate}
+.out > *:not(.out-geo){position:relative;z-index:1}
+.out-geo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.55}
+.out-geo .og{fill:none;stroke:var(--gold,#e2bd6a);stroke-width:1.1;transform-box:fill-box;transform-origin:center}
+.out-geo .og1{stroke-opacity:.32;animation:ogSpin 28s linear infinite}
+.out-geo .og2{stroke-opacity:.24;stroke-dasharray:4 5;animation:ogSpin 20s linear infinite reverse}
+.out-geo .og3{stroke-opacity:.22;animation:ogDrift 11s ease-in-out infinite}
+.out-geo .og4{stroke-opacity:.28;animation:ogDrift 14s ease-in-out infinite reverse}
+@keyframes ogSpin{to{transform:rotate(360deg)}}
+@keyframes ogDrift{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(16px,-12px) rotate(22deg)}}
+@media(prefers-reduced-motion:reduce){.out-geo .og{animation:none!important}}
+.out .big{font-size:clamp(24px,5vw,30px);font-weight:700;color:var(--gold);line-height:1.25;word-break:break-word}
+.out .l{opacity:.9;font-size:14.5px}
+.out hr{border:0;border-top:1px solid rgba(255,255,255,.2);margin:12px 0}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;font-size:15px}
+.mini span{opacity:.82;display:block;font-size:12.5px}
+.mini b{font-weight:600}
+
+.note{
+  margin:20px 0 0;padding:12px 14px;border-left:4px solid var(--gold);
+  background:var(--soft);border-radius:8px;color:var(--muted);font-size:15px
+}
+footer{padding:26px 0 36px;color:var(--muted);font-size:14.5px;text-align:center}
+
+@media(max-width:560px){.row3,.row2,.row,.set,.sh5{grid-template-columns:1fr}.set small,.sh5 .w2{grid-column:1}}
+@media(max-width:420px){.res,.mini{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.r b,.out,input,select,.sy,.leg td,.m-table td,.formula-chip{font-family:var(--num)}
+.sym{margin-top:10px;font-size:15.5px;line-height:1.7}
+.sym b{color:var(--gold);font-size:19px;font-weight:600}
+
+/* Motion & bg */
+.geo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.s{fill:none;stroke:var(--gold);stroke-opacity:.45;stroke-width:1.4;transform-box:fill-box;transform-origin:center;transition:stroke-opacity .35s ease}
+.s1{animation:spin 50s linear infinite}.s2{animation:spin 70s linear infinite reverse}.s3{animation:drift 14s ease-in-out infinite}.s4{animation:spin 36s linear infinite}
+.geo-pulse{animation:geoPulse .75s cubic-bezier(.22,.61,.36,1) both}
+@keyframes geoPulse{0%{transform:scale(1);stroke-opacity:.45}40%{transform:scale(1.16);stroke-opacity:.95}100%{transform:scale(1);stroke-opacity:.45}}
+#geoCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.58}
+.r.flash{animation:rFlash .48s cubic-bezier(.22,.61,.36,1) both}
+@keyframes rFlash{0%{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 28%,transparent)}100%{border-color:var(--line);transform:none;box-shadow:none}}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes drift{50%{transform:translate(26px,-20px) rotate(24deg)}}
+.bgs{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.35}
+.rule{position:absolute;left:0;right:0;bottom:8px;height:14px;pointer-events:none;opacity:.7;z-index:-1;background:repeating-linear-gradient(90deg,var(--gold) 0 1.5px,transparent 1.5px 12px) 0 100%/auto 7px repeat-x,repeating-linear-gradient(90deg,var(--gold) 0 1.5px,transparent 1.5px 60px) 0 100%/auto 14px repeat-x;animation:ruler 6s linear infinite}
+@keyframes ruler{to{background-position:60px 100%,60px 100%}}
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--gold),#fff3c4,var(--gold));transform:scaleX(0);transform-origin:left;z-index:100}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--gold) 20%,transparent),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before{opacity:1}
+.ov{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}#otxt{flex:1;min-width:210px}
+.pl-wrap{
+  position:relative;flex:none;width:132px;display:flex;flex-direction:column;align-items:center;
+  padding:8px;border-radius:14px;
+  background:radial-gradient(circle at 50% 25%,rgba(226,189,106,.16),rgba(5,13,30,.55));
+  border:1px solid rgba(226,189,106,.38);
+  box-shadow:inset 0 1px 0 rgba(255,243,196,.25),0 8px 22px rgba(0,0,0,.28);
+}
+#pl4{width:116px;height:116px;flex:none;overflow:visible;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+#pl4 .fr-outer{fill:none;stroke:url(#goldGrad);stroke-width:1.4;stroke-opacity:.85}
+#pl4 .fr-inner{fill:none;stroke:#e2bd6a;stroke-width:.6;stroke-opacity:.32;stroke-dasharray:2 2}
+#pl4 .corner{fill:none;stroke:#fff3c4;stroke-width:1.3;stroke-linecap:round;opacity:.85}
+#pl4 .c-bg{fill:rgba(255,255,255,.045);stroke:rgba(226,189,106,.24);stroke-width:.55}
+#pl4 .c-fill{fill:url(#goldFill);transition:opacity .45s cubic-bezier(.22,.61,.36,1),filter .45s ease;opacity:.08}
+#pl4 .c-part{fill:url(#goldBright);transition:width .55s cubic-bezier(.22,.61,.36,1),opacity .35s ease}
+#pl4 .c-shine{fill:url(#glossGrad);pointer-events:none}
+#pl4 .c-lbl{fill:rgba(255,243,196,.85);font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:6.2px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none;transition:fill .35s ease}
+#pl4 .c-cell.active .c-bg{stroke:rgba(255,243,196,.75);stroke-width:.8}
+#pl4 .c-cell.active .c-lbl{fill:#091d3d}
+#pl4 .c-cell.partial .c-bg{stroke:#e2bd6a;stroke-width:.95;stroke-dasharray:2 1}
+#pl4 .c-cell.partial .c-lbl{fill:#fff3c4;filter:drop-shadow(0 1px 2px rgba(0,0,0,.9))}
+#pl4 .c-cell.just-on{animation:cellPop .45s cubic-bezier(.34,1.56,.64,1) both}
+#pl4.bump{animation:luxBump .6s cubic-bezier(.22,.61,.36,1)}
+@keyframes luxBump{0%{transform:scale(1)}35%{transform:scale(1.045)}100%{transform:scale(1)}}
+@keyframes cellPop{0%{transform:scale(.84);opacity:.4}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+.pl-cap{margin-top:6px;font-size:11px;line-height:1.25;text-align:center;color:rgba(255,243,196,.86);letter-spacing:.2px}
+.pl-cap b{color:#e2bd6a;font-weight:700;display:block;font-size:12px}
+@media(max-width:440px){.pl-wrap{margin:6px auto 0}}
+
+/* ===== CALCULATOR & FORMULA SECTIONS ===== */
+.section-block{margin-top:28px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:14px}
+.sec-head h2{margin:0;font-size:23px}
+.sec-badge{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;padding:4px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--muted)}
+
+.tabs-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tab-btn{
+  font:inherit;font-size:14px;font-weight:600;padding:8px 13px;border-radius:10px;
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;transition:all .2s
+}
+.tab-btn:hover{border-color:var(--gold);color:var(--ink)}
+.tab-btn.active{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-color:transparent}
+
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.pill-btn{
+  font:inherit;font-size:13px;padding:6px 11px;border-radius:8px;
+  border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;transition:all .2s
+}
+.pill-btn:hover,.pill-btn.active{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 20%,var(--bg));font-weight:600}
+
+.hint-box{
+  padding:11px 13px;border-radius:10px;background:var(--soft);border:1px solid var(--line);
+  font-size:14.5px;color:var(--muted);margin-bottom:14px;line-height:1.6
+}
+.hint-box b{color:var(--ink)}
+
+.m-table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px}
+.m-table th{background:var(--soft);text-align:left;padding:10px 12px;font-weight:600;border-bottom:1px solid var(--line)}
+.m-table td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top;line-height:1.6}
+.m-table tr:hover td{background:color-mix(in srgb,var(--gold) 8%,transparent)}
+
+/* Formula Sutraboli Cards & Search */
+.formula-toolbar{
+  display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+  margin-bottom:16px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)
+}
+.formula-search{flex:1 1 240px}
+.cat-pills{display:flex;flex-wrap:wrap;gap:6px}
+.cat-btn{
+  font:inherit;font-size:13px;padding:5px 11px;border-radius:99px;
+  border:1px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer;transition:all .2s
+}
+.cat-btn:hover,.cat-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-theme="dark"] .cat-btn.active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+.f-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;
+  box-shadow:var(--shadow);transition:transform .2s,border-color .2s
+}
+.f-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--gold) 65%,var(--line))}
+.f-card[hidden]{display:none}
+.f-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+.f-head h3{margin:0;font-size:18.5px;color:var(--ink)}
+.f-tag{font-size:12px;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--muted);border:1px solid var(--line);white-space:nowrap}
+.f-list{margin:0;padding-left:18px;font-size:15.5px;line-height:1.72}
+.f-list li{margin-bottom:4px}
+.f-list li b{color:var(--gold);font-weight:600}
+:root:not([data-theme="dark"]) .f-list li b{color:#9c741b}
+@media(prefers-color-scheme:light){.f-list li b{color:#9c741b}}
+:root[data-theme="dark"] .f-list li b{color:var(--gold)}
+
+.kw-box{
+  margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--soft);
+  border:1px solid var(--line);font-size:14px;color:var(--muted)
+}
+.kw-box b{color:var(--ink)}
+</style>
+</head>
+<body class="intro-lock">
+
+<!-- ===== INTRO OVERLAY ===== -->
+<div id="intro" role="status" aria-label="জমির একক কনভার্টার ও সূত্রাবলি লোড হচ্ছে">
+  <button type="button" class="i-skip" id="iSkip">এড়িয়ে যান →</button>
+  <div class="i-stage">
+    <span class="i-corner tl"></span><span class="i-corner tr"></span>
+    <span class="i-corner bl"></span><span class="i-corner br"></span>
+    <svg class="i-svg" viewBox="0 0 350 240" aria-hidden="true">
+      <circle class="i-ring i-ring1" cx="175" cy="120" r="102"/>
+      <circle class="i-ring i-ring2" cx="175" cy="120" r="84"/>
+      <line class="i-conn" x1="175" y1="120" x2="84" y2="54"/>
+      <line class="i-conn" x1="175" y1="120" x2="266" y2="54"/>
+      <line class="i-conn" x1="175" y1="120" x2="84" y2="186"/>
+      <line class="i-conn" x1="175" y1="120" x2="266" y2="186"/>
+      <polygon class="i-hub" points="175,86 205,103 205,137 175,154 145,137 145,103"/>
+      <g class="i-swap">
+        <path d="M161 114 L189 114 M183 108 L189 114 L183 120"/>
+        <path d="M189 126 L161 126 M167 120 L161 126 L167 132"/>
+      </g>
+      <g>
+        <rect class="i-box i-box-main" x="28" y="30" width="112" height="48" rx="10"/>
+        <text class="i-lbl" x="84" y="51">১ শতাংশ</text>
+        <text class="i-val" x="84" y="68">৪৩৫.৬ বর্গফুট</text>
+      </g>
+      <g>
+        <rect class="i-box" x="210" y="30" width="112" height="48" rx="10"/>
+        <text class="i-lbl" x="266" y="51">১ বিঘা / পাকি</text>
+        <text class="i-val" x="266" y="68">৩৩ শতাংশ</text>
+      </g>
+      <g>
+        <rect class="i-box" x="28" y="162" width="112" height="48" rx="10"/>
+        <text class="i-lbl" x="84" y="183">১ কানি</text>
+        <text class="i-val" x="84" y="200">২০ গন্ডা</text>
+      </g>
+      <g>
+        <rect class="i-box" x="210" y="162" width="112" height="48" rx="10"/>
+        <text class="i-lbl" x="266" y="183">১ হেক্টর</text>
+        <text class="i-val" x="266" y="200">১০০ অয়ুত</text>
+      </g>
+    </svg>
+  </div>
+  <div class="i-text">
+    <h2 class="i-title">জমির একক ও <span>সূত্রাবলি</span></h2>
+    <p class="i-sub" id="iStatus">বাংলাদেশ ভূমি পরিমাপ ক্যালকুলেটর প্রস্তুত হচ্ছে...</p>
+  </div>
+  <div class="i-bar" aria-hidden="true"><i></i></div>
+</div>
+
+<div class="prog" id="pg"></div>
+<canvas id="geoCanvas" aria-hidden="true"></canvas>
+<svg class="bgs" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect class="s s1" x="980" y="500" width="150" height="150"/>
+  <polygon class="s s2" points="120,560 230,760 10,760"/>
+  <polygon class="s s3" points="600,640 660,605 720,640 720,705 660,740 600,705"/>
+  <circle class="s s4" cx="180" cy="300" r="70" stroke-dasharray="4 9"/>
+</svg>
+
+<header>
+  <svg class="geo" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect class="s s1" x="90" y="30" width="110" height="110"/>
+    <polygon class="s s2" points="1010,20 1110,190 910,190"/>
+    <polygon class="s s3" points="640,170 700,135 760,170 760,235 700,270 640,235"/>
+    <circle class="s s4" cx="1010" cy="200" r="58" stroke-dasharray="4 8"/>
+    <path class="s s3" d="M330 60h60l30 52-30 52h-60l-30-52z"/>
+  </svg>
+  <div class="rule" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="top-bar">
+      <a class="back" href="index.html">← ভূমি সহায়ক</a>
+      <button type="button" class="theme-toggle" id="themeBtn">থিম: অটো</button>
+    </div>
+    <h1>জমির একক কনভার্টার ও সূত্রাবলি</h1>
+    <p>বাংলাদেশের জমির পরিমাপ ও একক রূপান্তর: পাকি, বিঘা, শতাংশ, কাঠা, ছটাক, কানি, গন্ডা, কড়া, ক্রান্তি, তিল, অযুতাংশ, অয়ুত, হেক্টর, একর, বর্গফুট, বর্গমিটার, বর্গগজ, বর্গহাত, বর্গলিংক ও ৮ হাত নলসহ সম্পূর্ণ হিসাব ও সূত্রাবলি।</p>
+    <nav class="quick-jump" aria-label="দ্রুত সেকশন">
+      <a class="qj-link" href="#sec-main-conv">পরিমাণ ও অংশ রূপান্তর</a>
+      <a class="qj-link" href="#sec-minland">অতিরিক্ত ক্যালকুলেটর (কানি, নল, অয়ুত, দৈর্ঘ্য×প্রস্থ)</a>
+      <a class="qj-link" href="#sec-sutraboli">সম্পূর্ণ সূত্রাবলি (বাংলায়)</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ===== ১. মূল পরিমাণ ও অংশ রূপান্তর ===== -->
+  <div class="grid" id="sec-main-conv">
+    <section class="card" aria-labelledby="h-a">
+      <h2 id="h-a">জমির পরিমাণ রূপান্তর</h2>
+      <p class="sub">যেকোনো একটি এককে পরিমাণ লিখুন (বাংলা বা ইংরেজি সংখ্যা), বাকি সব এককে নিচে দেখাবে। কার্ডে ক্লিক করলে মান কপি হবে।</p>
+      <div class="row">
+        <div><label for="v">পরিমাণ</label><input id="v" inputmode="decimal" autocomplete="off" value="১"></div>
+        <div><label for="u">একক</label><select id="u"></select></div>
+      </div>
+      <div class="set">
+        <div><label for="kt">১ কাঠা = কত বর্গফুট</label><input id="kt" inputmode="decimal" value="৭২০"></div>
+        <div><label for="bg">১ বিঘা কীভাবে ধরবেন</label><select id="bg"><option value="k">২০ কাঠা</option><option value="d">৩৩ শতাংশ (পাকি)</option></select></div>
+        <small>আদর্শভাবে ১ কাঠা = ৭২০ বর্গফুট (বা ১.৬৫ শতাংশ / ১৬৫ অযুতাংশ) এবং ১ বিঘা = ২০ কাঠা বা ৩৩ শতাংশ। প্রয়োজনে আপনার এলাকার মাপ অনুযায়ী বদলে নিন।</small>
+      </div>
+      <div class="res" id="res" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-b">
+      <h2 id="h-b">অংশ রূপান্তর (আনা-গন্ডা-কড়া-ক্রান্তি-তিল)</h2>
+      <p class="sub">খতিয়ানের অংশ নির্বাচন করলে শতকরা ও মোট জমির পরিমাণ দেখাবে; শতকরা লিখলেও অংশে রূপান্তর হবে।</p>
+      <div class="sh5">
+        <div class="w2"><label for="a1">আনা (১ আনা = ৪,৮০০ তিল)</label><select id="a1"></select></div>
+        <div><label for="a2">গন্ডা (১ গন্ডা = ২৪০ তিল)</label><select id="a2"></select></div>
+        <div><label for="a3">কড়া (১ কড়া = ৬০ তিল)</label><select id="a3"></select></div>
+        <div><label for="a4">ক্রান্তি (১ ক্রান্তি = ২০ তিল)</label><select id="a4"></select></div>
+        <div><label for="a5">তিল (১ তিল)</label><select id="a5"></select></div>
+      </div>
+      <div class="pc">
+        <div><label for="pc">মোট অংশের শতকরা (%)</label><input id="pc" inputmode="decimal" placeholder="যেমন ৬৬.৬৬৬৭"></div>
+        <div class="row" style="margin:0">
+          <div><label for="tl">দাগের মোট জমি</label><input id="tl" inputmode="decimal" placeholder="যেমন ৩০"></div>
+          <div><label for="tu">জমির একক</label><select id="tu"></select></div>
+        </div>
+      </div>
+      <div class="out" id="out" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <!-- ===== ২. অতিরিক্ত ক্যালকুলেটরসমূহ ===== -->
+  <section class="section-block" id="sec-minland" aria-labelledby="h-minland">
+    <div class="sec-head">
+      <h2 id="h-minland">বিশেষ পরিমাপ ক্যালকুলেটর (কানি, নল, অয়ুত ও দৈর্ঘ্য×প্রস্থ)</h2>
+      <span class="sec-badge">বাংলাদেশ ভূমি পরিমাপ অনুযায়ী</span>
+    </div>
+
+    <div class="tabs-bar" role="tablist" aria-label="বিশেষ ভূমি ক্যালকুলেটর">
+      <button type="button" class="tab-btn active" data-tab="t-survey" role="tab" aria-selected="true">১. চেইন, লিংক, বর্গহাত ও বর্গগজ</button>
+      <button type="button" class="tab-btn" data-tab="t-kani" role="tab" aria-selected="false">২. কানি, গন্ডা, কড়া, ক্রান্তি ও তিল</button>
+      <button type="button" class="tab-btn" data-tab="t-ayer" role="tab" aria-selected="false">৩. অয়ুত, হেক্টর, একর ও অযুতাংশ</button>
+      <button type="button" class="tab-btn" data-tab="t-rect" role="tab" aria-selected="false">৪. দৈর্ঘ্য × প্রস্থ ও ৮ হাত নল</button>
+    </div>
+
+    <!-- Tab 1 -->
+    <div id="t-survey" class="tab-panel">
+      <div class="sub-grid">
+        <div class="card">
+          <h3>জরিপ ও প্রচলিত একক কনভার্টার</h3>
+          <p class="sub">চেইন, বর্গলিংক, বর্গহাত, বর্গগজ, শতাংশ, একর ও বিঘার মধ্যে হিসাব করুন।</p>
+          <div class="row">
+            <div><label for="sv-val">পরিমাণ লিখুন</label><input id="sv-val" inputmode="decimal" value="১"></div>
+            <div>
+              <label for="sv-unit">একক নির্বাচন করুন</label>
+              <select id="sv-unit">
+                <option value="chain">চেইন (দৈর্ঘ্য — ৬৬ ফুট / ১০০ লিংক)</option>
+                <option value="sqchain">বর্গ চেইন (১০ বর্গ চেইন = ১ একর)</option>
+                <option value="sqlink">বর্গলিংক (১,০০,০০০ বর্গলিংক = ১ একর)</option>
+                <option value="sqhat">বর্গহাত (১ বর্গহাত = ২.২৫ বর্গফুট)</option>
+                <option value="sqyard">বর্গগজ (১ বর্গগজ = ৯ বর্গফুট)</option>
+                <option value="shotok">শতাংশ / শতক (৪৩৫.৬ বর্গফুট)</option>
+                <option value="acre">একর (৪৩,৫৬০ বর্গফুট)</option>
+                <option value="bigha33">বিঘা / পাকি (৩৩ শতাংশ / ১৪,৪০০ বর্গফুট মান)</option>
+              </select>
+            </div>
+          </div>
+          <div class="hint-box">
+            <b>মূল সম্পর্ক:</b> ১ চেইন = ৬৬ ফুট = ৪৪ হাত = ২২ গজ = ২০.১২ মিটার = ১০০ লিংক। ১ একর = ১০ বর্গ চেইন = ১০০ শতাংশ = ১,০০,০০০ বর্গলিংক = ৪,৮৪০ বর্গগজ।
+          </div>
+          <div class="out" id="sv-out" aria-live="polite"></div>
+        </div>
+
+        <div class="card">
+          <h3>আদর্শ রূপান্তর তালিকা</h3>
+          <p class="sub">প্রধান এককগুলোর নির্ধারিত তুল্য মান এক নজরে।</p>
+          <table class="m-table">
+            <thead><tr><th>একক</th><th>সমতুল্য মান</th></tr></thead>
+            <tbody>
+              <tr><td>১ একর</td><td>১০০ শতাংশ · ১০ বর্গ চেইন · ১,০০,০০০ বর্গলিংক · ৪,৮৪০ বর্গগজ · ৪৩,৫৬০ বর্গফুট</td></tr>
+              <tr><td>১ শতাংশ (শতক)</td><td>৪৩৫.৬ বর্গফুট · ১৯৩.৬ বর্গহাত · ৪৮.৪০ বর্গগজ · ৪০.৪৭ বর্গমিটার · ১০০ অযুতাংশ</td></tr>
+              <tr><td>১ বিঘা / পাকি</td><td>২০ কাঠা · ৩৩ শতাংশ · ৬,৪০০ বর্গহাত · ১,৬০০ বর্গগজ · ৩৩,০০০ বর্গলিংক · ১৪,৪০০ বর্গফুট (কাঠা ৭২০ হলে)</td></tr>
+              <tr><td>১ কাঠা</td><td>১৬ ছটাক · ৩২০ বর্গহাত · ৮০ বর্গগজ · ১,৬৫০ বর্গলিংক · ১.৬৫ শতাংশ · ১৬৫ অযুতাংশ</td></tr>
+              <tr><td>১ ছটাক</td><td>২০ বর্গহাত · ৫ বর্গগজ · ১০৩.১২৫ বর্গলিংক · ৪৫ বর্গফুট (কাঠা ৭২০ হলে)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2 -->
+    <div id="t-kani" class="tab-panel" hidden>
+      <div class="sub-grid">
+        <div class="card">
+          <h3>কানি-গন্ডা-কড়া-ক্রান্তি-তিল ক্যালকুলেটর</h3>
+          <p class="sub">১ কানি = ২০ গন্ডা, ১ গন্ডা = ৪ কড়া, ১ কড়া = ৩ ক্রান্তি, ১ ক্রান্তি = ২০ তিল।</p>
+          <div class="pill-row">
+            <button type="button" class="pill-btn active" data-kani-mode="40sh">৪০ শতাংশ = ১ কানি (১৭,৪২৪ বর্গফুট)</button>
+            <button type="button" class="pill-btn" data-kani-mode="17280sf">১৭,২৮০ বর্গফুট = ১ কানি (৮ হাত নল মান)</button>
+            <button type="button" class="pill-btn" data-kani-mode="40000link">৪০,০০০ বর্গলিংক = ১ কানি</button>
+          </div>
+          <div class="row3">
+            <div><label for="kn-k">কানি</label><input id="kn-k" inputmode="decimal" value="০"></div>
+            <div><label for="kn-g">গন্ডা</label><input id="kn-g" inputmode="decimal" value="১"></div>
+            <div><label for="kn-kr">কড়া</label><input id="kn-kr" inputmode="decimal" value="০"></div>
+          </div>
+          <div class="row2">
+            <div><label for="kn-kt">ক্রান্তি</label><input id="kn-kt" inputmode="decimal" value="০"></div>
+            <div><label for="kn-tl">তিল</label><input id="kn-tl" inputmode="decimal" value="০"></div>
+          </div>
+          <div class="out" id="kn-out" aria-live="polite"></div>
+        </div>
+
+        <div class="card">
+          <h3>কানি ও গন্ডার একক সম্পর্ক</h3>
+          <p class="sub">বিভিন্ন মানদণ্ড অনুযায়ী কানি থেকে তিল পর্যন্ত হিসাব।</p>
+          <table class="m-table">
+            <thead><tr><th>অংশ</th><th>৪০ শতাংশ মান (বর্গফুট)</th><th>১৭,২৮০ বর্গফুট মান</th></tr></thead>
+            <tbody>
+              <tr><td>১ কানি (২০ গন্ডা)</td><td>১৭,৪২৪ বর্গফুট (৪০ শতাংশ)</td><td>১৭,২৮০ বর্গফুট (১,৬১৯ বর্গমিটার)</td></tr>
+              <tr><td>১ গন্ডা (৪ কড়া)</td><td>৮৭১.২ বর্গফুট (২ শতাংশ)</td><td>৮৬৪ বর্গফুট</td></tr>
+              <tr><td>১ কড়া (৩ ক্রান্তি)</td><td>২১৭.৮ বর্গফুট (০.৫ শতাংশ)</td><td>২১৬ বর্গফুট</td></tr>
+              <tr><td>১ ক্রান্তি (২০ তিল)</td><td>৭২.৬ বর্গফুট</td><td>৭২ বর্গফুট</td></tr>
+              <tr><td>১ তিল</td><td>৩.৬৩ বর্গফুট</td><td>৩.৬ বর্গফুট</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3 -->
+    <div id="t-ayer" class="tab-panel" hidden>
+      <div class="sub-grid">
+        <div class="card">
+          <h3>অয়ুত, হেক্টর, একর ও অযুতাংশ ক্যালকুলেটর</h3>
+          <p class="sub">১ হেক্টর = ১০০ অয়ুত (Ayer) = ১০,০০০ বর্গমিটার এবং ১ শতাংশ = ১০০ অযুতাংশ।</p>
+          <div class="row">
+            <div><label for="oj-val">পরিমাণ লিখুন</label><input id="oj-val" inputmode="decimal" value="১"></div>
+            <div>
+              <label for="oj-unit">একক</label>
+              <select id="oj-unit">
+                <option value="ha">হেক্টর (১০,০০০ বর্গমিটার / ১০০ অয়ুত)</option>
+                <option value="ayer">অয়ুত / Ayer (১০০ বর্গমিটার)</option>
+                <option value="oj">অযুতাংশ (১ শতাংশ = ১০০ অযুতাংশ)</option>
+                <option value="sh">শতাংশ / শতক</option>
+                <option value="ac">একর</option>
+              </select>
+            </div>
+          </div>
+          <div class="out" id="oj-out" aria-live="polite"></div>
+        </div>
+
+        <div class="card">
+          <h3>হেক্টর, অয়ুত ও অযুতাংশ তালিকা</h3>
+          <p class="sub">মেট্রিক ও দেশীয় এককের গুরুত্বপূর্ণ রূপান্তর মান।</p>
+          <table class="m-table">
+            <thead><tr><th>একক / সম্পর্ক</th><th>মান</th></tr></thead>
+            <tbody>
+              <tr><td>১ হেক্টর = ১০০ অয়ুত</td><td>১০,০০০ বর্গমিটার · ১১,৯৬০ বর্গগজ · ১০৭,৬৩৯ বর্গফুট</td></tr>
+              <tr><td>১ অয়ুত (Ayer)</td><td>১০০ বর্গমিটার · ১,০৭৬.৩৯ বর্গফুট · ১১৯.৬০ বর্গগজ · ৪৭৮.৪০ বর্গহাত</td></tr>
+              <tr><td>হেক্টর ↔ শতাংশ ও বিঘা</td><td>১ হেক্টর ≈ ২৪৭.১০৫ শতাংশ · ≈ ৭.৪৭৪৯৪ বিঘা</td></tr>
+              <tr><td>১ শতাংশ = ১০০ অযুতাংশ</td><td>৪৩৫.৬ বর্গফুট · ১ কাঠা ≈ ১৬৫ অযুতাংশ / ১.৬৫ শতাংশ</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 4 -->
+    <div id="t-rect" class="tab-panel" hidden>
+      <div class="sub-grid">
+        <div class="card">
+          <h3>দৈর্ঘ্য × প্রস্থ ও ৮ হাত নল ক্যালকুলেটর</h3>
+          <p class="sub">আয়তাকার জমির দৈর্ঘ্য ও প্রস্থ দিয়ে ক্ষেত্রফল ও বর্গনল হিসাব করুন।</p>
+          <div class="row">
+            <div><label for="rc-l">দৈর্ঘ্য</label><input id="rc-l" inputmode="decimal" value="১২"></div>
+            <div>
+              <label for="rc-lu">দৈর্ঘ্য ও প্রস্থের একক</label>
+              <select id="rc-lu">
+                <option value="nol8">নল (৮ হাত নল = ১২ ফুট)</option>
+                <option value="ft">ফুট</option>
+                <option value="hat">হাত (১ হাত = ১.৫ ফুট)</option>
+                <option value="yard">গজ (১ গজ = ৩ ফুট)</option>
+                <option value="chain">চেইন (১ চেইন = ৬৬ ফুট)</option>
+                <option value="link">লিংক (১০০ লিংক = ৬৬ ফুট)</option>
+                <option value="m">মিটার</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div><label for="rc-w">প্রস্থ</label><input id="rc-w" inputmode="decimal" value="১০"></div>
+            <div><label for="rc-note">৮ হাত নল হিসাব</label><input id="rc-note" readonly value="১ নল = ১২ ফুট · ১২০ বর্গনল"></div>
+          </div>
+          <div class="out" id="rc-out" aria-live="polite"></div>
+        </div>
+
+        <div class="card">
+          <h3>দৈর্ঘ্য ও নল পরিমাপের মান</h3>
+          <p class="sub">জমি জরিপে ব্যবহৃত দৈর্ঘ্য ও নলের হিসাব।</p>
+          <table class="m-table">
+            <thead><tr><th>একক</th><th>মান</th></tr></thead>
+            <tbody>
+              <tr><td>৮ হাত নল</td><td>১ নল = ৮ হাত = ১২ ফুট (১২ নল × ১০ নল = ১২০ বর্গনল)</td></tr>
+              <tr><td>১ চেইন (১০০ লিংক)</td><td>৬৬ ফুট = ৪৪ হাত = ২২ গজ = ৭৯২ ইঞ্চি = ২০.১২ মিটার</td></tr>
+              <tr><td>১ লিংক</td><td>০.৬৬ ফুট (৭.৯২ ইঞ্চি)</td></tr>
+              <tr><td>১ গজ ও ১ হাত</td><td>১ গজ = ৩ ফুট · ১ হাত = ১.৫ ফুট (১৮ ইঞ্চি)</td></tr>
+              <tr><td>১ মিটার</td><td>৩.২৮০৮৪ ফুট (প্রায়)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ৩. সম্পূর্ণ সূত্রাবলি (বাংলায়) ===== -->
+  <section class="section-block" id="sec-sutraboli" aria-labelledby="h-sutra">
+    <div class="sec-head">
+      <h2 id="h-sutra">জমির পরিমাপের সূত্রাবলি</h2>
+      <span class="sec-badge">পাকি, বিঘা, শতাংশ, কানি, গন্ডা, একর, অয়ুত, হেক্টর ও নল</span>
+    </div>
+
+    <div class="formula-toolbar">
+      <div class="formula-search">
+        <label for="fSearch" style="margin-bottom:2px">সূত্র খুঁজুন</label>
+        <input id="fSearch" type="search" placeholder="যেমন: কানি, বিঘা, হেক্টর, অয়ুত, লিংক, নল...">
+      </div>
+      <div class="cat-pills" role="group" aria-label="সূত্রের বিভাগ">
+        <button type="button" class="cat-btn active" data-cat="all">সব সূত্র</button>
+        <button type="button" class="cat-btn" data-cat="bigha">পাকি, বিঘা ও কাঠা</button>
+        <button type="button" class="cat-btn" data-cat="kani">কানি, গন্ডা ও নল</button>
+        <button type="button" class="cat-btn" data-cat="acre">একর, শতাংশ ও লিংক</button>
+        <button type="button" class="cat-btn" data-cat="ayer">অয়ুত ও হেক্টর</button>
+      </div>
+    </div>
+
+    <div class="formula-grid" id="formulaGrid">
+      <article class="f-card" data-cat="bigha" data-kw="পাকি বিঘা শতাংশ শতক কাঠা অযুতাংশ একর কানি কড়া">
+        <div class="f-head"><h3>পাকি, বিঘা ও শতাংশের সূত্র</h3><span class="f-tag">পাকি ও বিঘা</span></div>
+        <ul class="f-list">
+          <li>১ পাকি = ১ বিঘা = <b>৩৩ শতাংশ</b></li>
+          <li>১ শতাংশ (শতক) = <b>৪৩৫.৬ বর্গফুট</b> (প্রায়)</li>
+          <li>১ কাঠা = <b>১.৬৫ শতাংশ</b> (প্রায়)</li>
+          <li>১ কাঠা = <b>১৬৫ অযুতাংশ</b> (প্রায়)</li>
+          <li>১ শতাংশ = <b>১০০ অযুতাংশ</b></li>
+          <li>১ কাঠা = <b>৭২০ বর্গফুট</b> (প্রায়)</li>
+          <li>২০ কাঠা = <b>১ বিঘা</b></li>
+          <li>৩ বিঘা ≈ <b>১ একর</b> (সঠিক মান: ১ একর = ৩.০২৫ বিঘা / ৪,৮৪০ বর্গগজ; ১ বিঘা = ১,৬০০ বর্গগজ)</li>
+          <li>৪ কড়া = <b>১ গন্ডা</b></li>
+          <li>২০ গন্ডা = <b>১ কানি</b></li>
+          <li>৮০ কড়া = <b>১ কানি</b></li>
+          <li>৪০ শতাংশ = <b>১ কানি</b> (সাধারণ মান) · ১২০ শতাংশ = <b>১ শাহী/বড় কানি</b></li>
+        </ul>
+      </article>
+
+      <article class="f-card" data-cat="kani" data-kw="বর্গফুট কানি বর্গমিটার বর্গলিংক বর্গহাত বর্গগজ একর নল">
+        <div class="f-head"><h3>বর্গফুট ও কানির সূত্র এবং ৮ হাত নল</h3><span class="f-tag">কানি ও নল</span></div>
+        <ul class="f-list">
+          <li><b>৮ হাত নল মানদণ্ডে ১ কানি:</b> ১৭,২৮০ বর্গফুট = ১,৬০৫.৩৬ বর্গমিটার = ৭,৬৮০ বর্গহাত = ১,৯২০ বর্গগজ</li>
+          <li><b>৪০ শতাংশ মানদণ্ডে ১ কানি:</b> ১৭,৪২৪ বর্গফুট = ১,৬১৮.৭৪ বর্গমিটার = ৭,৭৪৪ বর্গহাত = ১,৯৩৬ বর্গগজ = ৪০,০০০ বর্গলিংক</li>
+          <li><b>৮ হাত নল:</b> ১২ নল × ১০ নল = <b>১২০ বর্গনল</b> (১৭,২৮০ বর্গফুট)</li>
+        </ul>
+      </article>
+
+      <article class="f-card" data-cat="kani" data-kw="কানি গন্ডা কড়া ক্রান্তি তিল দণ্ড ধূল রেনু বর্গফুট">
+        <div class="f-head"><h3>কানি ও গন্ডার হিসাব (বর্গফুটে)</h3><span class="f-tag">কানি ও গন্ডা</span></div>
+        <ul class="f-list">
+          <li>১ কানি = ২০ গন্ডা (৮ হাত নল মাপে) = <b>১৭,২৮০ বর্গফুট</b></li>
+          <li>১ গন্ডা = ৪ কড়া = <b>৮৬৪ বর্গফুট</b></li>
+          <li>১ কড়া = ৩ ক্রান্তি / কণ্ঠ = <b>২১৬ বর্গফুট</b></li>
+          <li>১ ক্রান্তি / কণ্ঠ = ২০ তিল = <b>৭২ বর্গফুট</b></li>
+          <li>১ তিল = <b>৩.৬ বর্গফুট</b></li>
+          <li>১ কণ্ঠ = ৬ দণ্ড = <b>৭২ বর্গফুট</b></li>
+          <li>১ দণ্ড = ৭ ধূল = <b>১২ বর্গফুট</b></li>
+          <li>১ ধূল = ৩০ রেনু ≈ <b>১.৭১ বর্গফুট</b></li>
+          <li>১ রেনু ≈ <b>০.০৫৭ বর্গফুট</b></li>
+        </ul>
+      </article>
+
+      <article class="f-card" data-cat="acre" data-kw="চেইন বর্গফুট একর শতক লিংক বর্গলিংক">
+        <div class="f-head"><h3>বর্গফুট, একর, শতক ও বর্গলিংকের সূত্র</h3><span class="f-tag">একর ও লিংক</span></div>
+        <ul class="f-list">
+          <li>১ চেইন = <b>৬৬ ফুট</b></li>
+          <li>১০ বর্গ চেইন = ১ একর = <b>৪৩,৫৬০ বর্গফুট</b> (আদর্শ মান)</li>
+          <li>১ একর বা ১০০ শতক (অন্য হিসাব অনুযায়ী) = <b>৪৩,২০০ বর্গফুট</b></li>
+          <li>১ চেইন = ১০০ লিংক; ১ বর্গ চেইন = ১ একর = <b>১,০০,০০০ বর্গলিংক</b></li>
+          <li>১ একর বা ১০০ শতক = <b>১,০০,০০০ বর্গলিংক</b></li>
+          <li>১ শতক = <b>১,০০০ বর্গলিংক</b> (প্রচলিত তালিকা অনুযায়ী)</li>
+          <li>১০০ লিংক = <b>৬৬ ফুট</b></li>
+        </ul>
+      </article>
+
+      <article class="f-card" data-cat="kani" data-kw="কানি গন্ডা বর্গলিংক বর্গহাত বর্গগজ বর্গমিটার">
+        <div class="f-head"><h3>কানি ও গন্ডা: বর্গলিংক, বর্গহাত, বর্গগজ ও বর্গমিটার</h3><span class="f-tag">কানি রূপান্তর</span></div>
+        <ul class="f-list">
+          <li><b>বর্গলিংকে (৪০ শতাংশ মান):</b> ১ কানি (২০ গন্ডা) = ৪০,০০০ বর্গলিংক · ১ গন্ডা = ২,০০০ বর্গলিংক · ১ কড়া = ৫০০ বর্গলিংক · ১ ক্রান্তি ≈ ১৬৬.৬৭ বর্গলিংক · ১ তিল ≈ ৮.৩৩ বর্গলিংক</li>
+          <li><b>বর্গহাতে (৮ হাত নল):</b> ১ কানি = ৭,৬৮০ বর্গহাত · ১ গন্ডা = ৩৮৪ বর্গহাত · ১ কড়া = ৯৬ বর্গহাত · ১ ক্রান্তি = ৩২ বর্গহাত · ১ তিল = ১.৬ বর্গহাত</li>
+          <li><b>বর্গগজে:</b> ১ কানি = ১,৯৩৬ বর্গগজ · ১ গন্ডা = ৯৬.৮ বর্গগজ · ১ কড়া = ২৪.২ বর্গগজ · ১ ক্রান্তি ≈ ৮.০৬ বর্গগজ · ১ তিল ≈ ০.৪০ বর্গগজ</li>
+          <li><b>বর্গমিটারে:</b> ১ কানি = ১,৬০৫ বর্গমিটার · ১ গন্ডা = ৮০.২৫ বর্গমিটার · ১ কড়া = ২০.০৬ বর্গমিটার · ১ ক্রান্তি ≈ ৬.৬৮ বর্গমিটার · ১ তিল ≈ ০.৩৩৪ বর্গমিটার</li>
+        </ul>
+      </article>
+
+      <article class="f-card" data-cat="acre" data-kw="একর শতক চেইন হাত গজ মিটার ইঞ্চি লিংক বিঘা ছটাক কাঠা কানি">
+        <div class="f-head"><h3>একর ও শতকের বিস্তারিত সূত্র</h3><span class="f-tag">একর ও শতক</span></div>
+        <ul class="f-list">
+          <li>দৈর্ঘ্য ১০ চেইন × প্রস্থ ১ চেইন = ১০ বর্গ চেইন = <b>১ একর</b></li>
+          <li>১ চেইন = ৬৬ ফুট = ৪৪ হাত = ২২ গজ = ২০.১২ মিটার = ৭৯২ ইঞ্চি = ১০০ লিংক</li>
+          <li>১ একর = ১০০ শতক = ৪৩,৫৬০ বর্গফুট = ১৯,৩৬০ বর্গহাত = ৪,৮৪০ বর্গগজ = ৪,০৪৭ বর্গমিটার = ১,০০,০০০ বর্গলিংক</li>
+          <li>১ একর = ৩ বিঘা ৮ ছটাক = <b>৬০.৫ কাঠা</b></li>
+          <li>৪০ শতক কানিতে ১ একর = <b>২ কানি ১০ গন্ডা</b></li>
+          <li>১ শতক = <b>৪৩৫.৬ বর্গফুট</b> = <b>১৯৩.৬ বর্গহাত</b> = <b>৪৮.৪০ বর্গগজ</b> = <b>৪০.৪৭ বর্গমিটার</b></li>
+          <li>৪০ শতক বা ১ কানি = ১৭,৪২৪ বর্গফুট · ১ গন্ডা = ৮৭১.২ বর্গফুট · ১ কড়া = ২১৭.৮ বর্গফুট · ১ ক্রান্তি = ৭২.৬ বর্গফুট · ১ তিল = ৩.৬৩ বর্গফুট</li>
+        </ul>
+      </article>
+
+      <article class="f-card" data-cat="bigha" data-kw="বিঘা কাঠা ছটাক কাক কড়া গন্ডা হাত বর্গহাত বর্গফুট বর্গগজ বর্গমিটার বর্গলিংক">
+        <div class="f-head"><h3>বিঘা, কাঠা ও ছটাকের সূত্র</h3><span class="f-tag">বিঘা ও কাঠা</span></div>
+        <ul class="f-list">
+          <li>১ বিঘা = ২০ কাঠা = ৩৩ শতক = ৬,৪০০ বর্গহাত = ১,৬০০ বর্গগজ = ১৪,৪০০ বর্গফুট = ১,৩৩৮ বর্গমিটার = ৩৩,০০০ বর্গলিংক</li>
+          <li>১ কাঠা = ১৬ ছটাক = ৩২০ বর্গহাত = ৮০ বর্গগজ = ৭২০ বর্গফুট = ৬৬.৯ বর্গমিটার = ১,৬৫০ বর্গলিংক</li>
+          <li>১ ছটাক = ২০ বর্গহাত = ৫ বর্গগজ = ৪৫ বর্গফুট ≈ ৪.১৮ বর্গমিটার = ১০৩.১২৫ বর্গলিংক</li>
+          <li>৪ কাক = ১ কড়া · ৪ কড়া = ১ গন্ডা · ১৬ ছটাক = ১ কাঠা · ২০ কাঠা = ১ বিঘা</li>
+          <li>হাতে: ১ বিঘা (২০ কাঠা) = ৮০ হাত · ১ কাঠা (১৬ ছটাক) = ৪ হাত · ১ ছটাক = ০.২৫ হাত · ১ গন্ডা = ০.০১২৫ হাত · ১ কড়া ≈ ০.০০৩১ হাত · ১ কাক ≈ ০.০০০৭ হাত</li>
+        </ul>
+      </article>
+
+      <article class="f-card" data-cat="ayer" data-kw="অয়ুত ayer হেক্টর বর্গমিটার বর্গগজ একর বিঘা শতক বর্গহাত বর্গফুট কাঠা অযুতাংশ">
+        <div class="f-head"><h3>অয়ুত (Ayer) ও হেক্টরের সূত্র</h3><span class="f-tag">অয়ুত ও হেক্টর</span></div>
+        <ul class="f-list">
+          <li>১ হেক্টর = ১০০ অয়ুত = <b>১০,০০০ বর্গমিটার</b></li>
+          <li>১ অয়ুত (Ayer) = <b>১০০ বর্গমিটার</b></li>
+          <li>১ হেক্টর = ১১,৯৫৯.৯ বর্গগজ ≈ ২.৪৭১ একর ≈ <b>৭.৪৭৪৯৪ বিঘা</b></li>
+          <li>১ অয়ুত ≈ <b>০.০৭৪৭৫ বিঘা</b> (প্রায় ১.৪৯৫ কাঠা)</li>
+          <li>শতকে: <b>২৪৭.১০৫ শতক</b> = ১ হেক্টর · <b>২.৪৭১০৫ শতক</b> = ১ অয়ুত</li>
+          <li>বর্গহাতে: <b>৪৭,৮৩৯.৬০ বর্গহাত</b> = ১ হেক্টর · <b>৪৭৮.৪০ বর্গহাত</b> = ১ অয়ুত</li>
+          <li>বর্গফুটে: <b>১,০৭,৬৩৯.১০ বর্গফুট</b> = ১ হেক্টর · <b>১,০৭৬.৩৯ বর্গফুট</b> = ১ অয়ুত</li>
+          <li>বর্গগজে: <b>১১,৯৫৯.৯০ বর্গগজ</b> = ১ হেক্টর · <b>১১৯.৬০ বর্গগজ</b> = ১ অয়ুত</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="kw-box">
+      <b>সংশ্লিষ্ট শব্দসমূহ:</b> একক, সূত্র, সূত্রাবলি, ভূমি, জমি, পরিমাপ, আইন, দলিল, অয়ুত, বর্গফুট, বর্গগজ, বাংলাদেশ (Unit, Sutro, Shutra, Shutraboli, Vhumi, Jami, Parimap, Law, Dalil, Dolil, Ayor, Borgofut, Borgogaz, BD)।
+    </div>
+  </section>
+
+  <p class="note">ফলাফল আনুমানিক। দলিল, খতিয়ান বা নামজারি/জরিপের মাপ চূড়ান্ত ধরার আগে সংশ্লিষ্ট ভূমি অফিস বা সার্ভেয়ারের সাথে মিলিয়ে নিন। এটি আইনি পরামর্শ নয়। আপনার দেওয়া তথ্য শুধু আপনার ডিভাইসেই হিসাব হয়।</p>
+</main>
+
+<footer><div class="wrap">ভূমি সহায়ক · জমির পরিমাপ ও সূত্রাবলি, সহজ বাংলায়</div></footer>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+var themeBtn=$('#themeBtn'),savedTheme=null;
+try{savedTheme=localStorage.getItem('land_theme')}catch(e){}
+function applyTheme(mode){
+  if(mode==='dark'||mode==='light'){
+    document.documentElement.setAttribute('data-theme',mode);
+  }else{
+    document.documentElement.removeAttribute('data-theme');
+  }
+  if(themeBtn){
+    themeBtn.textContent=mode==='dark'?'থিম: ডার্ক':mode==='light'?'থিম: লাইট':'থিম: অটো';
+  }
+}
+applyTheme(savedTheme||'auto');
+if(themeBtn){
+  themeBtn.addEventListener('click',function(){
+    var cur=savedTheme||'auto';
+    var next=cur==='auto'?'light':cur==='light'?'dark':'auto';
+    savedTheme=next;
+    try{localStorage.setItem('land_theme',next)}catch(e){}
+    applyTheme(next);
+  });
+}
+
+var intro=$('#intro'),iStatus=$('#iStatus'),iClosed=false;
+function closeIntro(){
+  if(iClosed)return;
+  iClosed=true;
+  document.body.classList.remove('intro-lock');
+  if(intro){
+    intro.classList.add('hide');
+    setTimeout(function(){if(intro&&intro.parentNode)intro.parentNode.removeChild(intro)},500);
+  }
+}
+if(intro&&!rm){
+  setTimeout(function(){if(iStatus&&!iClosed)iStatus.textContent='পাকি, বিঘা, শতাংশ, কাঠা ও কানি প্রস্তুত হচ্ছে...'},650);
+  setTimeout(function(){if(iStatus&&!iClosed)iStatus.textContent='ক্যালকুলেটর ও সূত্রাবলি প্রস্তুত ✓'},1350);
+  var iTimer=setTimeout(closeIntro,1950);
+  $('#iSkip').addEventListener('click',function(){clearTimeout(iTimer);closeIntro()});
+  intro.addEventListener('click',function(){clearTimeout(iTimer);closeIntro()});
+}else{
+  closeIntro();
+}
+
+var BN='০১২৩৪৫৬৭৮৯';
+function en(s){return String(s||'').replace(/[০-৯]/g,function(d){return BN.indexOf(d)}).replace(/[,\s]/g,'').replace('।','.')}
+function num(id){var el=$(id);if(!el)return NaN;var x=parseFloat(en(el.value));return isFinite(x)?x:NaN}
+function bn(s){return String(s).replace(/\d/g,function(d){return BN[d]})}
+function fmt(n){
+  if(!isFinite(n))return '—';
+  var a=Math.abs(n),d=a>=1000?2:a>=1?4:6;
+  var s=n.toFixed(d);
+  if(s.indexOf('.')>-1)s=s.replace(/0+$/,'').replace(/\.$/,'');
+  return bn(s);
+}
+
+var SQM=10.763910416709722;
+var NAMES={
+  sh:'শতাংশ / শতক',ac:'একর',bg:'বিঘা / পাকি',kt:'কাঠা',
+  ch:'ছটাক',sf:'বর্গফুট',sm:'বর্গমিটার',ha:'হেক্টর'
+};
+function unitsSf(){
+  var k=num('#kt');if(!(k>0))k=720;
+  var bg=$('#bg').value==='k'?20*k:33*435.6;
+  return {sf:1,sm:SQM,sh:435.6,ac:43560,ha:SQM*10000,kt:k,ch:k/16,bg:bg};
+}
+var order=['sh','ac','bg','kt','ch','sf','sm','ha'];
+[$('#u'),$('#tu')].forEach(function(sel){
+  order.forEach(function(k){
+    var o=document.createElement('option');o.value=k;o.textContent=NAMES[k];sel.appendChild(o);
+  });
+});
+$('#u').value='sh';$('#tu').value='sh';
+
+var res=$('#res'),cards={};
+order.forEach(function(k,i){
+  var b=document.createElement('button');
+  b.type='button';b.className='r';b.style.setProperty('--k',i);
+  b.innerHTML='<span>'+NAMES[k]+'</span><b>—</b><em>কপি হয়েছে</em>';
+  b.addEventListener('click',function(){
+    try{navigator.clipboard.writeText(String(+b._v.toFixed(6)))}catch(e){}
+    b.classList.add('ok');setTimeout(function(){b.classList.remove('ok')},1200);
+  });
+  res.appendChild(b);cards[k]=b;
+});
+
+function conv(){
+  var U=unitsSf(),v=num('#v'),u=$('#u').value,sf=v*U[u];
+  order.forEach(function(k){
+    var b=cards[k],val=sf/U[k],el=b.querySelector('b');
+    b._v=val;b.classList.toggle('src',k===u);el.textContent=fmt(val);
+  });
+  calcSurvey();calcAyer();calcRect();
+}
+['#v','#kt'].forEach(function(s){$(s).addEventListener('input',conv)});
+['#u','#bg'].forEach(function(s){$(s).addEventListener('change',function(){conv();share()})});
+$('#kt').addEventListener('input',share);
+
+var SYM={
+  ana:['','৴','৵','৶','।','।৴','।৵','।৶','।।','।।৴','।।৵','।।৶','৸','৸৴','৸৵','৸৶','১'],
+  kora:['','।','।।','৸'],
+  kranti:['','৴','৴৴']
+};
+function symOf(k,n){return SYM[k]&&n>=0&&n<SYM[k].length&&n===Math.floor(n)?SYM[k][n]:''}
+function symLine(til){
+  var p=toParts(til);if(!(til>0))return '';
+  var a=symOf('ana',p[0]),k=symOf('kora',p[2]),r=symOf('kranti',p[3]);
+  var h='<div class="sym"><div class="l">চিহ্নে লিখলে</div>';
+  var parts=[];
+  if(p[0])parts.push('<b>'+(a||bn(p[0]))+'</b> আনা');
+  if(p[1])parts.push(bn(p[1])+' গন্ডা');
+  if(p[2])parts.push('<b>'+(k||bn(p[2]))+'</b> কড়া');
+  if(p[3])parts.push('<b>'+(r||bn(p[3]))+'</b> ক্রান্তি');
+  if(p[4])parts.push(fmt(p[4])+' তিল');
+  return h+parts.join(' · ')+'</div>';
+}
+var TIL=[4800,240,60,20,1],TOTAL=76800,ids=['#a1','#a2','#a3','#a4','#a5'],src='',MAXV=[16,19,3,2,19],UN=['আনা','গন্ডা','কড়া','ক্রান্তি','তিল'],SKEY=['ana',null,'kora','kranti',null];
+ids.forEach(function(id,i){
+  var sel=$(id);
+  for(var n=0;n<=MAXV[i];n++){
+    var o=document.createElement('option');o.value=String(n);
+    var sy=SKEY[i]?SYM[SKEY[i]][n]:'';
+    o.textContent=n===0?'০ '+UN[i]:(sy?sy+' = '+bn(n)+' '+UN[i]:bn(n)+' '+UN[i]);
+    sel.appendChild(o);
+  }
+  sel.value='0';
+});
+function fromParts(){var t=0,any=false;ids.forEach(function(id,i){var x=num(id);if(isFinite(x)){any=true;t+=x*TIL[i]}});return any&&t>0?t:NaN}
+function toParts(til){var t=Math.round(til*100)/100,r=t,p=[];for(var i=0;i<4;i++){var x=Math.floor(r/TIL[i]+1e-9);p.push(x);r-=x*TIL[i]}p.push(Math.round(r*100)/100);return p}
+
+var out=$('#out');
+var NS='http://www.w3.org/2000/svg';
+function sEl(tag,attrs,parent){
+  var e=document.createElementNS(NS,tag);
+  for(var k in attrs)e.setAttribute(k,attrs[k]);
+  if(parent)parent.appendChild(e);
+  return e;
+}
+out.innerHTML=
+  '<svg class="out-geo" viewBox="0 0 420 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+  +'<rect class="og og1" x="28" y="24" width="64" height="64" rx="8"/>'
+  +'<circle class="og og2" cx="350" cy="100" r="76"/>'
+  +'<polygon class="og og3" points="190,14 218,30 218,62 190,78 162,62 162,30"/>'
+  +'<polygon class="og og4" points="120,130 156,184 84,184"/>'
+  +'<rect class="og og1" x="240" y="128" width="44" height="44" rx="6"/>'
+  +'</svg>'
+  +'<div class="ov"><div id="otxt"></div><div class="pl-wrap"><svg id="pl4" viewBox="-8 -8 124 124" aria-hidden="true"></svg><div class="pl-cap"><b id="plCapMain">০/১৬ আনা</b><span id="plCapSub">০% পূর্ণ</span></div></div></div>';
+var pl=$('#pl4'),cells=[];
+var defs=sEl('defs',{},pl);
+var gGrad=sEl('linearGradient',{id:'goldGrad',x1:'0%',y1:'0%',x2:'100%',y2:'100%'},defs);
+sEl('stop',{offset:'0%','stop-color':'#fff3c4'},gGrad);
+sEl('stop',{offset:'50%','stop-color':'#e2bd6a'},gGrad);
+sEl('stop',{offset:'100%','stop-color':'#b38328'},gGrad);
+var fGrad=sEl('linearGradient',{id:'goldFill',x1:'0%',y1:'0%',x2:'100%',y2:'100%'},defs);
+sEl('stop',{offset:'0%','stop-color':'#fff0b3'},fGrad);
+sEl('stop',{offset:'48%','stop-color':'#e2bd6a'},fGrad);
+sEl('stop',{offset:'100%','stop-color':'#b8882d'},fGrad);
+var bGrad=sEl('linearGradient',{id:'goldBright',x1:'0%',y1:'0%',x2:'100%',y2:'100%'},defs);
+sEl('stop',{offset:'0%','stop-color':'#fff9db'},bGrad);
+sEl('stop',{offset:'100%','stop-color':'#d4a23d'},bGrad);
+var glGrad=sEl('linearGradient',{id:'glossGrad',x1:'0%',y1:'0%',x2:'0%',y2:'100%'},defs);
+sEl('stop',{offset:'0%','stop-color':'#ffffff','stop-opacity':'.34'},glGrad);
+sEl('stop',{offset:'45%','stop-color':'#ffffff','stop-opacity':'.05'},glGrad);
+sEl('stop',{offset:'100%','stop-color':'#000000','stop-opacity':'.18'},glGrad);
+
+sEl('rect',{'class':'fr-outer',x:-5,y:-5,width:118,height:118,rx:10},pl);
+sEl('rect',{'class':'fr-inner',x:-2,y:-2,width:112,height:112,rx:7},pl);
+['M-7,7 L-7,-7 L7,-7','M101,-7 L115,-7 L115,7','M-7,101 L-7,115 L7,115','M101,115 L115,115 L115,101'].forEach(function(d){
+  sEl('path',{'class':'corner',d:d},pl);
+});
+
+for(var q=0;q<16;q++){
+  var cx=(q%4)*27+2, cy=Math.floor(q/4)*27+2;
+  var clipId='cclip'+q;
+  var cp=sEl('clipPath',{id:clipId},defs);
+  sEl('rect',{x:cx,y:cy,width:23,height:23,rx:4.5},cp);
+  var grp=sEl('g',{'class':'c-cell'},pl);
+  grp.style.transformOrigin=(cx+11.5)+'px '+(cy+11.5)+'px';
+  sEl('rect',{'class':'c-bg',x:cx,y:cy,width:23,height:23,rx:4.5},grp);
+  var fill=sEl('rect',{'class':'c-fill',x:cx,y:cy,width:23,height:23,rx:4.5},grp);
+  var part=sEl('rect',{'class':'c-part',x:cx,y:cy,width:0,height:23,'clip-path':'url(#'+clipId+')',opacity:'0'},grp);
+  sEl('rect',{'class':'c-shine',x:cx,y:cy,width:23,height:11,rx:4.5,'clip-path':'url(#'+clipId+')'},grp);
+  var lbl=sEl('text',{'class':'c-lbl',x:cx+11.5,y:cy+11.8},grp);
+  lbl.textContent=bn(q+1);
+  cells.push({grp:grp,fill:fill,part:part,lbl:lbl});
+}
+
+function plot(f){
+  var clamped=Math.max(0,Math.min(1,isFinite(f)?f:0));
+  var exactAna=clamped*16;
+  var fullAna=Math.floor(exactAna+1e-9);
+  var rem=Math.max(0,exactAna-fullAna);
+  var capMain=$('#plCapMain'),capSub=$('#plCapSub');
+  if(capMain)capMain.textContent=fmt(exactAna)+' / ১৬ আনা';
+  if(capSub)capSub.textContent=fmt(clamped*100)+'% পূর্ণ';
+  cells.forEach(function(c,i){
+    var isFull=i<fullAna;
+    var isPart=(!isFull && i===fullAna && rem>0.0005);
+    c.grp.classList.toggle('active',isFull);
+    c.grp.classList.toggle('partial',isPart);
+    c.fill.style.opacity=isFull?'1':'0.06';
+    if(isPart){
+      c.part.setAttribute('width',(23*rem).toFixed(2));
+      c.part.setAttribute('opacity','1');
+    }else{
+      c.part.setAttribute('width','0');
+      c.part.setAttribute('opacity','0');
+    }
+    if(!rm && (isFull||isPart)){
+      c.grp.classList.remove('just-on');
+      void c.grp.getBoundingClientRect();
+      c.grp.style.animationDelay=(i*22)+'ms';
+      c.grp.classList.add('just-on');
+    }else{
+      c.grp.classList.remove('just-on');
+    }
+  });
+  if(!rm){pl.classList.remove('bump');void pl.getBoundingClientRect();pl.classList.add('bump')}
+}
+function show(til){
+  var o=$('#otxt');
+  if(!isFinite(til)||til<0){o.innerHTML='<div class="l">অংশ বা শতকরা লিখুন</div>';plot(0);return}
+  var pc=til/TOTAL*100,tl=num('#tl'),U=unitsSf(),tu=$('#tu').value;
+  var h='<div class="l">মোট অংশ</div><div class="big">'+fmt(pc)+'%</div><div class="l">ভগ্নাংশ ০.'+bn(String(+(til/TOTAL).toFixed(6)).replace('0.',''))+' · '+fmt(til/TOTAL*16)+' আনা</div>';
+  if(tl>0){
+    var sf=tl*U[tu]*til/TOTAL;
+    h+='<hr><div class="l">'+fmt(tl)+' '+NAMES[tu]+' জমির এই অংশ</div><div class="mini"><div><span>শতাংশ</span><b>'+fmt(sf/435.6)+'</b></div><div><span>কাঠা</span><b>'+fmt(sf/U.kt)+'</b></div><div><span>বর্গফুট</span><b>'+fmt(sf)+'</b></div><div><span>একর</span><b>'+fmt(sf/43560)+'</b></div></div>';
+  }
+  o.innerHTML=h+symLine(til);plot(til/TOTAL);
+}
+function share(){if(src==='pc'){var p=num('#pc');show(isFinite(p)?p/100*TOTAL:NaN)}else show(fromParts())}
+ids.forEach(function(id){$(id).addEventListener('change',function(){src='p';var t=fromParts();$('#pc').value=isFinite(t)?bn(String(+(t/TOTAL*100).toFixed(6))):'';share()})});
+$('#pc').addEventListener('input',function(){src='pc';var p=num('#pc');if(isFinite(p)){var pr=toParts(p/100*TOTAL);ids.forEach(function(id,i){$(id).value=String(Math.min(Math.floor(pr[i]+1e-9),MAXV[i]))})}else ids.forEach(function(id){$(id).value='0'});share()});
+['#tl'].forEach(function(s){$(s).addEventListener('input',share)});
+$('#tu').addEventListener('change',share);
+
+document.querySelectorAll('.tab-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');b.setAttribute('aria-selected','false')});
+    document.querySelectorAll('.tab-panel').forEach(function(p){p.hidden=true});
+    btn.classList.add('active');btn.setAttribute('aria-selected','true');
+    var panel=$('#'+btn.getAttribute('data-tab'));
+    if(panel)panel.hidden=false;
+  });
+});
+
+function calcSurvey(){
+  var val=num('#sv-val'),u=$('#sv-unit').value,out=$('#sv-out');
+  if(!isFinite(val)){out.innerHTML='<div class="l">সঠিক সংখ্যা লিখুন</div>';return}
+  if(u==='chain'){
+    var ft=val*66,hat=val*44,yard=val*22,link=val*100,meter=val*20.1168;
+    out.innerHTML='<div class="l">'+fmt(val)+' চেইন (দৈর্ঘ্য) সমান</div>'
+      +'<div class="big">'+fmt(ft)+' ফুট</div>'
+      +'<hr><div class="mini">'
+      +'<div><span>হাত (৪৪/চেইন)</span><b>'+fmt(hat)+' হাত</b></div>'
+      +'<div><span>গজ (২২/চেইন)</span><b>'+fmt(yard)+' গজ</b></div>'
+      +'<div><span>লিংক (১০০/চেইন)</span><b>'+fmt(link)+' লিংক</b></div>'
+      +'<div><span>মিটার (২০.১১৬৮/চেইন)</span><b>'+fmt(meter)+' মিটার</b></div>'
+      +'</div>';
+    return;
+  }
+  var sfMap={sqchain:4356,sqlink:43560/100000,sqhat:2.25,sqyard:9,shotok:435.6,acre:43560,bigha33:33*435.6};
+  var sf=val*(sfMap[u]||435.6);
+  out.innerHTML='<div class="l">মোট ক্ষেত্রফল (বর্গফুটে)</div>'
+    +'<div class="big">'+fmt(sf)+' বর্গফুট</div>'
+    +'<hr><div class="mini">'
+    +'<div><span>শতাংশ (৪৩৫.৬ বর্গফুট)</span><b>'+fmt(sf/435.6)+'</b></div>'
+    +'<div><span>একর (৪৩,৫৬০ বর্গফুট)</span><b>'+fmt(sf/43560)+'</b></div>'
+    +'<div><span>বর্গগজ (৯ বর্গফুট)</span><b>'+fmt(sf/9)+'</b></div>'
+    +'<div><span>বর্গহাত (২.২৫ বর্গফুট)</span><b>'+fmt(sf/2.25)+'</b></div>'
+    +'<div><span>বর্গলিংক</span><b>'+fmt(sf/(43560/100000))+'</b></div>'
+    +'<div><span>বিঘা / পাকি (৩৩ শতাংশ)</span><b>'+fmt(sf/(33*435.6))+'</b></div>'
+    +'</div>';
+}
+$('#sv-val').addEventListener('input',calcSurvey);
+$('#sv-unit').addEventListener('change',calcSurvey);
+
+var kaniMode='40sh';
+document.querySelectorAll('.pill-btn[data-kani-mode]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.pill-btn[data-kani-mode]').forEach(function(b){b.classList.remove('active')});
+    btn.classList.add('active');
+    kaniMode=btn.getAttribute('data-kani-mode');
+    calcKani();
+  });
+});
+function calcKani(){
+  var k=num('#kn-k')||0,g=num('#kn-g')||0,kr=num('#kn-kr')||0,kt=num('#kn-kt')||0,tl=num('#kn-tl')||0;
+  var totalTil=(k*20*4*3*20)+(g*4*3*20)+(kr*3*20)+(kt*20)+tl;
+  var totalKani=totalTil/4800;
+  var kaniSf=kaniMode==='40sh'?17424:(kaniMode==='17280sf'?17280:40000*(43560/100000));
+  var sf=totalKani*kaniSf;
+  var modeLbl=kaniMode==='40sh'?'৪০ শতাংশ মান':(kaniMode==='17280sf'?'১৭,২৮০ বর্গফুট মান':'৪০,০০০ বর্গলিংক মান');
+  $('#kn-out').innerHTML='<div class="l">মোট কানি ('+modeLbl+')</div>'
+    +'<div class="big">'+fmt(totalKani)+' কানি</div>'
+    +'<hr><div class="mini">'
+    +'<div><span>বর্গফুট</span><b>'+fmt(sf)+'</b></div>'
+    +'<div><span>শতাংশ</span><b>'+fmt(sf/435.6)+'</b></div>'
+    +'<div><span>একর</span><b>'+fmt(sf/43560)+'</b></div>'
+    +'<div><span>বর্গমিটার</span><b>'+fmt(sf/SQM)+'</b></div>'
+    +'</div>';
+}
+['#kn-k','#kn-g','#kn-kr','#kn-kt','#kn-tl'].forEach(function(id){$(id).addEventListener('input',calcKani)});
+
+function calcAyer(){
+  var val=num('#oj-val'),u=$('#oj-unit').value,out=$('#oj-out');
+  if(!isFinite(val)){out.innerHTML='<div class="l">সঠিক সংখ্যা লিখুন</div>';return}
+  var sf=0;
+  if(u==='oj')sf=(val/100)*435.6;
+  else if(u==='sh')sf=val*435.6;
+  else if(u==='ha')sf=val*10000*SQM;
+  else if(u==='ayer')sf=val*100*SQM;
+  else if(u==='ac')sf=val*43560;
+  var sh=sf/435.6,oj=sh*100,sm=sf/SQM,ha=sm/10000,ayer=sm/100,bighaStd=sm/1338;
+  out.innerHTML='<div class="l">হেক্টর ও শতাংশ রূপান্তর</div>'
+    +'<div class="big">'+fmt(ha)+' হেক্টর</div>'
+    +'<hr><div class="mini">'
+    +'<div><span>অয়ুত / Ayer (১০০ বর্গমিটার)</span><b>'+fmt(ayer)+'</b></div>'
+    +'<div><span>শতাংশ (৪৩৫.৬ বর্গফুট)</span><b>'+fmt(sh)+'</b></div>'
+    +'<div><span>অযুতাংশ (১ শতাংশ = ১০০)</span><b>'+fmt(oj)+'</b></div>'
+    +'<div><span>বর্গমিটার</span><b>'+fmt(sm)+'</b></div>'
+    +'<div><span>বর্গগজ</span><b>'+fmt(sf/9)+'</b></div>'
+    +'<div><span>বিঘা (১,৩৩৮ বর্গমিটার মান)</span><b>'+fmt(bighaStd)+'</b></div>'
+    +'</div>';
+}
+$('#oj-val').addEventListener('input',calcAyer);
+$('#oj-unit').addEventListener('change',calcAyer);
+
+function calcRect(){
+  var l=num('#rc-l'),w=num('#rc-w'),lu=$('#rc-lu').value,out=$('#rc-out');
+  if(!isFinite(l)||!isFinite(w)||l<0||w<0){out.innerHTML='<div class="l">দৈর্ঘ্য ও প্রস্থ লিখুন</div>';return}
+  var mult={nol8:12,ft:1,hat:1.5,yard:3,chain:66,link:0.66,m:Math.sqrt(SQM)};
+  var mFt=mult[lu]||1;
+  var sf=(l*mFt)*(w*mFt);
+  var U=unitsSf();
+  var sqNol=sf/144;
+  out.innerHTML='<div class="l">আয়তাকার জমির ক্ষেত্রফল</div>'
+    +'<div class="big">'+fmt(sf)+' বর্গফুট</div>'
+    +'<hr><div class="mini">'
+    +'<div><span>শতাংশ (৪৩৫.৬ বর্গফুট)</span><b>'+fmt(sf/435.6)+'</b></div>'
+    +'<div><span>কাঠা ('+fmt(U.kt)+' বর্গফুট/কাঠা)</span><b>'+fmt(sf/U.kt)+'</b></div>'
+    +'<div><span>বিঘা</span><b>'+fmt(sf/U.bg)+'</b></div>'
+    +'<div><span>বর্গনল (৮ হাত নল = ১২ ফুট)</span><b>'+fmt(sqNol)+'</b></div>'
+    +'</div>';
+}
+['#rc-l','#rc-w'].forEach(function(id){$(id).addEventListener('input',calcRect)});
+$('#rc-lu').addEventListener('change',calcRect);
+
+var activeCat='all';
+function filterFormulas(){
+  var q=($('#fSearch')?$('#fSearch').value:'').trim().toLowerCase();
+  document.querySelectorAll('.f-card').forEach(function(card){
+    var cat=card.getAttribute('data-cat')||'';
+    var kw=(card.getAttribute('data-kw')||'')+' '+card.textContent;
+    var catOk=(activeCat==='all'||cat===activeCat);
+    var qOk=!q||kw.toLowerCase().indexOf(q)>-1;
+    card.hidden=!(catOk&&qOk);
+  });
+}
+document.querySelectorAll('.cat-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.cat-btn').forEach(function(b){b.classList.remove('active')});
+    btn.classList.add('active');
+    activeCat=btn.getAttribute('data-cat');
+    filterFormulas();
+  });
+});
+if($('#fSearch'))$('#fSearch').addEventListener('input',filterFormulas);
+
+var pgb=$('#pg');
+function pr(){var h=document.documentElement.scrollHeight-innerHeight;pgb.style.transform='scaleX('+(h>0?Math.min(scrollY/h,1):0)+')'}
+addEventListener('scroll',pr,{passive:true});pr();
+
+[].forEach.call(document.querySelectorAll('.card'),function(c){
+  c.addEventListener('pointermove',function(e){
+    var r=c.getBoundingClientRect();
+    c.style.setProperty('--mx',(e.clientX-r.left)+'px');
+    c.style.setProperty('--my',(e.clientY-r.top)+'px');
+  });
+});
+
+// ===== INTERACTIVE MOVING GEOMETRIC ANIMATION (REACTS TO TYPING, CLICK, SCROLL) =====
+var gc=$('#geoCanvas'),gCtx=gc?gc.getContext('2d'):null;
+var gW=0,gH=0,gBurst=0,gScroll=0,gAngle=0,gNodes=[];
+function gResize(){
+  if(!gc)return;
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  gW=window.innerWidth;gH=window.innerHeight;
+  gc.width=gW*dpr;gc.height=gH*dpr;
+  if(gCtx)gCtx.setTransform(dpr,0,0,dpr,0,0);
+}
+if(gc && gCtx && !rm){
+  gResize();
+  addEventListener('resize',gResize,{passive:true});
+  var shapes=['hex','tri','sq','dia'];
+  for(var gi=0;gi<18;gi++){
+    gNodes.push({
+      x:Math.random()*gW,y:Math.random()*gH,
+      vx:(Math.random()-.5)*.38,vy:(Math.random()-.5)*.38,
+      r:10+Math.random()*22,rot:Math.random()*Math.PI*2,
+      vr:(Math.random()-.5)*.012,type:shapes[gi%4]
+    });
+  }
+  function drawShape(ctx,n,sc){
+    var r=n.r*sc;
+    ctx.save();ctx.translate(n.x,n.y);ctx.rotate(n.rot);
+    ctx.beginPath();
+    if(n.type==='hex'){
+      for(var i=0;i<6;i++){var a=i*Math.PI/3;if(i===0)ctx.moveTo(Math.cos(a)*r,Math.sin(a)*r);else ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);}
+      ctx.closePath();
+    }else if(n.type==='tri'){
+      for(var i=0;i<3;i++){var a=i*2*Math.PI/3-Math.PI/2;if(i===0)ctx.moveTo(Math.cos(a)*r,Math.sin(a)*r);else ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);}
+      ctx.closePath();
+    }else if(n.type==='sq'){
+      ctx.rect(-r*.75,-r*.75,r*1.5,r*1.5);
+    }else{
+      ctx.moveTo(0,-r);ctx.lineTo(r*.75,0);ctx.lineTo(0,r);ctx.lineTo(-r*.75,0);ctx.closePath();
+    }
+    ctx.stroke();ctx.restore();
+  }
+  function gLoop(){
+    gCtx.clearRect(0,0,gW,gH);
+    var isDark=document.documentElement.getAttribute('data-theme')==='dark'||(!document.documentElement.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme:dark)').matches);
+    var boost=1+gBurst*3.4;
+    var baseAlpha=(isDark?0.24:0.20)+gBurst*0.32;
+    gCtx.strokeStyle='rgba(200,162,74,'+baseAlpha.toFixed(3)+')';
+    gCtx.lineWidth=1.1+gBurst*0.9;
+    gAngle+=0.0025*boost;
+    for(var i=0;i<gNodes.length;i++){
+      var n=gNodes[i];
+      n.x+=n.vx*boost;n.y+=n.vy*boost;n.rot+=n.vr*boost;
+      if(n.x<-40)n.x=gW+40;if(n.x>gW+40)n.x=-40;
+      if(n.y<-40)n.y=gH+40;if(n.y>gH+40)n.y=-40;
+      drawShape(gCtx,n,1+gBurst*0.28);
+      for(var j=i+1;j<gNodes.length;j++){
+        var m=gNodes[j],dx=n.x-m.x,dy=n.y-m.y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<125+gBurst*55){
+          gCtx.beginPath();
+          gCtx.moveTo(n.x,n.y);gCtx.lineTo(m.x,m.y);
+          gCtx.strokeStyle='rgba(200,162,74,'+(((1-d/(125+gBurst*55))*0.14)*(1+gBurst*1.8)).toFixed(3)+')';
+          gCtx.stroke();
+        }
+      }
+      gCtx.strokeStyle='rgba(200,162,74,'+baseAlpha.toFixed(3)+')';
+    }
+    gBurst*=0.91;
+    if(gBurst<0.005)gBurst=0;
+    requestAnimationFrame(gLoop);
+  }
+  requestAnimationFrame(gLoop);
+}
+function pulseGeo(strength){
+  if(rm)return;
+  gBurst=Math.min(1.4,gBurst+(strength||0.85));
+  document.querySelectorAll('.bgs .s, .geo .s').forEach(function(el){
+    el.classList.remove('geo-pulse');
+    void el.getBoundingClientRect();
+    el.classList.add('geo-pulse');
+  });
+}
+addEventListener('scroll',function(){if(!rm)gBurst=Math.min(1.1,Math.max(gBurst,0.22))},{passive:true});
+document.addEventListener('input',function(e){
+  if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')){
+    pulseGeo(0.78);
+    if(e.target.id==='v'||e.target.id==='kt'){
+      document.querySelectorAll('.res .r').forEach(function(el,idx){
+        el.classList.remove('flash');
+        void el.getBoundingClientRect();
+        el.style.animationDelay=(idx*18)+'ms';
+        el.classList.add('flash');
+      });
+    }
+  }
+});
+document.addEventListener('change',function(e){
+  if(e.target&&(e.target.tagName==='SELECT'||e.target.tagName==='INPUT'))pulseGeo(0.9);
+});
+
+conv();share();calcKani();
+})();
+</script>
+</body>
+</html>
