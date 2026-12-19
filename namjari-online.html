@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>নামজারি প্রক্রিয়া — ভূমি সহায়ক</title>
+<meta name="claude:search" content="বাংলাদেশে অনলাইনে নামজারি (মিউটেশন) করার ধাপে ধাপে বাংলা গাইড। কোর্ট ফি, নোটিশ ফি ও ডিসিআর ফিসহ মোট খরচ, লাগবে এমন কাগজের তালিকা এবং একাধিক মৌজার জন্য খরচ হিসাবের ছোট টুল আছে। নেভি ও গোল্ড থিমের সরকারি-পোর্টাল ধাঁচের পেজ। e-mutation, land mutation fee Bangladesh নামে চেনা।">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#0b192c;
+  --surface:rgba(15, 36, 64, 0.88);
+  --ink:#f0f4f8;
+  --muted:#a8bdd4;
+  --line:rgba(217, 174, 70, 0.25);
+  --navy:#091526;
+  --navy2:#132f54;
+  --green:#2ec486;
+  --green-soft:rgba(46, 196, 134, 0.14);
+  --blue-soft:rgba(255, 255, 255, 0.06);
+  --gold:#e5b94c;
+  --gold-soft:rgba(229, 185, 76, 0.14);
+  --shadow:0 8px 32px rgba(0,0,0,.35);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(circle at 20% 20%, #143258 0%, #091526 70%, #050c17 100%);
+  background-attachment:fixed;
+  color:var(--ink);
+  font-family:"Hind Siliguri",system-ui,sans-serif;
+  font-size:17px;
+  line-height:1.7;
+  -webkit-text-size-adjust:100%;
+  overflow-x:hidden;
+}
+
+/* ===== Moving Geometric Background Canvas ===== */
+#geo-bg{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  pointer-events:none;
+}
+
+/* ===== 3s Intro Animation Overlay: Going to AC Land Office ===== */
+#intro-overlay{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:radial-gradient(circle at center, #143258 0%, #081220 75%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  transition:opacity 0.6s ease, visibility 0.6s ease;
+  padding:20px;
+  text-align:center;
+}
+#intro-overlay.hide{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+.intro-svg{
+  width:340px;
+  height:185px;
+  max-width:90vw;
+  overflow:visible;
+}
+.ground-line{
+  stroke:rgba(229,185,76,0.45);
+  stroke-width:2;
+  stroke-dasharray:320;
+  stroke-dashoffset:320;
+  animation:drawPath 0.6s ease-out forwards;
+}
+.office-group{
+  opacity:0;
+  transform:translateY(10px);
+  animation:fadeUp 0.6s ease-out 0.15s forwards;
+}
+.office-outline{
+  fill:rgba(229,185,76,0.08);
+  stroke:var(--gold);
+  stroke-width:2.2;
+}
+.office-roof{
+  fill:rgba(229,185,76,0.16);
+  stroke:var(--gold);
+  stroke-width:2.2;
+}
+.office-pillar{
+  stroke:var(--gold);
+  stroke-width:2;
+}
+.office-door{
+  fill:rgba(9,21,38,0.85);
+  stroke:var(--gold);
+  stroke-width:1.6;
+}
+.office-label{
+  fill:#091526;
+  font-family:"Hind Siliguri",system-ui,sans-serif;
+  font-size:11px;
+  font-weight:700;
+}
+.walker-group{
+  animation:walkToOffice 1.9s cubic-bezier(0.35, 0, 0.25, 1) 0.25s forwards;
+  transform:translateX(0px);
+}
+.leg-left{
+  transform-origin:52px 136px;
+  animation:swingLeft 0.38s ease-in-out 5;
+}
+.leg-right{
+  transform-origin:52px 136px;
+  animation:swingRight 0.38s ease-in-out 5;
+}
+.approved-badge{
+  opacity:0;
+  transform-origin:240px 44px;
+  animation:popBadge 0.5s cubic-bezier(0.22,1,0.36,1) 2.0s forwards;
+}
+.check-mark{
+  fill:none;
+  stroke:#091526;
+  stroke-width:3.2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-dasharray:40;
+  stroke-dashoffset:40;
+  animation:drawPath 0.35s ease-out 2.2s forwards;
+}
+.intro-title{
+  margin:14px 0 4px;
+  font-size:clamp(24px, 5.4vw, 32px);
+  font-weight:700;
+  color:var(--gold);
+  letter-spacing:0.5px;
+  opacity:0;
+  transform:translateY(10px);
+  animation:fadeUp 0.6s ease-out 0.6s forwards;
+}
+.intro-sub{
+  margin:0;
+  font-size:16px;
+  color:#d9e6f2;
+  opacity:0;
+  transform:translateY(10px);
+  animation:fadeUp 0.6s ease-out 1.05s forwards;
+}
+.intro-bar{
+  width:190px;
+  height:3px;
+  background:rgba(255,255,255,0.12);
+  border-radius:99px;
+  margin-top:20px;
+  overflow:hidden;
+}
+.intro-bar::after{
+  content:"";
+  display:block;
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg, var(--gold), #ffe28a);
+  animation:fillBar 2.9s linear forwards;
+}
+.skip-btn{
+  position:absolute;
+  top:20px;
+  right:20px;
+  background:rgba(229,185,76,0.12);
+  border:1px solid rgba(229,185,76,0.45);
+  color:var(--gold);
+  padding:6px 14px;
+  border-radius:999px;
+  font:inherit;
+  font-size:14px;
+  cursor:pointer;
+}
+.skip-btn:hover{background:rgba(229,185,76,0.25)}
+
+@keyframes drawPath{to{stroke-dashoffset:0}}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+@keyframes fillBar{to{width:100%}}
+@keyframes walkToOffice{
+  0%{transform:translateX(0px);opacity:0.2}
+  15%{opacity:1}
+  85%{transform:translateX(155px);opacity:1}
+  100%{transform:translateX(168px);opacity:0.9}
+}
+@keyframes swingLeft{
+  0%,100%{transform:rotate(-16deg)}
+  50%{transform:rotate(16deg)}
+}
+@keyframes swingRight{
+  0%,100%{transform:rotate(16deg)}
+  50%{transform:rotate(-16deg)}
+}
+@keyframes popBadge{
+  0%{opacity:0;transform:scale(0.3)}
+  70%{opacity:1;transform:scale(1.15)}
+  100%{opacity:1;transform:scale(1)}
+}
+
+/* ===== Main Page Styles (Navy & Gold Glass) ===== */
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+h1,h2,h3{margin:0;line-height:1.35;font-weight:700}
+.top{position:sticky;top:0;z-index:20;background:rgba(9,21,38,0.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:21}
+.bar{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
+.bar a{padding:8px 12px;border-radius:8px;font-size:16px;color:var(--gold)}
+.bar a:hover{background:rgba(229,185,76,.14)}
+.bar b{font-size:18px}
+.hero{background:linear-gradient(135deg, rgba(9,21,38,0.72), rgba(19,47,84,0.62));color:#fff;padding:38px 0 68px;border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(26px,5.4vw,40px);color:#fff}
+.hero p{margin:10px 0 0;opacity:.9;max-width:36em;color:#d6e3f0}
+.sum{margin-top:-40px;background:var(--surface);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;text-align:center}
+.sum div{border-radius:12px;padding:12px 6px;background:var(--blue-soft);border:1px solid rgba(255,255,255,0.06)}
+.sum small{display:block;color:var(--muted);font-size:14px;line-height:1.4}
+.sum strong{display:block;font-size:26px;line-height:1.3;color:var(--gold)}
+.sum .tot{background:var(--green-soft);color:var(--green);border-color:rgba(46,196,134,0.3)}
+.sum .tot strong{color:var(--green)}
+h2{font-size:24px;margin:38px 0 6px;color:#fff}
+h2::after{content:"";display:block;width:56px;height:4px;border-radius:2px;background:var(--gold);margin-top:8px}
+.sub{color:var(--muted);margin:8px 0 18px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{position:relative;background:var(--surface);backdrop-filter:blur(10px);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;padding:14px 16px 14px 62px;margin-bottom:12px;counter-increment:s;box-shadow:var(--shadow)}
+.steps li::before{content:counter(s,bengali);position:absolute;left:14px;top:14px;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#091526;display:grid;place-items:center;font-weight:700}
+.steps b{display:block;color:#fff}
+.steps span.t{color:var(--muted);font-size:16px}
+.fee{display:inline-block;margin-top:6px;font-size:14px;font-weight:600;padding:0 10px;border-radius:999px;background:var(--gold-soft);color:var(--gold);border:1px solid rgba(229,185,76,0.45)}
+.fee.free{background:var(--green-soft);color:var(--green);border-color:rgba(46,196,134,0.35)}
+.tbl{width:100%;border-collapse:collapse;background:var(--surface);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.tbl th,.tbl td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line)}
+.tbl td:last-child,.tbl th:last-child{text-align:right;white-space:nowrap}
+.tbl tr:last-child td{border:0;background:var(--green-soft);color:var(--green);font-weight:700}
+.tbl th{background:rgba(229,185,76,0.12);color:var(--gold)}
+.calc{background:var(--surface);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between;box-shadow:var(--shadow)}
+.stp{display:flex;align-items:center;gap:10px}
+.stp button{width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--gold-soft);color:var(--gold);font:inherit;font-size:22px;cursor:pointer}
+.stp button:hover{background:rgba(229,185,76,0.28)}
+.stp output{min-width:2ch;text-align:center;font-size:22px;font-weight:700;color:#fff}
+.calc .res{font-size:20px;font-weight:700;color:var(--green)}
+.docs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.docs li{background:var(--surface);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px 44px;position:relative}
+.docs li::before{content:"✓";position:absolute;left:14px;top:10px;color:var(--gold);font-weight:700}
+.note{background:var(--gold-soft);backdrop-filter:blur(8px);border:1px solid rgba(229,185,76,0.45);border-left:5px solid var(--gold);border-radius:12px;padding:12px 16px;margin:12px 0;color:#f5ebd0}
+.note b{display:block;color:var(--gold)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0}
+.cta a{padding:12px 22px;border-radius:10px;font-weight:600;background:var(--gold);color:#091526;transition:filter .2s}
+.cta a.alt{background:rgba(15,36,64,0.8);color:#fff;border:1px solid var(--line)}
+.cta a:hover{filter:brightness(1.1)}
+footer{margin-top:30px;padding:20px 0 34px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
+@counter-style bengali{system:numeric;symbols:"০" "১" "২" "৩" "৪" "৫" "৬" "৭" "৮" "৯"}
+@media (max-width:600px){.sum{grid-template-columns:1fr}.docs{grid-template-columns:1fr}.sum strong{font-size:24px}}
+@media print{.top,body::before,.cta,.calc,#intro-overlay,#geo-bg{display:none}}
+@media (prefers-reduced-motion:reduce){
+  #intro-overlay{display:none}
+  #geo-bg{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Moving Geometric Navy-Gold Background -->
+<canvas id="geo-bg" aria-hidden="true"></canvas>
+
+<!-- 3 Second Intro Animation: Going to AC Land Office for Namjari -->
+<div id="intro-overlay" role="dialog" aria-label="নামজারি প্রক্রিয়া অ্যানিমেশন">
+  <button type="button" class="skip-btn" id="skip-intro">স্কিপ ✕</button>
+  <svg class="intro-svg" viewBox="0 0 340 185" aria-hidden="true">
+    <!-- Ground / Road Line -->
+    <line class="ground-line" x1="20" y1="158" x2="320" y2="158"></line>
+
+    <!-- AC Land Office Building (Right Side) -->
+    <g class="office-group">
+      <!-- Roof / Pediment -->
+      <polygon class="office-roof" points="182,82 240,46 298,82"></polygon>
+      <!-- Signboard -->
+      <rect x="174" y="68" width="132" height="20" rx="4" fill="#e5b94c"></rect>
+      <text class="office-label" x="240" y="82" text-anchor="middle">উপজেলা ভূমি অফিস</text>
+      <!-- Main Building Body -->
+      <rect class="office-outline" x="196" y="86" width="88" height="72"></rect>
+      <!-- Geometric Pillars -->
+      <line class="office-pillar" x1="210" y1="86" x2="210" y2="158"></line>
+      <line class="office-pillar" x1="224" y1="86" x2="224" y2="158"></line>
+      <line class="office-pillar" x1="256" y1="86" x2="256" y2="158"></line>
+      <line class="office-pillar" x1="270" y1="86" x2="270" y2="158"></line>
+      <!-- Door -->
+      <rect class="office-door" x="230" y="122" width="20" height="36"></rect>
+    </g>
+
+    <!-- Walking Person Carrying Land Deed/File -->
+    <g class="walker-group">
+      <!-- Head -->
+      <circle cx="52" cy="100" r="8.5" fill="#e5b94c"></circle>
+      <!-- Body (Geometric Torso) -->
+      <line x1="52" y1="108" x2="52" y2="136" stroke="#e5b94c" stroke-width="5" stroke-linecap="round"></line>
+      <!-- Arm Holding Land Document -->
+      <line x1="52" y1="114" x2="68" y2="122" stroke="#e5b94c" stroke-width="3.5" stroke-linecap="round"></line>
+      <!-- Land Document / Deed File -->
+      <g transform="translate(66,112) rotate(8)">
+        <rect x="0" y="0" width="13" height="17" rx="1.5" fill="#f0f4f8" stroke="#e5b94c" stroke-width="1.2"></rect>
+        <line x1="2.5" y1="5" x2="10.5" y2="5" stroke="#091526" stroke-width="1.2"></line>
+        <line x1="2.5" y1="9" x2="10.5" y2="9" stroke="#091526" stroke-width="1.2"></line>
+        <line x1="2.5" y1="13" x2="8" y2="13" stroke="#e5b94c" stroke-width="1.2"></line>
+      </g>
+      <!-- Legs -->
+      <line class="leg-left" x1="52" y1="136" x2="45" y2="157" stroke="#e5b94c" stroke-width="4" stroke-linecap="round"></line>
+      <line class="leg-right" x1="52" y1="136" x2="59" y2="157" stroke="#e5b94c" stroke-width="4" stroke-linecap="round"></line>
+    </g>
+
+    <!-- Approved Seal Badge (pops above office) -->
+    <g class="approved-badge">
+      <circle cx="240" cy="30" r="16" fill="#2ec486"></circle>
+      <polyline class="check-mark" points="232,30 238,36 248,24"></polyline>
+    </g>
+  </svg>
+  <div class="intro-title">নামজারি প্রক্রিয়া</div>
+  <p class="intro-sub">নিজের জমির নামজারি করতে উপজেলা ভূমি অফিসে আবেদন...</p>
+  <div class="intro-bar"></div>
+</div>
+
+<header class="top"><div class="wrap bar"><a href="index.html">← ভূমি সহায়ক</a><b>নামজারি প্রক্রিয়া</b></div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>অনলাইনে নামজারি: ধাপে ধাপে প্রক্রিয়া ও ফি</h1>
+  <p>জমি কেনা, ওয়ারিশ সূত্রে পাওয়া বা হেবা: যেভাবেই জমি পান, সরকারি রেকর্ডে নিজের নাম তুলতে ঘরে বসেই আবেদন করা যায়।</p>
+</div></section>
+
+<main class="wrap">
+  <div class="sum" role="group" aria-label="ফি এক নজরে">
+    <div><small>আবেদনের সময়<br>(কোর্ট ফি ২০ + নোটিশ ফি ৫০)</small><strong>৭০ টাকা</strong></div>
+    <div><small>অনুমোদনের পর<br>(ডিসিআর ফি)</small><strong>১,১০০ টাকা</strong></div>
+    <div class="tot"><small>মোট সরকারি ফি<br>(একটি মৌজার আবেদন)</small><strong>১,১৭০ টাকা</strong></div>
+  </div>
+
+  <h2 id="dhap">ধাপে ধাপে প্রক্রিয়া</h2>
+  <p class="sub">কোন ধাপে কত টাকা লাগে, প্রতিটি ধাপের নিচেই দেখানো আছে।</p>
+  <ol class="steps">
+    <li><b>কাগজপত্র গুছিয়ে নিন</b><span class="t">নিচের তালিকা অনুযায়ী সব কাগজ স্ক্যান বা ছবি তুলে মোবাইলে বা কম্পিউটারে রাখুন। আগের মালিকের খতিয়ান না থাকলে <a href="porcha-tola.html" style="text-decoration:underline;color:var(--gold)">পর্চা তোলার নিয়ম</a> দেখুন।</span><br><span class="fee free">ফি নেই</span></li>
+    <li><b>পোর্টালে ঢুকুন</b><span class="t">mutation.land.gov.bd-এ গিয়ে “নতুন আবেদন করতে ক্লিক করুন” চাপুন। আগে নিবন্ধন না থাকলে ইংরেজিতে নাম ও মোবাইল নম্বর দিয়ে রেজিস্টার করুন। এরপর মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে লগইন করুন।</span><br><span class="fee free">ফি নেই</span></li>
+    <li><b>উপজেলা বাছাই করে কোর্ট ফি দিন</b><span class="t">যে উপজেলায় জমি, সেটি বাছাই করলে একটি কোর্ট ফি ট্র্যাকিং নম্বর পাবেন। অনলাইনে পেমেন্টের মাধ্যমে কোর্ট ফি পরিশোধ করুন।</span><br><span class="fee">২০ টাকা</span></li>
+    <li><b>আবেদন ফরম পূরণ করুন</b><span class="t">বিভাগ, জেলা, উপজেলা, মৌজা ও জেএল নম্বর বাছাই করুন। এরপর খতিয়ানের ধরন, খতিয়ান নম্বর, দাগ নম্বর ও জমির পরিমাণ দিন। জমি কীভাবে পেয়েছেন (ক্রয়, উত্তরাধিকার, হেবা, দান বা আদালতের রায়), তা ঠিকভাবে বাছাই করে কাগজ আপলোড করুন।</span><br><span class="fee free">ফি নেই</span></li>
+    <li><b>নোটিশ ফি দিয়ে আবেদন জমা দিন</b><span class="t">নোটিশ জারি ফি দিয়ে আবেদন জমা দিন। জমা হলে একটি আবেদন নম্বর বা রসিদ পাবেন। সেটি সংরক্ষণ করুন, ট্র্যাকিংয়ে লাগবে।</span><br><span class="fee">৫০ টাকা</span></li>
+    <li><b>যাচাই ও শুনানি</b><span class="t">ভূমি অফিস তথ্য যাচাই করবে। দরকার হলে ইউনিয়ন ভূমি অফিসের প্রতিবেদন, সার্ভেয়ার বা কানুনগোর মতামত এবং শুনানি হবে। শুনানির তারিখ ও নির্দেশনা মোবাইলে এসএমএসে জানানো হয়, তাই নম্বরটি চালু রাখুন। চাইলে অনলাইনে শুনানিতেও অংশ নেওয়ার আবেদন করা যায় (oh.lams.gov.bd)।</span><br><span class="fee free">ফি নেই</span></li>
+    <li><b>অনুমোদন ও ডিসিআর ফি</b><span class="t">সহকারী কমিশনার (ভূমি) আবেদন মঞ্জুর করলে খতিয়ান প্রস্তুত হয়। তখন ডিসিআর ফি অনলাইনে পরিশোধ করতে হবে।</span><br><span class="fee">১,১০০ টাকা</span></li>
+    <li><b>খতিয়ান ও ডিসিআর নামিয়ে নিন</b><span class="t">ফি পরিশোধের পর একই পোর্টাল থেকে সিস্টেমে তৈরি নামজারি খতিয়ান, ডিসিআর ও হস্তান্তর বৃত্তান্ত ডাউনলোড করে প্রিন্ট করে রাখুন।</span><br><span class="fee free">অতিরিক্ত ফি নেই</span></li>
+  </ol>
+
+  <h2 id="fee">ফি-র হিসাব</h2>
+  <p class="sub">ফি নগদ, বিকাশ, রকেট, উপায়, ভিসা বা মাস্টারকার্ড এবং ইন্টারনেট ব্যাংকিংয়ে অনলাইনে দেওয়া যায়।</p>
+  <table class="tbl">
+    <thead><tr><th>ফি-র ধরন</th><th>টাকা</th></tr></thead>
+    <tbody>
+      <tr><td>আবেদনের কোর্ট ফি</td><td>২০</td></tr>
+      <tr><td>নোটিশ জারি ফি</td><td>৫০</td></tr>
+      <tr><td>অনুমোদনের পর ডিসিআর ফি</td><td>১,১০০</td></tr>
+      <tr><td>মোট (একটি আবেদন)</td><td>১,১৭০</td></tr>
+    </tbody>
+  </table>
+  <div class="calc">
+    <div><b>জমি কয়টি মৌজায়?</b><br><small style="color:var(--muted)">এক আবেদনে সাধারণত এক মৌজার জমি থাকে।</small></div>
+    <div class="stp"><button type="button" id="mi" aria-label="কমান">−</button><output id="mn" aria-live="polite">১</output><button type="button" id="mp" aria-label="বাড়ান">+</button></div>
+    <div class="res" id="mt">মোট ১,১৭০ টাকা</div>
+  </div>
+
+  <h2 id="kagoj">যেসব কাগজ লাগবে</h2>
+  <p class="sub">জমি কীভাবে পেয়েছেন, তার ওপর তালিকা কিছুটা বদলায়। প্রয়োজনে ভূমি অফিস বাড়তি কাগজ চাইতে পারে।</p>
+  <ul class="docs">
+    <li>জাতীয় পরিচয়পত্র (বা জন্মনিবন্ধন/পাসপোর্ট)</li>
+    <li>আবেদনকারীর ছবি</li>
+    <li>জমির মূল বা সার্টিফায়েড দলিলের কপি</li>
+    <li>আগের মালিকের খতিয়ান ও সর্বশেষ জরিপের রেকর্ড</li>
+    <li>খাজনার দাখিলা</li>
+    <li>ওয়ারিশ সূত্রে পেলে ওয়ারিশ সনদ</li>
+    <li>আদালতের রায় বা ডিক্রি, থাকলে</li>
+    <li>ভায়া দলিল, বণ্টননামা, হেবা বা দানপত্র, প্রযোজ্য হলে</li>
+  </ul>
+  <p class="sub">একাধিক ব্যক্তি একসঙ্গে আবেদন করলে প্রত্যেকের পরিচয়ের কাগজ লাগবে। শুনানিতে মূল কাগজ দেখাতে হতে পারে।</p>
+
+  <h2 id="sotorko">জেনে রাখুন</h2>
+  <div class="note"><b>একই দাগে খাসজমি থাকলে</b>ভূমি মন্ত্রণালয়ের ২৮ সেপ্টেম্বর ২০২৬-এর নির্দেশনা অনুযায়ী পুরো দাগের নামজারি হয় না। সরকারি ও ব্যক্তিগত অংশের সীমানা আলাদা করে শুধু বৈধ মালিকানার অংশের নামজারি করা যায়। এর জন্য আলাদা মামলা লাগে না, আবেদনের অংশ হিসেবেই তদন্ত হয়।</div>
+  <div class="note"><b>নামজারি মানে চূড়ান্ত মালিকানার রায় নয়</b>এটি রেকর্ড হালনাগাদের প্রশাসনিক প্রক্রিয়া। মালিকানা নিয়ে বিরোধ থাকলে আদালতের পথ নিতে হয়।</div>
+  <div class="note"><b>ফি বদলাতে পারে</b>আবেদনের আগে পোর্টালে ফি ও নিয়ম মিলিয়ে নিন। কোনো দালালকে বাড়তি টাকা দেওয়ার দরকার নেই, সব সরকারি ফি সরাসরি অনলাইনে দেওয়া যায়।</div>
+
+  <div class="cta">
+    <a href="https://mutation.land.gov.bd/" rel="noopener">নামজারির পোর্টাল খুলুন</a>
+    <a class="alt" href="porcha-tola.html">পর্চা বা খতিয়ান তোলা</a>
+    <a class="alt" href="kagojpotro-checklist.html">কাগজপত্র চেকলিস্ট</a>
+    <a class="alt" href="warish-share-v5.html">ওয়ারিশ শেয়ার</a>
+  </div>
+
+  <footer>তথ্যসূত্র: ভূমি মন্ত্রণালয়ের ই-নামজারি পোর্টাল এবং যুগান্তরের প্রতিবেদন (৬ ও ৯ ডিসেম্বর ২০২৬)। শেষ মেলানো: ২০ ডিসেম্বর ২০২৬। এই পেজ সাধারণ তথ্যের জন্য, আইনি পরামর্শ নয়।</footer>
+</main>
+
+<script>
+// 1) Intro overlay auto-hide after 3 seconds + skip button
+(function(){
+  var overlay = document.getElementById('intro-overlay');
+  var skipBtn = document.getElementById('skip-intro');
+  function closeIntro(){
+    if(overlay) overlay.classList.add('hide');
+  }
+  var timer = setTimeout(closeIntro, 3000);
+  if(skipBtn){
+    skipBtn.addEventListener('click', function(){
+      clearTimeout(timer);
+      closeIntro();
+    });
+  }
+})();
+
+// 2) Moving Geometric Background (Navy & Gold Nodes + Connecting Lines)
+(function(){
+  var canvas = document.getElementById('geo-bg');
+  if(!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+  var w, h, pts = [];
+  var count = window.innerWidth < 600 ? 28 : 52;
+
+  function resize(){
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  function init(){
+    resize();
+    pts = [];
+    for(var i = 0; i < count; i++){
+      pts.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: Math.random() * 2 + 1.2
+      });
+    }
+  }
+  function draw(){
+    ctx.clearRect(0, 0, w, h);
+    for(var i = 0; i < pts.length; i++){
+      var p = pts[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      if(p.x < 0 || p.x > w) p.vx *= -1;
+      if(p.y < 0 || p.y > h) p.vy *= -1;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(229, 185, 76, 0.42)';
+      ctx.fill();
+
+      for(var j = i + 1; j < pts.length; j++){
+        var q = pts[j];
+        var dx = p.x - q.x, dy = p.y - q.y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        if(dist < 145){
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = 'rgba(229, 185, 76,' + ((1 - dist / 145) * 0.18).toFixed(3) + ')';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize', resize);
+  init();
+  draw();
+})();
+
+// 3) Original Fee Calculator Logic
+(function(){
+  var n=1,b=function(x){return String(x).replace(/[0-9]/g,function(d){return '০১২৩৪৫৬৭৮৯'.charAt(d)})};
+  var o=document.getElementById('mn'),t=document.getElementById('mt');
+  function u(){o.textContent=b(n);t.textContent='মোট '+b((n*1170).toLocaleString('en-US'))+' টাকা'}
+  document.getElementById('mi').addEventListener('click',function(){if(n>1){n--;u()}});
+  document.getElementById('mp').addEventListener('click',function(){if(n<9){n++;u()}});
+})();
+</script>
+</body>
+</html>
