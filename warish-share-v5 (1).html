@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ওয়ারিশ শেয়ার ক্যালকুলেটর (উত্তরাধিকার) — ভূমি সহায়ক</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --navy:#0b2447;--navy-dk:#061224;--navy-lt:#153666;
+  --gold:#c8921a;--gold-lt:#f5cf6b;--gold-dk:#8a5d00;--gold-soft:rgba(245,207,107,.14);
+  --green:#189962;--bg:#08162b;--surface:#0f2342;--surface2:#142c52;--line:rgba(245,207,107,.22);
+  --ink:#f1f5fc;--muted:#9fb2cf;--shadow:0 12px 36px rgba(0,0,0,.38);
+  box-sizing:border-box;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:radial-gradient(circle at 15% 0%,#163869 0%,#0b2447 42%,#050f1e 100%);
+  color:var(--ink);font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;
+  font-size:16px;line-height:1.65;min-height:100vh;overflow-x:hidden;background-attachment:fixed;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(245,207,107,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(245,207,107,.045) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px;position:relative;z-index:2}
+
+/* ===== INTRO OVERLAY ===== */
+.intro{
+  position:fixed;inset:0;z-index:999;display:grid;place-items:center;
+  background:radial-gradient(ellipse at 50% 30%,#173b70 0%,#0b2447 55%,#040c18 100%);
+  transition:transform 1s cubic-bezier(.76,0,.24,1),opacity .8s ease;
+}
+.intro.hide{transform:translateY(-110%);opacity:0;pointer-events:none}
+.intro-inner{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(94vw,460px);text-align:center}
+.intro-svg{width:100%;height:auto;overflow:visible}
+.intro-skip{
+  position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:16px;
+  border:1px solid var(--gold-lt);background:rgba(6,18,36,.65);color:var(--gold-lt);
+  padding:8px 16px;border-radius:999px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;
+}
+.intro-skip:hover{background:var(--gold);color:var(--navy-dk)}
+.intro-title{font-size:clamp(26px,6vw,38px);font-weight:700;color:#fff;margin:0;opacity:0;animation:fadeUp .8s ease 2.6s forwards}
+.intro-sub{font-size:15px;color:var(--gold-lt);margin:0;opacity:0;animation:fadeUp .8s ease 2.9s forwards}
+.intro-bar{width:min(80vw,280px);height:4px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden;margin-top:6px}
+.intro-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-lt));animation:loadBar 4.1s linear forwards}
+@keyframes loadBar{to{width:100%}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.in-ring{stroke-dasharray:1;stroke-dashoffset:1;animation:drawLine 1s ease .1s forwards}
+.in-core{transform-box:fill-box;transform-origin:center;animation:corePop .7s cubic-bezier(.3,1.5,.5,1) .3s backwards}
+.in-line{stroke-dasharray:1;stroke-dashoffset:1;animation:drawLine .8s ease var(--d) forwards}
+.in-node{transform-box:fill-box;transform-origin:center;opacity:0;animation:nodePop .6s cubic-bezier(.3,1.5,.5,1) var(--d) forwards}
+.in-slice{opacity:0;transform-box:fill-box;transform-origin:center;animation:sliceBurst .9s cubic-bezier(.2,1.2,.4,1) var(--d) forwards}
+.in-spin{transform-box:fill-box;transform-origin:center;animation:slowSpin 32s linear infinite}
+@keyframes drawLine{to{stroke-dashoffset:0}}
+@keyframes corePop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+@keyframes nodePop{from{opacity:0;transform:scale(.2) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes sliceBurst{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes slowSpin{to{transform:rotate(360deg)}}
+
+/* ===== HEADER ===== */
+header{
+  position:sticky;top:0;z-index:50;background:rgba(6,18,36,.9);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px);
+}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:#fff}
+.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--gold-lt),var(--gold));display:grid;place-items:center;color:var(--navy-dk)}
+.back-btn{padding:7px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--gold-lt);transition:.2s}
+.back-btn:hover{background:var(--gold);color:var(--navy-dk)}
+
+.hero{padding:32px 0 22px;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border-radius:999px;background:var(--gold-soft);border:1px solid var(--line);color:var(--gold-lt);font-size:13.5px;font-weight:600;margin-bottom:10px}
+.hero h1{font-size:clamp(26px,5vw,42px);margin:0 0 8px;color:#fff}
+.hero h1 span{color:var(--gold-lt)}
+.hero p{margin:0 auto;max-width:680px;color:var(--muted);font-size:15.5px}
+
+/* ===== RELIGION TABS ===== */
+.rel-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px auto 24px;max-width:780px}
+.rel-btn{
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:12px 10px;
+  font:inherit;font-weight:600;font-size:15px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:.2s;
+}
+.rel-btn span.ic{font-size:21px}
+.rel-btn:hover{transform:translateY(-2px);border-color:var(--gold-lt)}
+.rel-btn.active{background:linear-gradient(135deg,var(--gold-lt),var(--gold));color:var(--navy-dk);border-color:var(--gold-lt);box-shadow:0 8px 22px rgba(200,146,26,.35)}
+
+/* ===== MAIN GRID ===== */
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+.panel{
+  background:linear-gradient(160deg,rgba(20,44,82,.94),rgba(11,28,54,.96));
+  border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);
+}
+.panel h2{margin:0 0 4px;font-size:20px;color:var(--gold-lt);display:flex;align-items:center;gap:8px}
+.panel .sub{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
+
+.cat-title{
+  margin:16px 0 8px;padding:6px 12px;border-radius:10px;
+  background:rgba(245,207,107,.1);border-left:3px solid var(--gold-lt);
+  font-size:14px;font-weight:700;color:var(--gold-lt);
+}
+.heirs-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.heir-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:9px 11px;border-radius:12px;background:rgba(6,18,36,.65);border:1px solid rgba(245,207,107,.16);
+  transition:border-color .2s;
+}
+.heir-row:hover{border-color:rgba(245,207,107,.45)}
+.heir-row.has-val{border-color:var(--gold-lt);background:rgba(245,207,107,.09)}
+.heir-lbl{font-size:14px;font-weight:600;line-height:1.25}
+.heir-lbl small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.stepper{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.stepper button{
+  width:27px;height:27px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);
+  color:var(--gold-lt);font-weight:700;font-size:16px;cursor:pointer;display:grid;place-items:center;
+}
+.stepper button:hover{background:var(--gold);color:var(--navy-dk)}
+.stepper input{width:34px;text-align:center;border:0;background:transparent;color:#fff;font:inherit;font-weight:700;font-size:15px;padding:0}
+
+/* Asset inputs (Land, Money, Gold) */
+.assets-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.field label{display:block;font-size:13px;color:var(--gold-lt);margin-bottom:4px;font-weight:600}
+.field input{
+  width:100%;padding:10px 11px;border-radius:10px;border:1px solid rgba(245,207,107,.3);
+  background:rgba(5,15,30,.8);color:#fff;font:inherit;font-size:15.5px;outline:none;
+}
+.field input:focus{border-color:var(--gold-lt);box-shadow:0 0 0 3px rgba(245,207,107,.18)}
+
+.calc-btn{
+  width:100%;margin-top:18px;padding:14px 20px;border:0;border-radius:14px;
+  background:linear-gradient(135deg,var(--gold-lt),var(--gold));color:var(--navy-dk);
+  font:inherit;font-size:17px;font-weight:700;cursor:pointer;position:relative;overflow:hidden;
+  box-shadow:0 8px 24px rgba(200,146,26,.35);transition:transform .2s,filter .2s;
+}
+.calc-btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.calc-btn::after{
+  content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.5) 50%,transparent 75%);
+  transform:translateX(-120%);animation:btnShine 4s ease-in-out infinite;
+}
+@keyframes btnShine{45%,100%{transform:translateX(120%)}}
+.reset-btn{width:100%;margin-top:8px;padding:9px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-size:14px;cursor:pointer}
+.reset-btn:hover{color:#fff;border-color:var(--gold-lt)}
+
+/* ===== RESULT PANEL ===== */
+.sticky-res{position:sticky;top:78px}
+.res-empty{text-align:center;padding:42px 16px;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
+.res-empty .big-ic{font-size:44px;margin-bottom:8px;opacity:.75}
+.stage{display:none;flex-direction:column;gap:14px}
+.stage.show{display:flex}
+
+.chart-wrap{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  padding:10px;background:rgba(5,15,30,.6);border:1px solid rgba(245,207,107,.16);border-radius:16px;min-height:230px;
+}
+.chart-wrap svg{width:205px;height:205px;overflow:visible}
+.chart-center{position:absolute;text-align:center;pointer-events:none}
+.chart-center b{display:block;font-size:18px;color:var(--gold-lt);line-height:1.2}
+.chart-center span{font-size:11.5px;color:var(--muted)}
+.donut-seg{fill:none;stroke-width:26;transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset 1.2s cubic-bezier(.16,1,.3,1)}
+
+.flow-box{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 13px;border-radius:12px;background:rgba(245,207,107,.09);border:1px solid rgba(245,207,107,.24);
+  font-size:13px;color:var(--gold-lt);overflow:hidden;position:relative;
+}
+.flow-pulse{position:absolute;left:-40%;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,rgba(245,207,107,.4),transparent);animation:flowMove 1.4s ease-out 1}
+@keyframes flowMove{to{left:120%}}
+
+.res-list{display:grid;gap:9px;max-height:620px;overflow-y:auto;padding-right:4px}
+.res-card{
+  background:rgba(6,18,36,.82);border:1px solid rgba(245,207,107,.2);border-left:4px solid var(--c,var(--gold-lt));
+  border-radius:14px;padding:11px 13px;opacity:0;transform:translateY(14px) scale(.97);
+  animation:cardIn .5s cubic-bezier(.16,1,.3,1) var(--d,0s) forwards;
+}
+@keyframes cardIn{to{opacity:1;transform:none}}
+.res-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.res-name{font-weight:700;font-size:15.5px;color:#fff}
+.res-pct{font-weight:700;font-size:15.5px;color:var(--gold-lt)}
+.res-vals{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.v-chip{font-size:12.5px;padding:3px 9px;border-radius:8px;background:rgba(255,255,255,.07);color:#eef4ff;border:1px solid rgba(245,207,107,.16)}
+.res-bar{height:5px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-top:8px}
+.res-bar i{display:block;height:100%;width:0;background:var(--c,var(--gold-lt));border-radius:99px;transition:width 1s cubic-bezier(.16,1,.3,1)}
+.res-rule{font-size:11.5px;color:#b8cceb;margin-top:5px}
+
+/* ===== PDF & GOVT LINKS SECTION ===== */
+.law-box{margin-top:26px}
+.law-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:12px}
+.law-card{background:rgba(6,18,36,.72);border:1px solid var(--line);border-radius:16px;padding:15px 17px}
+.law-card h3{margin:0 0 6px;font-size:16px;color:var(--gold-lt)}
+.law-card p{margin:0;font-size:13.5px;color:#d0dcf0}
+
+/* Light-theme Law Section matching khotian-bisleshon.vercel.app screenshot */
+.law-box-light{
+  background:#ffffff;color:#111827;border:1px solid #e5e7eb;border-radius:16px;
+  padding:22px 24px;margin-top:26px;box-shadow:0 4px 18px rgba(0,0,0,.18);
+}
+.law-box-light h2{
+  margin:0 0 6px;font-size:22px;color:#0b2447;font-weight:700;display:block;
+}
+.law-box-light .sub{
+  margin:0 0 18px;font-size:14px;color:#4b5563;line-height:1.5;
+}
+.law-cards-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:12px;
+}
+.law-item-card{
+  background:#fafafa;border:1px solid #e5e7eb;border-radius:12px;
+  padding:15px 16px;display:flex;flex-direction:column;gap:5px;
+  transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+.law-item-card:hover{
+  border-color:#c8921a;box-shadow:0 4px 12px rgba(11,36,71,.08);transform:translateY(-1px);
+}
+.law-item-card b{
+  font-size:15.5px;color:#0b2447;font-weight:700;line-height:1.35;
+}
+.law-item-card span{
+  font-size:13px;color:#4b5563;line-height:1.45;
+}
+.law-item-card a{
+  display:inline-block;margin-top:6px;font-size:13px;color:#9a7b2c;font-weight:600;
+  text-decoration:underline;text-underline-offset:3px;width:fit-content;
+}
+.law-item-card a:hover{color:#0b2447}
+.note-box-light{
+  margin-top:18px;padding:13px 16px;border-radius:10px;
+  background:#fdf8ee;border:1px solid #f0e1c2;border-left:4px solid #c8921a;
+  font-size:13px;color:#374151;line-height:1.55;
+}
+.note-box-light a{color:#0b2447;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+
+.note-box{margin-top:18px;padding:13px 16px;border-radius:14px;background:rgba(245,207,107,.1);border-left:4px solid var(--gold-lt);font-size:13.5px;color:#e6edf8}
+footer{margin-top:40px;padding:22px 0 34px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13.5px}
+
+@media(max-width:960px){.grid{grid-template-columns:1fr}.sticky-res{position:static}.law-grid,.law-cards-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.rel-tabs{grid-template-columns:repeat(2,1fr)}.heirs-list,.assets-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.intro{display:none!important}*{animation:none!important;transition:none!important}}
+
+/* Geometric segmented donut & card entrance */
+.donut-wrap-anim{position:relative;display:flex;align-items:center;justify-content:center}
+.donut-ring-guide{fill:none;stroke:rgba(245,207,107,.16);stroke-width:1.2;stroke-dasharray:4 6}
+.donut-tick{stroke:rgba(6,18,36,.95);stroke-width:3.2;stroke-linecap:butt;opacity:0;animation:tickIn .45s ease var(--td,0s) forwards}
+@keyframes tickIn{to{opacity:1}}
+.donut-seg.geo-seg{
+  stroke-width:24;stroke-linecap:butt;
+  filter:drop-shadow(0 0 6px rgba(245,207,107,.18));
+  transition:stroke-dashoffset 1.05s cubic-bezier(.22,1,.36,1),opacity .4s ease;
+}
+.res-card.geo-card{
+  position:relative;overflow:hidden;
+  border-left-width:0;border-top:2px solid var(--c,var(--gold-lt));
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));
+}
+.res-card.geo-card::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--gold-lt));
+}
+.res-card.geo-card::after{
+  content:"";position:absolute;right:0;top:0;width:14px;height:14px;
+  background:linear-gradient(225deg,var(--c,var(--gold-lt)) 50%,transparent 50%);opacity:.45;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ===== GEOMETRIC INTRO ANIMATION ===== -->
+<div class="intro" id="intro">
+  <button type="button" class="intro-skip" id="introSkip">এড়িয়ে যান ›</button>
+  <div class="intro-inner">
+    <svg class="intro-svg" viewBox="0 0 360 320" aria-hidden="true">
+      <defs>
+        <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#f7da7c"/>
+          <stop offset="100%" stop-color="#b88112"/>
+        </linearGradient>
+      </defs>
+      <g class="in-spin" opacity=".32">
+        <polygon points="180,12 310,86 310,234 180,308 50,234 50,86" fill="none" stroke="#f5cf6b" stroke-width="1.2" stroke-dasharray="6 8"/>
+        <circle cx="180" cy="160" r="138" fill="none" stroke="#f5cf6b" stroke-width="1" stroke-dasharray="2 10"/>
+      </g>
+      <circle class="in-ring" pathLength="1" cx="180" cy="160" r="106" fill="none" stroke="url(#goldG)" stroke-width="2"/>
+      <line class="in-line" pathLength="1" style="--d:.9s" x1="180" y1="160" x2="180" y2="54" stroke="#f5cf6b" stroke-width="2.5"/>
+      <line class="in-line" pathLength="1" style="--d:1.1s" x1="180" y1="160" x2="274" y2="108" stroke="#45d399" stroke-width="2.5"/>
+      <line class="in-line" pathLength="1" style="--d:1.3s" x1="180" y1="160" x2="274" y2="212" stroke="#6aa9ff" stroke-width="2.5"/>
+      <line class="in-line" pathLength="1" style="--d:1.5s" x1="180" y1="160" x2="180" y2="266" stroke="#f5a65b" stroke-width="2.5"/>
+      <line class="in-line" pathLength="1" style="--d:1.7s" x1="180" y1="160" x2="86" y2="212" stroke="#d58cff" stroke-width="2.5"/>
+      <line class="in-line" pathLength="1" style="--d:1.9s" x1="180" y1="160" x2="86" y2="108" stroke="#f5cf6b" stroke-width="2.5"/>
+      <g class="in-slice" style="--d:2.0s">
+        <path d="M180 160 L180 112 A48 48 0 0 1 222 136 Z" fill="rgba(245,207,107,.28)" stroke="#f5cf6b" stroke-width="1.2"/>
+        <path d="M180 160 L222 136 A48 48 0 0 1 222 184 Z" fill="rgba(69,211,153,.28)" stroke="#45d399" stroke-width="1.2"/>
+        <path d="M180 160 L222 184 A48 48 0 0 1 180 208 Z" fill="rgba(106,169,255,.28)" stroke="#6aa9ff" stroke-width="1.2"/>
+        <path d="M180 160 L180 208 A48 48 0 0 1 138 184 Z" fill="rgba(245,166,91,.28)" stroke="#f5a65b" stroke-width="1.2"/>
+        <path d="M180 160 L138 184 A48 48 0 0 1 138 136 Z" fill="rgba(213,140,255,.28)" stroke="#d58cff" stroke-width="1.2"/>
+        <path d="M180 160 L138 136 A48 48 0 0 1 180 112 Z" fill="rgba(245,207,107,.22)" stroke="#f5cf6b" stroke-width="1.2"/>
+      </g>
+      <g class="in-node" style="--d:1.2s"><circle cx="180" cy="54" r="18" fill="#0b2447" stroke="#f5cf6b" stroke-width="2.2"/><text x="180" y="59" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">স্ত্রী/স্বামী</text></g>
+      <g class="in-node" style="--d:1.4s"><circle cx="274" cy="108" r="18" fill="#0b2447" stroke="#45d399" stroke-width="2.2"/><text x="274" y="113" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">পুত্র</text></g>
+      <g class="in-node" style="--d:1.6s"><circle cx="274" cy="212" r="18" fill="#0b2447" stroke="#6aa9ff" stroke-width="2.2"/><text x="274" y="217" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">কন্যা</text></g>
+      <g class="in-node" style="--d:1.8s"><circle cx="180" cy="266" r="18" fill="#0b2447" stroke="#f5a65b" stroke-width="2.2"/><text x="180" y="271" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">মাতা</text></g>
+      <g class="in-node" style="--d:2.0s"><circle cx="86" cy="212" r="18" fill="#0b2447" stroke="#d58cff" stroke-width="2.2"/><text x="86" y="217" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">পিতা</text></g>
+      <g class="in-node" style="--d:2.2s"><circle cx="86" cy="108" r="18" fill="#0b2447" stroke="#f5cf6b" stroke-width="2.2"/><text x="86" y="113" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">অন্যান্য</text></g>
+      <g class="in-core">
+        <circle cx="180" cy="160" r="30" fill="url(#goldG)" stroke="#fff" stroke-width="2.5"/>
+        <text x="180" y="158" text-anchor="middle" fill="#061224" font-size="11.5" font-weight="700">মৃত</text>
+        <text x="180" y="172" text-anchor="middle" fill="#061224" font-size="11.5" font-weight="700">ব্যক্তি</text>
+      </g>
+    </svg>
+    <h1 class="intro-title">উত্তরাধিকার (ওয়ারিশ শেয়ার)</h1>
+    <p class="intro-sub">জমি, মুদ্রা ও স্বর্ণের সঠিক বণ্টন — প্রতিটি ওয়ারিশ আলাদা আলাদা</p>
+    <div class="intro-bar"><i></i></div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <span class="logo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v18M3 12h18M6 6l12 12M18 6L6 18"/></svg>
+      </span>
+      ওয়ারিশ শেয়ার
+    </a>
+    <a class="back-btn" href="index.html">← হোম পেজে ফিরুন</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-badge">⚖️ বাংলাদেশ উত্তরাধিকার আইন · সম্পূর্ণ ২৮ জন ওয়ারিশ তালিকা</div>
+    <h1>সঠিক <span>ওয়ারিশ ও ফারায়েজ</span> হিসাব</h1>
+    <p>প্রতিটি পুত্র, কন্যা, স্ত্রী, পিতা, মাতা, দাদা-দাদি, ভাই-বোন, ভাতিজা ও চাচার অংশ আলাদা আলাদা কার্ডে দেখুন।</p>
+  </section>
+
+  <!-- Religion Selector -->
+  <div class="rel-tabs" role="tablist" id="relTabs">
+    <button type="button" class="rel-btn active" data-rel="muslim"><span class="ic">☪️</span>মুসলিম (ফারায়েজ)</button>
+    <button type="button" class="rel-btn" data-rel="hindu"><span class="ic">🕉️</span>হিন্দু (দায়ভাগ)</button>
+    <button type="button" class="rel-btn" data-rel="christian"><span class="ic">✝️</span>খ্রিষ্টান (১৯২৫)</button>
+    <button type="button" class="rel-btn" data-rel="buddhist"><span class="ic">☸️</span>বৌদ্ধ আইন</button>
+  </div>
+
+  <div class="grid">
+    <!-- Input Panel -->
+    <div class="panel">
+      <h2 id="formTitle">📝 জীবিত আত্মীয়-স্বজনের তালিকা (মুসলিম)</h2>
+      <p class="sub" id="formSub">সব আত্মীয়ের সংখ্যা দিয়ে নিচে সম্পদের বিবরণ (জমি, টাকা, স্বর্ণ) লিখুন</p>
+
+      <div id="heirsContainer"></div>
+
+      <div class="cat-title">💎 সম্পদের বিবরণ</div>
+      <div class="assets-grid">
+        <div class="field">
+          <label for="landAmt">জমি (শতাংশ)</label>
+          <input id="landAmt" type="number" min="0" step="any" value="100" placeholder="০">
+        </div>
+        <div class="field">
+          <label for="moneyAmt">মুদ্রা (টাকা)</label>
+          <input id="moneyAmt" type="number" min="0" step="any" value="0" placeholder="০">
+        </div>
+        <div class="field">
+          <label for="goldAmt">স্বর্ণ (ভরি)</label>
+          <input id="goldAmt" type="number" min="0" step="any" value="0" placeholder="০">
+        </div>
+      </div>
+
+      <button type="button" class="calc-btn" id="calcBtn">✨ ফলাফল দেখুন (আলাদা আলাদা বণ্টন)</button>
+      <button type="button" class="reset-btn" id="resetBtn">সব রিসেট করুন</button>
+    </div>
+
+    <!-- Result Panel -->
+    <div class="panel sticky-res">
+      <h2>📊 বণ্টনের ফলাফল</h2>
+      <p class="sub">প্রতিটি পুত্র, কন্যা ও ওয়ারিশের অংশ আলাদাভাবে দেখানো হবে</p>
+
+      <div class="res-empty" id="resEmpty">
+        <div class="big-ic">🧭</div>
+        <b>ওয়ারিশ ও সম্পদের পরিমাণ দিয়ে “ফলাফল দেখুন” বাটনে ক্লিক করুন</b>
+        <p style="margin:6px 0 0;font-size:13.5px">প্রতিটি ওয়ারিশের জমি, টাকা ও স্বর্ণের অংশ অ্যানিমেশনসহ প্রদর্শিত হবে।</p>
+      </div>
+
+      <div class="stage" id="resStage">
+        <div class="flow-box" id="flowBox">
+          <span id="flowTotal">মোট বণ্টন</span>
+          <span>➔</span>
+          <span id="flowCount">সম্পন্ন</span>
+        </div>
+
+        <div class="chart-wrap">
+          <svg viewBox="0 0 200 200" id="donutSvg"></svg>
+          <div class="chart-center">
+            <b id="centerTotal">১০০%</b>
+            <span id="centerUnit">মোট অংশ</span>
+          </div>
+        </div>
+
+        <div class="res-list" id="resList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Law Reference & Official Govt Links (Card Grid Layout) -->
+  <section class="law-box-light">
+    <h2>ওয়ারিশ ও উত্তরাধিকার সংক্রান্ত আইন ও সরকারি গেজেট</h2>
+    <p class="sub">নিচে মুসলিম, হিন্দু, খ্রিষ্টান ও বৌদ্ধ উত্তরাধিকার, সম্পত্তি বণ্টন ও জমি সংক্রান্ত প্রাসঙ্গিক প্রধান আইন/বিধিমালার সরকারি উৎস দেওয়া হলো। পূর্ণ ও সর্বশেষ তালিকার জন্য বাংলাদেশ কোড দেখুন।</p>
+    <div class="law-cards-grid">
+      <div class="law-item-card">
+        <b>মুসলিম পারিবারিক আইন অধ্যাদেশ, ১৯৬১</b>
+        <span>মৃত পুত্র বা কন্যার সন্তানদের প্রতিনিধিত্ব (ধারা ৪) ও মুসলিম পারিবারিক বিধান।</span>
+        <a href="https://bdlaws.minlaw.gov.bd/act-305.html" target="_blank" rel="noopener">সরকারি আইনপাঠ</a>
+      </div>
+      <div class="law-item-card">
+        <b>উত্তরাধিকার আইন, ১৯২৫ (Succession Act)</b>
+        <span>খ্রিষ্টান ও সাধারণ উত্তরাধিকার, উইল ও সম্পত্তি বণ্টন সংক্রান্ত বিধান।</span>
+        <a href="https://bdlaws.minlaw.gov.bd/act-138.html" target="_blank" rel="noopener">সরকারি আইনপাঠ</a>
+      </div>
+      <div class="law-item-card">
+        <b>হিন্দু নারীর সম্পত্তির অধিকার আইন, ১৯৩৭</b>
+        <span>বাংলাদেশে প্রচলিত দায়ভাগ মতবাদ অনুযায়ী বিধবা স্ত্রীর সম্পত্তির অধিকার।</span>
+        <a href="https://bdlaws.minlaw.gov.bd/act-172.html" target="_blank" rel="noopener">সরকারি আইনপাঠ</a>
+      </div>
+      <div class="law-item-card">
+        <b>বণ্টন আইন, ১৮৯৩ (Partition Act)</b>
+        <span>যৌথ সম্পত্তির বণ্টন ও আদালতের মাধ্যমে বিক্রয় সংক্রান্ত বিধান।</span>
+        <a href="https://bdlaws.minlaw.gov.bd/act-69.html" target="_blank" rel="noopener">সরকারি আইনপাঠ</a>
+      </div>
+      <div class="law-item-card">
+        <b>সম্পত্তি হস্তান্তর আইন, ১৮৮২</b>
+        <span>বিক্রয়, হস্তান্তর, বন্ধক ও স্থাবর সম্পত্তির অধিকার।</span>
+        <a href="https://bdlaws.minlaw.gov.bd/act-48.html" target="_blank" rel="noopener">সরকারি আইনপাঠ</a>
+      </div>
+      <div class="law-item-card">
+        <b>রেজিস্ট্রেশন আইন, ১৯০৮</b>
+        <span>দলিল নিবন্ধন, বাধ্যতামূলক নিবন্ধন ও রেজিস্ট্রি প্রক্রিয়া।</span>
+        <a href="https://bdlaws.minlaw.gov.bd/act-90.html" target="_blank" rel="noopener">সরকারি আইনপাঠ</a>
+      </div>
+      <div class="law-item-card">
+        <b>রাষ্ট্রীয় অধিগ্রহণ ও প্রজাস্বত্ব আইন, ১৯৫০</b>
+        <span>রেকর্ড, প্রজাস্বত্ব ও ভূমি ব্যবস্থাপনার গুরুত্বপূর্ণ বিধান।</span>
+        <a href="https://bdlaws.minlaw.gov.bd/act-241.html" target="_blank" rel="noopener">সরকারি আইনপাঠ</a>
+      </div>
+      <div class="law-item-card">
+        <b>ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন, ২০২৩</b>
+        <span>ভূমি জালিয়াতি, প্রতারণা ও অবৈধ দখল বিষয়ে বিধান।</span>
+        <a href="https://bdlaws.minlaw.gov.bd/" target="_blank" rel="noopener">সরকারি গেজেট / আইনপাঠ</a>
+      </div>
+      <div class="law-item-card">
+        <b>ভূমি মন্ত্রণালয় ও উত্তরাধিকার সেবা</b>
+        <span>ওয়ারিশ সনদ, নামজারি ও খতিয়ান সংক্রান্ত সরকারি পোর্টাল।</span>
+        <a href="https://land.gov.bd/" target="_blank" rel="noopener">সরকারি পোর্টাল</a>
+      </div>
+      <div class="law-item-card">
+        <b>সরকারি উত্তরাধিকার ক্যালকুলেটর (a2i)</b>
+        <span>পরিকল্পনা ও বাস্তবায়নে এটুআই ও আইসিটি ডিভিশন।</span>
+        <a href="http://uttaran.gov.bd/" target="_blank" rel="noopener">সরকারি অ্যাপ</a>
+      </div>
+    </div>
+
+    <div class="note-box-light">
+      এটি ওয়ারিশ ও উত্তরাধিকার সংক্রান্ত প্রাসঙ্গিক প্রধান আইনগুলোর একটি প্রাথমিক তালিকা—বাংলাদেশের সব গেজেট / সব সংশোধনী এখানে সংযুক্ত হয়েছে এমন দাবি নয়। নতুন আইন, সংশোধনী, বিধিমালা ও প্রজ্ঞাপন যাচাই করতে <a href="https://bdlaws.minlaw.gov.bd/" target="_blank" rel="noopener" >বাংলাদেশ কোড</a> এবং <a href="https://minlaw.gov.bd/" target="_blank" rel="noopener" >আইন ও বিচার বিভাগের ওয়েবসাইট</a> দেখুন।
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">ভূমি সহায়ক · ওয়ারিশ শেয়ার ক্যালকুলেটর (সম্পূর্ণ অফলাইনেও চলে)</div>
+</footer>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var $$=function(s){return [].slice.call(document.querySelectorAll(s))};
+  var bnD='০১২৩৪৫৬৭৮৯';
+  function toBn(n){return String(n).replace(/\d/g,function(d){return bnD[d]})}
+  function fmt(n){
+    if(Math.abs(n-Math.round(n))<0.005) return toBn(Math.round(n));
+    return toBn(n.toFixed(2));
+  }
+
+  // Intro control
+  var intro=$('#intro');
+  function closeIntro(){intro.classList.add('hide');setTimeout(function(){intro.style.display='none'},950)}
+  $('#introSkip').addEventListener('click',closeIntro);
+  setTimeout(closeIntro,4300);
+
+  // ALL 28 HEIRS from the screenshots
+  var heirGroups=[
+    {title:'👨‍👩‍👧 মূল পরিবার',items:[
+      {id:'husband',label:'স্বামী',max:1,def:0},
+      {id:'wife',label:'স্ত্রী',max:4,def:0},
+      {id:'son',label:'পুত্র',max:20,def:2},
+      {id:'dead_son',label:'মৃত পুত্র',sub:'১৯৬১ অধ্যাদেশ ধারা ৪',max:20,def:0},
+      {id:'daughter',label:'কন্যা',max:20,def:1},
+      {id:'dead_daughter',label:'মৃত কন্যা',sub:'১৯৬১ অধ্যাদেশ ধারা ৪',max:20,def:0},
+      {id:'father',label:'পিতা',max:1,def:0},
+      {id:'mother',label:'মাতা',max:1,def:0}
+    ]},
+    {title:'👴 দাদা-দাদি ও ভাই-বোন',items:[
+      {id:'p_grandfather',label:'দাদা',max:1,def:0},
+      {id:'p_grandmother',label:'দাদি',max:1,def:0},
+      {id:'m_grandmother',label:'নানি',max:1,def:0},
+      {id:'full_brother',label:'সহোদর ভাই',max:20,def:0},
+      {id:'full_sister',label:'সহোদর বোন',max:20,def:0},
+      {id:'mat_brother',label:'সৎ ভাই (বৈমাত্রেয়)',sub:'একই পিতা, ভিন্ন মাতা',max:20,def:0},
+      {id:'mat_sister',label:'সৎ বোন (বৈমাত্রেয়)',sub:'একই পিতা, ভিন্ন মাতা',max:20,def:0},
+      {id:'pat_brother',label:'সৎ ভাই (বৈপিত্রেয়)',sub:'একই মাতা, ভিন্ন পিতা',max:20,def:0},
+      {id:'pat_sister',label:'সৎ বোন (বৈপিত্রেয়)',sub:'একই মাতা, ভিন্ন পিতা',max:20,def:0}
+    ]},
+    {title:'🧑 ভাইয়ের পুত্র ও ভাতিজাপুত্র',items:[
+      {id:'full_bro_son',label:'সহোদর ভাইয়ের পুত্র',max:20,def:0},
+      {id:'mat_bro_son',label:'সৎ ভাই (বৈমাত্রেয়)-এর পুত্র',max:20,def:0},
+      {id:'full_bro_son_son',label:'সহোদর ভাইয়ের পুত্রের পুত্র',max:20,def:0},
+      {id:'mat_bro_son_son',label:'সৎ ভাই (বৈমাত্রেয়)-এর পুত্রের পুত্র',max:20,def:0}
+    ]},
+    {title:'🧔 চাচা ও চাচাতো বংশধর',items:[
+      {id:'full_uncle',label:'আপন চাচা',max:20,def:0},
+      {id:'step_uncle',label:'সৎ চাচা',max:20,def:0},
+      {id:'full_uncle_son',label:'আপন চাচার পুত্র',max:20,def:0},
+      {id:'step_uncle_son',label:'সৎ চাচার পুত্র',max:20,def:0},
+      {id:'full_uncle_ss',label:'আপন চাচার পুত্রের পুত্র',max:20,def:0},
+      {id:'step_uncle_ss',label:'সৎ চাচার পুত্রের পুত্র',max:20,def:0},
+      {id:'full_uncle_sss',label:'আপন চাচার পুত্রের পুত্রের পুত্র',max:20,def:0},
+      {id:'step_uncle_sss',label:'সৎ চাচার পুত্রের পুত্রের পুত্র',max:20,def:0}
+    ]}
+  ];
+
+  // Build form
+  var container=$('#heirsContainer');
+  heirGroups.forEach(function(g){
+    var ct=document.createElement('div');ct.className='cat-title';ct.textContent=g.title;
+    container.appendChild(ct);
+    var grid=document.createElement('div');grid.className='heirs-list';
+    g.items.forEach(function(it){
+      var row=document.createElement('div');row.className='heir-row'+(it.def>0?' has-val':'');
+      row.id='row_'+it.id;
+      row.innerHTML=
+        '<div class="heir-lbl">'+it.label+(it.sub?'<small>'+it.sub+'</small>':'')+'</div>'+
+        '<div class="stepper">'+
+          '<button type="button" data-id="'+it.id+'" data-d="-1" data-max="'+it.max+'">−</button>'+
+          '<input id="in_'+it.id+'" value="'+it.def+'" readonly>'+
+          '<button type="button" data-id="'+it.id+'" data-d="1" data-max="'+it.max+'">+</button>'+
+        '</div>';
+      grid.appendChild(row);
+    });
+    container.appendChild(grid);
+  });
+
+  // Stepper events
+  container.addEventListener('click',function(e){
+    var btn=e.target.closest('button');if(!btn)return;
+    var id=btn.getAttribute('data-id'), d=+btn.getAttribute('data-d'), max=+btn.getAttribute('data-max');
+    var inp=$('#in_'+id);
+    var v=Math.max(0,Math.min(max,(+inp.value||0)+d));
+    inp.value=v;
+    $('#row_'+id).classList.toggle('has-val',v>0);
+  });
+
+  // Religion state
+  var rel='muslim';
+  var colors=['#f5cf6b','#45d399','#6aa9ff','#f5a65b','#d58cff','#ff7b89','#4fd1d9','#a3e635','#fb923c','#e879f9'];
+  var relTitles={
+    muslim:['📝 জীবিত আত্মীয়-স্বজনের তালিকা (মুসলিম)','হানাফি ফারায়েজ ও মুসলিম পারিবারিক আইন ১৯৬১ অনুযায়ী হিসাব'],
+    hindu:['📝 জীবিত আত্মীয়-স্বজনের তালিকা (হিন্দু)','দায়ভাগ মতবাদ ও ১৯৩৭ সালের আইন অনুযায়ী হিসাব'],
+    christian:['📝 জীবিত আত্মীয়-স্বজনের তালিকা (খ্রিষ্টান)','উত্তরাধিকার আইন ১৯২৫ (Succession Act 1925) অনুযায়ী হিসাব'],
+    buddhist:['📝 জীবিত আত্মীয়-স্বজনের তালিকা (বৌদ্ধ)','বাংলাদেশে প্রচলিত দায়ভাগ উত্তরাধিকার আইন অনুযায়ী হিসাব']
+  };
+  $$('.rel-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      $$('.rel-btn').forEach(function(x){x.classList.remove('active')});
+      b.classList.add('active');
+      rel=b.getAttribute('data-rel');
+      $('#formTitle').textContent=relTitles[rel][0];
+      $('#formSub').textContent=relTitles[rel][1];
+    });
+  });
+
+  $('#resetBtn').addEventListener('click',function(){
+    heirGroups.forEach(function(g){g.items.forEach(function(it){
+      $('#in_'+it.id).value=0;$('#row_'+it.id).classList.remove('has-val');
+    })});
+    $('#landAmt').value=0;$('#moneyAmt').value=0;$('#goldAmt').value=0;
+    $('#resStage').classList.remove('show');$('#resEmpty').style.display='block';
+  });
+
+  function getVals(){
+    var v={};
+    heirGroups.forEach(function(g){g.items.forEach(function(it){v[it.id]=+$('#in_'+it.id).value||0})});
+    return v;
+  }
+
+  // Expand group into INDIVIDUAL cards (e.g. পুত্র-১, পুত্র-২, কন্যা-১...)
+  function pushIndividual(arr, baseName, count, totalFrac, rule){
+    if(count<=0 || totalFrac<=0) return;
+    var each=totalFrac/count;
+    for(var i=1;i<=count;i++){
+      arr.push({
+        name: count>1 ? baseName+' '+toBn(i) : baseName,
+        frac: each,
+        rule: rule
+      });
+    }
+  }
+
+  function calcMuslim(v){
+    var s=v.son+v.dead_son, d=v.daughter+v.dead_daughter;
+    var hasChild=(s+d)>0;
+    var sibCount=v.full_brother+v.full_sister+v.mat_brother+v.mat_sister+v.pat_brother+v.pat_sister;
+    var out=[];
+
+    // Spouse
+    var spFrac=0;
+    if(v.husband>0){
+      spFrac=hasChild?1/4:1/2;
+      pushIndividual(out,'স্বামী',1,spFrac,hasChild?'সন্তান থাকায় ১/৪ অংশ':'সন্তান না থাকায় ১/২ অংশ');
+    }else if(v.wife>0){
+      spFrac=hasChild?1/8:1/4;
+      pushIndividual(out,'স্ত্রী',v.wife,spFrac,hasChild?'সন্তান থাকায় স্ত্রীর মোট ১/৮ অংশ':'সন্তান না থাকায় স্ত্রীর মোট ১/৪ অংশ');
+    }
+
+    // Mother / Grandmothers
+    var mFrac=0;
+    if(v.mother>0){
+      mFrac=(hasChild||sibCount>=2)?1/6:1/3;
+      pushIndividual(out,'মাতা',1,mFrac,(hasChild||sibCount>=2)?'সন্তান বা ২+ ভাই-বোন থাকায় ১/৬ অংশ':'সন্তান না থাকায় ১/৩ অংশ');
+    }else{
+      var gmCount=v.p_grandmother+v.m_grandmother;
+      if(gmCount>0){
+        mFrac=1/6;
+        if(v.p_grandmother>0) pushIndividual(out,'দাদি',1,mFrac/gmCount,'মাতা না থাকায় দাদি/নানি ১/৬ অংশ ভাগ পান');
+        if(v.m_grandmother>0) pushIndividual(out,'নানি',1,mFrac/gmCount,'মাতা না থাকায় দাদি/নানি ১/৬ অংশ ভাগ পান');
+      }
+    }
+
+    // Father / Grandfather fixed share if child exists
+    var fFixed=0, hasF=v.father>0, hasGF=(!hasF && v.p_grandfather>0);
+    if((hasF||hasGF) && hasChild) fFixed=1/6;
+
+    // Maternal siblings (বৈপিত্রেয়) if no child & no father/grandfather
+    var patSibFrac=0, patSibCnt=v.pat_brother+v.pat_sister;
+    if(!hasChild && !hasF && !hasGF && patSibCnt>0){
+      patSibFrac=patSibCnt===1?1/6:1/3;
+      var psEach=patSibFrac/patSibCnt;
+      if(v.pat_brother>0) pushIndividual(out,'সৎ ভাই (বৈপিত্রেয়)',v.pat_brother,psEach*v.pat_brother,'বৈপিত্রেয় ভাই-বোন সমান অংশ পান');
+      if(v.pat_sister>0) pushIndividual(out,'সৎ বোন (বৈপিত্রেয়)',v.pat_sister,psEach*v.pat_sister,'বৈপিত্রেয় ভাই-বোন সমান অংশ পান');
+    }
+
+    var rem=Math.max(0,1-spFrac-mFrac-fFixed-patSibFrac);
+
+    // Residuary & Children
+    if(s>0){
+      var u=s*2+d;
+      if(v.son>0) pushIndividual(out,'পুত্র',v.son,rem*(v.son*2/u),'অবশিষ্ট সম্পত্তিতে পুত্র কন্যার দ্বিগুণ (২:১)');
+      if(v.dead_son>0) pushIndividual(out,'মৃত পুত্র (ওয়ারিশগণ)',v.dead_son,rem*(v.dead_son*2/u),'১৯৬১ অধ্যাদেশ ধারা ৪: মৃত পুত্রের সন্তানগণ এ অংশ পাবেন');
+      if(v.daughter>0) pushIndividual(out,'কন্যা',v.daughter,rem*(v.daughter/u),'পুত্রের সাথে থাকায় ২:১ অনুপাতে অংশ');
+      if(v.dead_daughter>0) pushIndividual(out,'মৃত কন্যা (ওয়ারিশগণ)',v.dead_daughter,rem*(v.dead_daughter/u),'১৯৬১ অধ্যাদেশ ধারা ৪: মৃত কন্যার সন্তানগণ এ অংশ পাবেন');
+      if(hasF) pushIndividual(out,'পিতা',1,fFixed,'পুত্র থাকায় নির্দিষ্ট ১/৬ অংশ');
+      else if(hasGF) pushIndividual(out,'দাদা',1,fFixed,'পিতা না থাকায় নির্দিষ্ট ১/৬ অংশ');
+    }else if(d>0){
+      var dQuota=d===1?1/2:2/3;
+      var dActual=Math.min(dQuota,rem);
+      var dEach=dActual/d;
+      if(v.daughter>0) pushIndividual(out,'কন্যা',v.daughter,dEach*v.daughter,d===1?'একমাত্র কন্যা ১/২ অংশ':'একাধিক কন্যা মোট ২/৩ অংশ');
+      if(v.dead_daughter>0) pushIndividual(out,'মৃত কন্যা (ওয়ারিশগণ)',v.dead_daughter,dEach*v.dead_daughter,'১৯৬১ অধ্যাদেশ ধারা ৪ অনুযায়ী অংশ');
+      rem=Math.max(0,rem-dActual);
+      if(hasF) pushIndividual(out,'পিতা',1,fFixed+rem,'১/৬ অংশ + অবশিষ্ট (আসাবা)');
+      else if(hasGF) pushIndividual(out,'দাদা',1,fFixed+rem,'১/৬ অংশ + অবশিষ্ট (আসাবা)');
+      else if(rem>0) assignAsaba(v,rem,out);
+    }else{
+      if(hasF) pushIndividual(out,'পিতা',1,rem,'সন্তান না থাকায় পিতা অবশিষ্ট সব অংশ পান');
+      else if(hasGF) pushIndividual(out,'দাদা',1,rem,'পিতা ও সন্তান না থাকায় দাদা অবশিষ্ট পান');
+      else if(rem>0) assignAsaba(v,rem,out);
+    }
+    return normalize(out);
+  }
+
+  function assignAsaba(v, rem, out){
+    // Strict Hanafi Asaba priority list matching the 28 heirs
+    if(v.full_brother>0 || v.full_sister>0){
+      var u=v.full_brother*2+v.full_sister;
+      if(v.full_brother>0) pushIndividual(out,'সহোদর ভাই',v.full_brother,rem*(v.full_brother*2/u),'আসাবা হিসেবে অবশিষ্ট অংশ (২:১)');
+      if(v.full_sister>0) pushIndividual(out,'সহোদর বোন',v.full_sister,rem*(v.full_sister/u),'আসাবা হিসেবে অবশিষ্ট অংশ');
+      return;
+    }
+    if(v.mat_brother>0 || v.mat_sister>0){
+      var u2=v.mat_brother*2+v.mat_sister;
+      if(v.mat_brother>0) pushIndividual(out,'সৎ ভাই (বৈমাত্রেয়)',v.mat_brother,rem*(v.mat_brother*2/u2),'আসাবা হিসেবে অবশিষ্ট অংশ');
+      if(v.mat_sister>0) pushIndividual(out,'সৎ বোন (বৈমাত্রেয়)',v.mat_sister,rem*(v.mat_sister/u2),'আসাবা হিসেবে অবশিষ্ট অংশ');
+      return;
+    }
+    var chain=[
+      ['full_bro_son','সহোদর ভাইয়ের পুত্র'],
+      ['mat_bro_son','সৎ ভাই (বৈমাত্রেয়)-এর পুত্র'],
+      ['full_bro_son_son','সহোদর ভাইয়ের পুত্রের পুত্র'],
+      ['mat_bro_son_son','সৎ ভাই (বৈমাত্রেয়)-এর পুত্রের পুত্র'],
+      ['full_uncle','আপন চাচা'],
+      ['step_uncle','সৎ চাচা'],
+      ['full_uncle_son','আপন চাচার পুত্র'],
+      ['step_uncle_son','সৎ চাচার পুত্র'],
+      ['full_uncle_ss','আপন চাচার পুত্রের পুত্র'],
+      ['step_uncle_ss','সৎ চাচার পুত্রের পুত্র'],
+      ['full_uncle_sss','আপন চাচার পুত্রের পুত্রের পুত্র'],
+      ['step_uncle_sss','সৎ চাচার পুত্রের পুত্রের পুত্র']
+    ];
+    for(var i=0;i<chain.length;i++){
+      var k=chain[i][0], lbl=chain[i][1];
+      if(v[k]>0){
+        pushIndividual(out,lbl,v[k],rem,'নিকটতম আসাবা (অবশিষ্টভোগী) হিসেবে সম্পূর্ণ অবশিষ্ট অংশ');
+        return;
+      }
+    }
+  }
+
+  function calcHinduOrBuddhist(v, lbl){
+    var out=[], sp=v.wife>0?v.wife:0;
+    if(v.son>0 || sp>0){
+      var tot=v.son+sp;
+      if(v.son>0) pushIndividual(out,'পুত্র',v.son,v.son/tot,lbl+' অনুযায়ী পুত্ররা সমান অংশ পান');
+      if(sp>0) pushIndividual(out,'স্ত্রী (বিধবা)',sp,sp/tot,'১৯৩৭ সালের আইন অনুযায়ী পুত্রের সমান (জীবনস্বত্ব)');
+    }else if(v.daughter>0){
+      pushIndividual(out,'কন্যা',v.daughter,1,'পুত্র ও স্ত্রী না থাকায় কন্যারা সমান অংশ পান');
+    }else if(v.mother>0){
+      pushIndividual(out,'মাতা',1,1,'অগ্রাধিকার ভিত্তিতে মাতা সম্পূর্ণ অংশ পান');
+    }else if(v.father>0){
+      pushIndividual(out,'পিতা',1,1,'অগ্রাধিকার ভিত্তিতে পিতা সম্পূর্ণ অংশ পান');
+    }
+    return normalize(out);
+  }
+
+  function calcChristian(v){
+    var out=[], ch=v.son+v.daughter, sp=v.husband+v.wife;
+    if(sp>0 && ch>0){
+      if(v.husband>0) pushIndividual(out,'স্বামী',1,1/3,'সন্তান থাকায় ১/৩ অংশ (১৯২৫ আইন)');
+      else pushIndividual(out,'স্ত্রী',v.wife,1/3,'সন্তান থাকায় ১/৩ অংশ (১৯২৫ আইন)');
+      if(v.son>0) pushIndividual(out,'পুত্র',v.son,(2/3)*(v.son/ch),'বাকি ২/৩ অংশে সকল সন্তান সমান');
+      if(v.daughter>0) pushIndividual(out,'কন্যা',v.daughter,(2/3)*(v.daughter/ch),'বাকি ২/৩ অংশে সকল সন্তান সমান');
+    }else if(sp>0){
+      if(v.husband>0) pushIndividual(out,'স্বামী',1,1/2,'সন্তান না থাকায় ১/২ অংশ');
+      else pushIndividual(out,'স্ত্রী',v.wife,1/2,'সন্তান না থাকায় ১/২ অংশ');
+      if(v.father>0) pushIndividual(out,'পিতা',1,1/2,'অবশিষ্ট ১/২ অংশ পিতা পান');
+      else if(v.mother>0) pushIndividual(out,'মাতা',1,1/2,'অবশিষ্ট ১/২ অংশ মাতা পান');
+    }else if(ch>0){
+      if(v.son>0) pushIndividual(out,'পুত্র',v.son,v.son/ch,'সকল সন্তান সমান অংশ পান');
+      if(v.daughter>0) pushIndividual(out,'কন্যা',v.daughter,v.daughter/ch,'সকল সন্তান সমান অংশ পান');
+    }else if(v.father>0) pushIndividual(out,'পিতা',1,1,'পিতা সম্পূর্ণ অংশ পান');
+    else if(v.mother>0) pushIndividual(out,'মাতা',1,1,'মাতা সম্পূর্ণ অংশ পান');
+    return normalize(out);
+  }
+
+  function normalize(arr){
+    var s=arr.reduce(function(a,b){return a+b.frac},0);
+    if(s<=0) return [];
+    return arr.map(function(x){return {name:x.name,pct:(x.frac/s)*100,rule:x.rule}});
+  }
+
+  $('#calcBtn').addEventListener('click',function(){
+    var v=getVals();
+    var land=parseFloat($('#landAmt').value)||0;
+    var money=parseFloat($('#moneyAmt').value)||0;
+    var gold=parseFloat($('#goldAmt').value)||0;
+
+    var res=[];
+    if(rel==='muslim') res=calcMuslim(v);
+    else if(rel==='hindu') res=calcHinduOrBuddhist(v,'হিন্দু দায়ভাগ');
+    else if(rel==='buddhist') res=calcHinduOrBuddhist(v,'বৌদ্ধ/দায়ভাগ');
+    else res=calcChristian(v);
+
+    $('#resEmpty').style.display='none';
+    var stage=$('#resStage');
+    stage.classList.remove('show');void stage.offsetWidth;stage.classList.add('show');
+
+    var fb=$('#flowBox');
+    var oldP=fb.querySelector('.flow-pulse');if(oldP)oldP.remove();
+    var pDiv=document.createElement('div');pDiv.className='flow-pulse';fb.appendChild(pDiv);
+
+    $('#flowTotal').textContent=toBn(res.length)+' জন ওয়ারিশে বণ্টন';
+    $('#flowCount').textContent='আলাদা আলাদা অংশ';
+
+    // Geometric segmented Donut chart with radial dividers & outer guide
+    var svg=$('#donutSvg');svg.innerHTML='';
+    var r=74,circ=2*Math.PI*r,gap=Math.min(5.5,circ*0.014),offset=0;
+
+    // Outer & inner geometric reference rings
+    [93,55].forEach(function(rad){
+      var gRing=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      gRing.setAttribute('cx','100');gRing.setAttribute('cy','100');gRing.setAttribute('r',rad);
+      gRing.setAttribute('class','donut-ring-guide');
+      svg.appendChild(gRing);
+    });
+
+    var bgC=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    bgC.setAttribute('cx','100');bgC.setAttribute('cy','100');bgC.setAttribute('r',r);
+    bgC.setAttribute('fill','none');bgC.setAttribute('stroke','rgba(255,255,255,.08)');bgC.setAttribute('stroke-width','24');
+    svg.appendChild(bgC);
+
+    res.forEach(function(item,idx){
+      var c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      var rawLen=circ*(item.pct/100);
+      var drawLen=Math.max(0,rawLen-(res.length>1?gap:0));
+      c.setAttribute('cx','100');c.setAttribute('cy','100');c.setAttribute('r',r);
+      c.setAttribute('class','donut-seg geo-seg');
+      c.setAttribute('stroke',colors[idx%colors.length]);
+      c.setAttribute('stroke-dasharray',circ);
+      c.setAttribute('stroke-dashoffset',circ);
+      c.style.transform='rotate('+(-90+(offset/circ)*360)+'deg)';
+      svg.appendChild(c);
+
+      // Radial divider tick between segments
+      if(res.length>1){
+        var ang=((offset/circ)*360-90)*Math.PI/180;
+        var x1=100+59*Math.cos(ang), y1=100+59*Math.sin(ang);
+        var x2=100+89*Math.cos(ang), y2=100+89*Math.sin(ang);
+        var tick=document.createElementNS('http://www.w3.org/2000/svg','line');
+        tick.setAttribute('x1',x1.toFixed(2));tick.setAttribute('y1',y1.toFixed(2));
+        tick.setAttribute('x2',x2.toFixed(2));tick.setAttribute('y2',y2.toFixed(2));
+        tick.setAttribute('class','donut-tick');
+        tick.style.setProperty('--td',(0.35+idx*0.11)+'s');
+        svg.appendChild(tick);
+      }
+
+      setTimeout(function(){c.style.strokeDashoffset=circ-drawLen},80+idx*110);
+      offset+=rawLen;
+    });
+
+    // Individual Cards
+    var listEl=$('#resList');listEl.innerHTML='';
+    if(!res.length){
+      listEl.innerHTML='<div class="res-empty">কমপক্ষে একজন ওয়ারিশ নির্বাচন করুন।</div>';
+      return;
+    }
+    res.forEach(function(item,idx){
+      var col=colors[idx%colors.length];
+      var f=item.pct/100;
+      var chips='';
+      if(land>0) chips+='<span class="v-chip">🏞️ জমি: '+fmt(land*f)+' শতাংশ</span>';
+      if(money>0) chips+='<span class="v-chip">৳ টাকা: '+fmt(money*f)+'</span>';
+      if(gold>0) chips+='<span class="v-chip">✨ স্বর্ণ: '+fmt(gold*f)+' ভরি</span>';
+      if(!chips) chips='<span class="v-chip">অংশ: '+fmt(item.pct)+'%</span>';
+
+      var card=document.createElement('div');
+      card.className='res-card geo-card';
+      card.style.setProperty('--c',col);
+      card.style.setProperty('--d',(idx*0.07)+'s');
+      card.innerHTML=
+        '<div class="res-top"><span class="res-name">'+item.name+'</span><span class="res-pct">'+fmt(item.pct)+'%</span></div>'+
+        '<div class="res-vals">'+chips+'</div>'+
+        '<div class="res-bar"><i></i></div>'+
+        '<div class="res-rule">'+item.rule+'</div>';
+      listEl.appendChild(card);
+      setTimeout(function(){card.querySelector('.res-bar i').style.width=item.pct+'%'},120+idx*90);
+    });
+  });
+})();
+</script>
+</body>
+</html>
