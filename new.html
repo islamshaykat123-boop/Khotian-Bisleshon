@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ভূমি সহায়ক — জমির তথ্য ও টুল, সহজ বাংলায়</title>
+<meta name="claude:search" content="বাংলাদেশের জমি-সংক্রান্ত তথ্যের বাংলা পোর্টাল। নামজারি, পর্চা, খাজনা ও ওয়ারিশ ভাগের গাইড, খতিয়ান প্রো টুল এবং ৬৪ জেলা বাছাই আছে। নেভি ও সবুজ রঙের পেশাদার সরকারি-পোর্টাল ধাঁচের পেজ, ডেস্কটপ ও মোবাইলে চলে। land records, mutation, namjari guide Bangladesh নামে চেনা।">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f3f6fa;--surface:#fff;--ink:#12223a;--muted:#5a6b82;--line:#dbe3ee;
+  --navy:#0f2a4a;--navy2:#17406f;--green:#0d7a4e;--green-soft:#e2f4ec;--blue-soft:#e6eef9;--gold:#d99a00;--on-navy:#fff;
+  --shadow:0 1px 2px rgba(15,42,74,.06),0 8px 24px rgba(15,42,74,.08);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b1220;--surface:#131d30;--ink:#e6edf7;--muted:#9db0c9;--line:#25344d;
+  --navy:#0a1424;--navy2:#1b3a63;--green:#3fc48c;--green-soft:#12301f;--blue-soft:#172a47;--gold:#f2b632;--shadow:0 8px 24px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{
+  --bg:#0b1220;--surface:#131d30;--ink:#e6edf7;--muted:#9db0c9;--line:#25344d;
+  --navy:#0a1424;--navy2:#1b3a63;--green:#3fc48c;--green-soft:#12301f;--blue-soft:#172a47;--gold:#f2b632;--shadow:0 8px 24px rgba(0,0,0,.35);color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;font-size:17px;line-height:1.7;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2,h3{margin:0;line-height:1.3;font-weight:700}
+svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* header */
+.top{position:sticky;top:0;z-index:50;background:var(--navy);color:var(--on-navy);padding-top:env(safe-area-inset-top,0px)}
+.top .bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
+.logo{width:36px;height:36px;border-radius:9px;background:var(--green);display:grid;place-items:center}
+.logo svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2}
+.menu{display:flex;align-items:center;gap:4px}
+.menu a{padding:8px 13px;border-radius:8px;font-size:16px;opacity:.88;transition:background .2s,opacity .2s}
+.menu a:hover{background:rgba(255,255,255,.12);opacity:1}
+.menu a.cta{background:var(--green);opacity:1;font-weight:600;margin-left:8px;color:#fff;transition:transform .2s,filter .2s}
+.menu a.cta:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;width:42px;height:40px;cursor:pointer}
+.burger svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}
+/* hero */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:54px 0 70px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(30px,4.6vw,50px)}
+.hero .lead{margin:14px 0 24px;font-size:18px;opacity:.9;max-width:32em}
+.search{display:flex;background:#fff;border-radius:12px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:560px}
+.search input{flex:1;min-width:0;border:0;background:transparent;font:inherit;padding:10px 14px;color:#12223a;outline:none}
+.search button{font:inherit;font-weight:600;border:0;background:var(--green);color:#fff;padding:0 24px;border-radius:8px;cursor:pointer;transition:filter .2s}
+.search button:hover{filter:brightness(1.12)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;max-width:600px}
+.chips button{font:inherit;font-size:15px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 14px;cursor:pointer;transition:background .2s,transform .2s}
+.chips button:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
+#results{margin-top:14px;max-width:560px}
+#results ul{list-style:none;margin:0;padding:0;background:#fff;color:#12223a;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#results li+li{border-top:1px solid #e3e9f2}
+#results a,#results .s{display:flex;justify-content:space-between;gap:10px;padding:11px 16px}
+#results a:hover{background:#eef4fb}
+#results .tg{font-size:13px;color:#5a6b82;white-space:nowrap}
+#results .empty{background:#fff;color:#12223a;padding:12px 16px;border-radius:12px}
+.art{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:14px;animation:float 6s ease-in-out infinite}
+.art svg{display:block;width:100%;height:auto;border-radius:12px}
+@keyframes float{50%{transform:translateY(-8px)}}
+.rise{animation:rise .7s ease both}.rise.d2{animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* hero art animation */
+.pl{animation:draw 1.1s ease-out backwards;animation-delay:calc(var(--i)*.22s)}
+@keyframes draw{from{stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0}to{stroke-dasharray:1;stroke-dashoffset:0;fill-opacity:1}}
+.lb{animation:pop .5s ease-out backwards;animation-delay:calc(var(--i)*.22s + .9s)}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.gl{opacity:0;animation:scan 10.8s ease-in-out infinite;animation-delay:calc(var(--i)*1.8s + 3.4s)}
+@keyframes scan{0%{opacity:0}5%{opacity:.55}14%{opacity:0}100%{opacity:0}}
+.wv{animation:wave 9s linear infinite}.wv.w2{animation-duration:6s;animation-direction:reverse}
+@keyframes wave{to{transform:translateX(-210px)}}
+.pin{animation:drop 1s cubic-bezier(.3,1.5,.5,1) 2s backwards}
+@keyframes drop{from{opacity:0;transform:translateY(-70px)}to{opacity:1;transform:none}}
+.ring{transform-box:fill-box;transform-origin:center;animation:ping 2.2s ease-out 3s infinite}
+@keyframes ping{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(4.5)}}
+.bd{animation:slide .8s ease-out 2.6s backwards}
+@keyframes slide{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+.ck{animation:draw 0.6s ease-out 3.2s backwards}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;opacity:.45}
+.hero::before{width:340px;height:340px;background:#0d7a4e;left:-80px;top:-100px;animation:drift 14s ease-in-out infinite}
+.hero::after{width:300px;height:300px;background:#2a6bc4;right:-60px;bottom:-120px;animation:drift 18s ease-in-out infinite reverse}
+@keyframes drift{50%{transform:translate(50px,40px)}}
+.hero .wrap{position:relative;z-index:1}
+
+/* luxury geometry */
+body{background-image:linear-gradient(color-mix(in srgb,var(--ink) 4.5%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink) 4.5%,transparent) 1px,transparent 1px);background-size:56px 56px}
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--gold),#fff3c4,var(--gold));transform:scaleX(0);transform-origin:left;z-index:100}
+.geo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.geo .s{fill:none;stroke:var(--gold);stroke-opacity:.4;stroke-width:1.5;transform-box:fill-box;transform-origin:center}
+.s1{animation:spin 50s linear infinite}.s2{animation:spin 70s linear infinite reverse}.s3{animation:drift2 16s ease-in-out infinite}.s4{animation:spin 38s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes drift2{50%{transform:translate(30px,-24px) rotate(25deg)}}
+.rot{transform-box:fill-box;transform-origin:center;animation:spin 60s linear infinite}
+.sw{animation:sweep 6.5s ease-in-out 3s infinite}@keyframes sweep{0%{transform:translateX(0)}60%,100%{transform:translateX(560px)}}
+.dm path{animation:draw 1.3s ease-out 1.2s backwards}
+.art{border-color:rgba(232,192,104,.5);background:rgba(10,20,36,.55)}
+.art svg{transition:transform .25s ease-out;will-change:transform}
+.tick{overflow:hidden;margin-top:34px;border-block:1px solid var(--line);background:var(--surface)}
+.tk{display:flex;width:max-content;animation:mq 34s linear infinite}
+.tk span{padding:10px 26px;font-weight:600;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:26px}
+.tk span::after{content:"";width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+@keyframes mq{to{transform:translateX(-50%)}}.tick:hover .tk{animation-play-state:paused}
+.card,.g{position:relative;overflow:hidden}.card>*,.g>*{position:relative}
+.card::before,.g::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--gold) 22%,transparent),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before,.g:hover::before{opacity:1}
+.card::after{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--gold),var(--green));transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
+.card:hover::after{transform:scaleX(1)}
+.sh h2::after{content:"";display:block;height:3px;width:0;margin-top:8px;border-radius:3px;background:linear-gradient(90deg,var(--gold),transparent);transition:width .9s .25s ease}
+.rv.in h2::after{width:76px}
+.search button{position:relative;overflow:hidden}
+.search button::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);animation:shine 4.5s ease-in-out 2s infinite}
+@keyframes shine{40%,100%{transform:translateX(120%)}}
+.stats .grid{border-top:3px solid var(--gold)}
+.logo{transition:transform .6s}.brand:hover .logo{transform:rotate(180deg)}
+footer{border-top:3px solid var(--gold)}
+/* stats */
+.stats{margin-top:-34px;position:relative;z-index:2}
+.stats .grid{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.stat{padding:20px 12px;text-align:center}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{display:block;font-size:30px;color:var(--green);line-height:1.2}
+.stat span{color:var(--muted);font-size:15px}
+/* sections */
+section{padding:56px 0 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
+.sh h2{font-size:clamp(24px,3.2vw,32px)}
+.sh p{margin:4px 0 0;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);transition:transform .25s,border-color .25s}
+a.card:hover{transform:translateY(-5px);border-color:var(--green)}
+.ic{width:50px;height:50px;border-radius:13px;background:var(--blue-soft);color:var(--navy2);display:grid;place-items:center}
+.card.live .ic{background:var(--green);color:#fff}
+.card h3{font-size:19px}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.badge{align-self:flex-start;font-size:13px;font-weight:600;padding:1px 10px;border-radius:999px;background:var(--green-soft);color:var(--green)}
+.badge.soon{background:var(--blue-soft);color:var(--muted)}
+.card .more{margin-top:auto;padding-top:6px;color:var(--green);font-weight:600}
+/* tabs */
+.tabs{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.tl{display:flex;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--blue-soft)}
+.tl button{flex:1 0 auto;font:inherit;font-weight:600;border:0;background:none;color:var(--muted);padding:15px 22px;cursor:pointer;border-bottom:3px solid transparent;transition:color .2s,background .2s}
+.tl button:hover{color:var(--ink)}
+.tl button[aria-selected="true"]{color:var(--green);background:var(--surface);border-bottom-color:var(--green)}
+.tp{padding:26px;animation:rise .4s ease both}
+.tp[hidden]{display:none}
+.tp h3{font-size:20px;margin-bottom:12px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15.5px}
+.steps li::before{content:counter(s,bengali);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy2);color:#fff;font-weight:700;margin-bottom:8px}
+.tp .note{margin:16px 0 0;color:var(--muted);font-size:15px}
+/* guides */
+.glist{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:border-color .2s,transform .2s}
+.g:hover{border-color:var(--green);transform:translateX(4px)}
+.g b{display:block;font-weight:600}.g span.d{color:var(--muted);font-size:15px}
+.g .badge{margin-left:auto}
+/* jela */
+.jbox{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.jf{padding:28px;display:grid;gap:14px;align-content:start}
+.jf label{font-size:14px;color:var(--muted);display:block;margin-bottom:2px}
+.jf select{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.jf button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:13px;background:var(--green);color:#fff;cursor:pointer;transition:filter .2s}
+.jf button:hover{filter:brightness(1.1)}
+.jr{background:var(--blue-soft);padding:28px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.jr h3{font-size:22px}.jr p{margin:0;color:var(--muted)}
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.trust .card{box-shadow:none}
+/* footer */
+footer{margin-top:64px;background:var(--navy);color:#cdd9ea;padding:44px 0 28px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+footer h4{margin:0 0 10px;color:#fff;font-size:16px}
+footer a{display:block;padding:3px 0;opacity:.85;transition:opacity .2s}footer a:hover{opacity:1;text-decoration:underline}
+footer p{margin:0;font-size:15px}
+.disc{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16);font-size:14.5px}
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
+/* responsive */
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}.art{max-width:460px}
+  .cards,.trust{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}
+  .glist,.jbox{grid-template-columns:1fr}.fg{grid-template-columns:1fr 1fr}
+  .stats .grid{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:700px){
+  .burger{display:block}
+  .menu{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--navy);padding:0 20px;max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s}
+  .menu.open{max-height:340px;padding:10px 20px 18px}
+  .menu a.cta{margin:6px 0 0;text-align:center}
+  .hero{padding:36px 0 56px}.cards,.trust,.steps,.fg{grid-template-columns:1fr}
+  .search button{padding:0 16px}.tp{padding:18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* cinematic layer */
+.pre{display:none;position:fixed;inset:0;z-index:200;background:#07111f;color:#fff;place-items:center;transition:transform 1.1s cubic-bezier(.76,0,.24,1);animation:preOut .9s 5s forwards}
+.js .pre{display:grid}
+.pre::after{content:"";position:absolute;left:-10%;right:-10%;top:100%;height:14vh;background:#07111f;border-radius:0 0 50% 50%/0 0 100% 100%}
+.pre.out{transform:translateY(-125%)}
+@keyframes preOut{to{transform:translateY(-125%);visibility:hidden}}
+.pre-w{display:flex;font-size:clamp(46px,12vw,128px);font-weight:700;line-height:1.35;overflow:hidden;padding:.08em 0}
+.pre-w span{display:inline-block;transform:translateY(125%);animation:ch 1s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--k)*.07s + .15s)}
+@keyframes ch{to{transform:none}}
+.pre-c{position:absolute;left:22px;right:22px;bottom:calc(26px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:flex-end;opacity:.8}
+.pre-c b{font-size:clamp(44px,9vw,92px);font-weight:600;line-height:1;color:var(--gold)}
+.pre-l{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--gold)}
+/* ===== 10s Bangladesh-field land intro ===== */
+.pre{--sw:min(94vw,560px,calc(56vh*1.29));background:radial-gradient(ellipse at 85% 6%,rgba(255,244,176,.65),transparent 42%),linear-gradient(180deg,#a9dc6c 0%,#62b34b 38%,#2f8f44 70%,#14532d 100%);animation:none;font-family:inherit}
+.pre::after{background:#14532d}
+.pre:not(.run) *{animation-play-state:paused}
+.pbg{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 26px),repeating-linear-gradient(0deg,rgba(0,40,10,.06) 0 40px,transparent 40px 80px)}
+.pfl{position:absolute;inset:0;pointer-events:none}
+.pfl i{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff7b0;box-shadow:0 0 10px 3px rgba(255,247,150,.8);opacity:0;animation:ff 6s ease-in-out infinite}
+@keyframes ff{0%{opacity:0;transform:translate(0,0)}30%,70%{opacity:.9}100%{opacity:0;transform:translate(24px,-46px)}}
+.pg{position:absolute;left:0;right:0;bottom:0;width:100%;height:24vh;pointer-events:none}
+.gb{transform-box:fill-box;transform-origin:50% 100%;animation:gs 4s ease-in-out infinite alternate}
+@keyframes gs{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.pz{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center}
+.pst{position:relative;width:var(--sw);aspect-ratio:400/310}
+.pph{position:absolute;left:0;right:0;margin:auto;width:max-content;max-width:92vw;bottom:calc(50% + var(--sw)*.3875 + 16px);padding:9px 18px;border-radius:999px;background:rgba(6,40,20,.84);color:#fff;font-weight:600;font-size:clamp(14px,3.8vw,18px);box-shadow:0 6px 18px rgba(0,0,0,.25);transition:opacity .3s;animation:phin .4s ease}
+.pre.end .pph{opacity:0}
+@keyframes phin{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+.psv{position:absolute;inset:0;width:100%;height:100%;font-family:inherit;overflow:visible;animation:psx .35s ease 9s forwards}
+@keyframes psx{to{opacity:0;transform:scale(.9)}}
+.psv *{transform-box:fill-box;transform-origin:center}
+.psv .a,.psv .r,.psv .p,.psv .dr,.psv .card,.psv .bc,.psv .pil,.psv .rp,.psv .pulse,.psv .sp{opacity:0}
+.a{animation:pa .4s ease var(--t) forwards}
+.r{animation:pr .45s ease var(--t) forwards}
+.p{animation:pq .45s cubic-bezier(.3,1.6,.5,1) var(--t) forwards}
+.dr{animation:pdr .45s cubic-bezier(.3,1.5,.5,1) var(--t) forwards}
+.card{animation:pa .4s ease .2s forwards,pcx .45s ease 3.25s forwards}
+.a.x{animation:pa .4s ease var(--t) forwards,px .4s ease var(--x) forwards}
+.p.x{animation:pq .45s cubic-bezier(.3,1.6,.5,1) var(--t) forwards,px .4s ease var(--x) forwards}
+.dr.x{animation:pdr .45s cubic-bezier(.3,1.5,.5,1) var(--t) forwards,px .4s ease var(--x) forwards}
+.d{stroke-dasharray:1;stroke-dashoffset:1;animation:pd var(--du,.6s) ease var(--t) forwards}
+.d.x{animation:pd var(--du,.6s) ease var(--t) forwards,px .4s ease var(--x) forwards}
+.psv .pil{transform-origin:50% 100%;animation:pil .55s cubic-bezier(.3,1.5,.5,1) var(--t) forwards}
+.bc{animation:mv .5s linear var(--t) forwards}
+.rp{animation:rp .8s ease-out var(--t) forwards}
+.pulse{animation:pls 1.6s ease-out 8.2s infinite}
+.sp{stroke-dasharray:.1 .9;animation:spk 1.8s linear 8s infinite}
+@keyframes pa{from{opacity:0}to{opacity:1}}
+@keyframes px{from{opacity:1}to{opacity:0}}
+@keyframes pr{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+@keyframes pq{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes pdr{from{opacity:0;transform:translateY(-22px)}to{opacity:1;transform:none}}
+@keyframes pd{to{stroke-dashoffset:0}}
+@keyframes pcx{to{opacity:0;transform:translateY(-14px) scale(.94)}}
+@keyframes pil{from{opacity:0;transform:scaleY(.1)}60%{opacity:1;transform:scaleY(1.15)}to{opacity:1;transform:none}}
+@keyframes mv{0%{opacity:0;transform:translate(0,0)}12%{opacity:1}88%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+@keyframes rp{from{opacity:.95;transform:scale(.6)}to{opacity:0;transform:scale(3.2)}}
+@keyframes pls{0%{opacity:.8;transform:scale(.8)}100%{opacity:0;transform:scale(2.2)}}
+@keyframes spk{0%{opacity:.95;stroke-dashoffset:0}100%{opacity:.95;stroke-dashoffset:-1}}
+.pt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;opacity:0;transform:scale(.92);animation:pti .55s cubic-bezier(.2,1.2,.4,1) 9.25s forwards;color:#fff;text-shadow:0 3px 14px rgba(0,40,10,.55)}
+.pt b{font-size:clamp(40px,13vw,72px);font-weight:700;line-height:1.2}
+.pt span{font-size:clamp(14px,3.8vw,18px);font-weight:500;background:rgba(6,40,20,.7);padding:6px 14px;border-radius:999px;text-shadow:none}
+.pfg{width:46px;height:auto;border-radius:3px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+@keyframes pti{to{opacity:1;transform:none}}
+.psk{position:absolute;z-index:5;top:calc(14px + env(safe-area-inset-top,0px));right:14px;border:1px solid rgba(255,255,255,.55);background:rgba(6,40,20,.55);color:#fff;border-radius:999px;padding:8px 14px;font:600 13px/1 inherit;font-family:inherit;cursor:pointer}
+.pre-c{z-index:4;text-shadow:0 2px 8px rgba(0,30,10,.6)}
+.pre-c b{font-size:clamp(28px,7vw,56px)}
+.pre-l{z-index:4;height:4px;background:#ffc933}
+
+.js:not(.go) .art,.js:not(.go) .art *{animation-play-state:paused}
+.js .hero h1{animation:none;font-size:clamp(34px,6.4vw,78px);line-height:1.14}
+.js .rise{animation-play-state:paused}.go .rise{animation-play-state:running}
+.js .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.18em 0;margin:-.18em 0}
+.js .w>span{display:inline-block;transform:translateY(125%)}
+.go .w>span{transform:none;transition:transform 1.3s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--k)*.09s + .1s)}
+.net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.cur{position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border:1.5px solid var(--gold);border-radius:50%;pointer-events:none;z-index:300;opacity:0;transition:width .3s,height .3s,margin .3s,background .3s,opacity .3s}
+.cur.on{opacity:1}.cur.big{width:84px;height:84px;margin:-42px 0 0 -42px;background:color-mix(in srgb,var(--gold) 22%,transparent)}
+.cur i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--gold)}
+@media(hover:none),(pointer:coarse){.cur{display:none}}
+.js .rv{opacity:0;transform:translateY(46px);clip-path:inset(calc(100% - 2px) -30px -30px -30px);transition:clip-path 1.2s cubic-bezier(.16,1,.3,1),transform 1.2s cubic-bezier(.16,1,.3,1),opacity .5s}
+.js .rv.in{opacity:1;clip-path:inset(-30px);transform:none}
+.sh h2{font-size:clamp(28px,4.6vw,56px)}
+.tk span{font-size:clamp(30px,4.6vw,60px);padding:16px 34px;gap:34px;color:color-mix(in srgb,var(--ink) 22%,transparent)}
+.tick.jsm .tk{animation:none}
+.hz{padding:0}
+.hz>.wrap{position:sticky;top:64px;height:calc(100vh - 64px);display:flex;flex-direction:column;justify-content:center;overflow:hidden;max-width:none;padding:0 0 0 max(20px,calc((100vw - 1160px)/2 + 20px))}
+.hz .cards{display:flex;gap:22px;width:max-content;padding:6px 12vw 14px 0;will-change:transform}
+.hz .card{width:360px;flex:none;min-height:280px}
+.hz .rv{opacity:1;transform:none;clip-path:none}
+.hz a.card.rv:hover{transform:translateY(-5px)}
+.hzp{display:none;height:3px;background:var(--line);margin:26px 20px 0 0;border-radius:3px;overflow:hidden}
+.hz .hzp{display:block}
+.hzp i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--green));transform:scaleX(0);transform-origin:left}
+.cta-band{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap;padding-bottom:30px;margin-bottom:30px;border-bottom:1px solid rgba(255,255,255,.16)}
+.cta-band h3{color:#fff;font-size:clamp(26px,4vw,46px);max-width:14em}
+.mag{display:inline-block;background:var(--gold);color:#13233d;font-weight:700;padding:16px 30px;border-radius:999px}
+.big{font-size:clamp(60px,15vw,210px);font-weight:700;line-height:1.2;color:rgba(255,255,255,.07);white-space:nowrap;overflow:hidden;margin-top:26px;text-align:center;will-change:transform}
+@media(max-width:700px){
+ .menu{position:fixed;left:0;right:0;top:calc(64px + env(safe-area-inset-top,0px));bottom:0;max-height:none;height:auto;padding:24px 20px;justify-content:flex-start;gap:4px;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .8s cubic-bezier(.76,0,.24,1),visibility 0s .8s;counter-reset:m}
+ .menu.open{max-height:none;padding:24px 20px;clip-path:inset(0);visibility:visible;transition:clip-path .8s cubic-bezier(.76,0,.24,1)}
+ .menu a{font-size:30px;font-weight:600;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.14);display:flex;gap:16px;align-items:baseline;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .6s}
+ .menu.open a{opacity:1;transform:none;transition-delay:calc(var(--k)*.07s + .25s)}
+ .menu a:not(.cta)::before{counter-increment:m;content:"০" counter(m,bengali);font-size:15px;color:var(--gold);min-width:26px}
+ .menu a.cta{justify-content:center;font-size:20px;margin-top:20px;border:0}}
+@media(prefers-reduced-motion:reduce){.pre{display:none!important}.js .rv{opacity:1!important;clip-path:none!important;transform:none!important}.js .w>span{transform:none!important}}
+
+/* ===== ভূমি তথ্য কেন্দ্র ===== */
+.hub{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.hub-t{display:flex;gap:6px;overflow-x:auto;padding:10px;background:var(--blue-soft);scrollbar-width:none}
+.hub-t::-webkit-scrollbar{display:none}
+.hub-t button{flex:none;border:0;background:transparent;color:var(--muted);font:600 15px/1 inherit;font-family:inherit;padding:12px 16px;border-radius:12px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.hub-t button[aria-selected="true"]{background:var(--navy2);color:#fff;box-shadow:0 4px 12px rgba(15,42,74,.25)}
+.hub-p{padding:22px}
+.hub-p[hidden]{display:none}
+.hub-p h3{font-size:20px;margin-bottom:6px}
+.hub-p p.sub{margin:0 0 16px;color:var(--muted);font-size:15px}
+.hub-note{margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--green-soft);font-size:14.5px;color:var(--ink)}
+/* timeline */
+.sv-tl{display:flex;gap:0;overflow-x:auto;padding:8px 2px 14px;scrollbar-width:none}
+.sv-tl button{flex:1 0 92px;position:relative;border:0;background:none;font-family:inherit;cursor:pointer;padding:26px 6px 0;color:var(--muted);font-weight:600;font-size:15px}
+.sv-tl button::before{content:"";position:absolute;top:8px;left:0;right:0;height:3px;background:var(--line)}
+.sv-tl button::after{content:"";position:absolute;top:1px;left:50%;margin-left:-8px;width:16px;height:16px;border-radius:50%;background:var(--surface);border:3px solid var(--line);transition:all .25s}
+.sv-tl button[aria-selected="true"]{color:var(--green)}
+.sv-tl button[aria-selected="true"]::after{background:var(--green);border-color:var(--green-soft);box-shadow:0 0 0 4px var(--green-soft);transform:scale(1.15)}
+.sv-card{margin-top:6px;padding:16px;border-radius:14px;background:var(--bg);border:1px solid var(--line);animation:rise .35s ease both}
+.sv-card b{display:block;font-size:18px;margin-bottom:4px;color:var(--green)}
+.sv-card em{font-style:normal;display:inline-block;margin-bottom:6px;padding:2px 10px;border-radius:999px;background:var(--blue-soft);font-size:13.5px;font-weight:600}
+.sv-card p{margin:0;font-size:15.5px}
+/* checklist */
+.ck-w{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:start}
+.ck-ring{position:relative;width:140px;height:140px;margin:0 auto}
+.ck-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ck-ring circle{fill:none;stroke-width:12}
+.ck-ring .bg{stroke:var(--line)}
+.ck-ring .fg{stroke:var(--green);stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset .6s cubic-bezier(.3,1,.4,1)}
+.ck-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:30px}
+.ck-ring small{position:absolute;left:0;right:0;bottom:30px;text-align:center;color:var(--muted);font-size:12.5px}
+.ck-l{display:grid;gap:8px}
+.ck-l label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:var(--bg);transition:border-color .2s,background .2s}
+.ck-l input{margin-top:5px;width:19px;height:19px;accent-color:var(--green);flex:none}
+.ck-l label:has(input:checked){border-color:var(--green);background:var(--green-soft)}
+.ck-l label:has(input:checked) span{text-decoration:line-through;text-decoration-color:rgba(13,122,78,.5);color:var(--muted)}
+.ck-l span{font-size:15.5px;line-height:1.5}
+.ck-ok{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--green);color:#fff;font-weight:600}
+.ck-ok.on{display:block;animation:rise .4s ease both}
+.ck-rs{margin-top:10px;background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer;padding:4px 0}
+/* services */
+.sv-gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.sv-it{display:flex;gap:12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.sv-it i{flex:none;width:40px;height:40px;border-radius:11px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-style:normal;font-size:20px}
+.sv-it b{display:block;font-size:16px}.sv-it span{font-size:14.5px;color:var(--muted);line-height:1.5}
+.hub-btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:12px 20px;border-radius:12px;background:var(--green);color:#fff;font-weight:700;transition:transform .2s,filter .2s}
+.hub-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.hub-hl{margin-left:12px;font-weight:700;color:var(--ink)}
+a.sv-it{position:relative;align-items:center;color:inherit;transition:transform .2s,border-color .2s,box-shadow .2s}
+a.sv-it:hover{transform:translateY(-2px);border-color:var(--green);box-shadow:var(--shadow)}
+a.sv-it u{margin-left:auto;text-decoration:none;color:var(--green);font-weight:700;font-size:18px}
+.sv-bd{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--gold);color:#1a1200;font-size:11.5px;font-weight:700;vertical-align:middle}
+/* facts + converter */
+.fx{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fx-c{position:relative;min-height:200px;padding:22px;border-radius:16px;color:#fff;background:linear-gradient(135deg,var(--green),#0a5c3a);overflow:hidden}
+.fx-c::after{content:"";position:absolute;right:-30px;bottom:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.1)}
+.fx-c small{opacity:.85;font-weight:600}.fx-c p{margin:8px 0 0;font-size:19px;line-height:1.55;font-weight:600;animation:rise .4s ease both}
+.fx-c button{position:absolute;left:22px;bottom:18px;z-index:1;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:7px 14px;font:600 14px/1 inherit;font-family:inherit;cursor:pointer}
+.cv{padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.cv h4{margin:0 0 10px;font-size:16.5px}
+.cv .rw{display:flex;gap:8px}
+.cv input,.cv select{min-width:0;font:inherit;font-family:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.cv input{flex:1}
+.cv ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;font-size:15px}
+.cv li{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border-radius:8px;background:var(--surface)}
+.cv li b{color:var(--green)}
+.fx>*,.ck-w>*{min-width:0}.cv .rw select{flex:none;max-width:42%}.hub,.hub-p{max-width:100%}
+@media (max-width:720px){.ck-w,.fx{grid-template-columns:1fr}.hub-p{padding:16px}.fx{grid-template-columns:minmax(0,1fr)}.ck-w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="pre" id="pre" aria-hidden="true"><div class="pbg"></div><div class="pfl"><i style="left:44%;top:70%;animation-delay:-0.9s;animation-duration:7.6s"></i><i style="left:12%;top:62%;animation-delay:-3.2s;animation-duration:6.5s"></i><i style="left:10%;top:68%;animation-delay:-3.0s;animation-duration:5.1s"></i><i style="left:58%;top:36%;animation-delay:-0.4s;animation-duration:5.4s"></i><i style="left:57%;top:13%;animation-delay:-5.0s;animation-duration:5.5s"></i><i style="left:31%;top:50%;animation-delay:-3.8s;animation-duration:8.8s"></i><i style="left:76%;top:47%;animation-delay:-2.4s;animation-duration:8.9s"></i><i style="left:8%;top:45%;animation-delay:-5.2s;animation-duration:6.2s"></i><i style="left:21%;top:44%;animation-delay:-0.7s;animation-duration:6.2s"></i><i style="left:90%;top:21%;animation-delay:-0.6s;animation-duration:7.3s"></i><i style="left:27%;top:33%;animation-delay:-0.6s;animation-duration:7.8s"></i><i style="left:75%;top:13%;animation-delay:-3.7s;animation-duration:7.0s"></i><i style="left:71%;top:37%;animation-delay:-4.7s;animation-duration:6.9s"></i><i style="left:61%;top:33%;animation-delay:-1.8s;animation-duration:8.2s"></i><i style="left:92%;top:59%;animation-delay:-1.5s;animation-duration:7.3s"></i><i style="left:70%;top:41%;animation-delay:-5.3s;animation-duration:7.9s"></i></div><svg class="pg" viewBox="0 0 1200 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="gb" d="M153.9 140 Q156.9 90.6 161.3 57.6 Q160.5 90.6 159.9 140 Z" fill="#6bb340" style="animation-delay:-3.8s;animation-duration:4.2s"/><path class="gb" d="M453.1 140 Q453.0 109.7 452.8 89.5 Q458.1 109.7 461.7 140 Z" fill="#6bb340" style="animation-delay:-2.2s;animation-duration:4.9s"/><path class="gb" d="M-7.4 140 Q-4.9 102.6 -1.2 77.7 Q-1.4 102.6 -1.5 140 Z" fill="#7cc24a" style="animation-delay:-4.5s;animation-duration:3.1s"/><path class="gb" d="M21.0 140 Q25.9 99.8 33.3 72.9 Q29.8 99.8 27.5 140 Z" fill="#7cc24a" style="animation-delay:-4.8s;animation-duration:4.8s"/><path class="gb" d="M633.7 140 Q638.6 93.1 646.0 61.8 Q642.9 93.1 640.9 140 Z" fill="#6bb340" style="animation-delay:-1.2s;animation-duration:3.5s"/><path class="gb" d="M550.7 140 Q545.3 107.3 537.3 85.5 Q550.4 107.3 559.1 140 Z" fill="#8fd05a" style="animation-delay:-4.6s;animation-duration:3.3s"/><path class="gb" d="M757.8 140 Q755.5 94.3 752.1 63.8 Q760.3 94.3 765.8 140 Z" fill="#8fd05a" style="animation-delay:-4.9s;animation-duration:4.3s"/><path class="gb" d="M1170.0 140 Q1174.6 100.8 1181.5 74.6 Q1178.0 100.8 1175.8 140 Z" fill="#6bb340" style="animation-delay:-2.9s;animation-duration:5.2s"/><path class="gb" d="M1022.4 140 Q1023.4 100.8 1024.9 74.7 Q1026.5 100.8 1027.5 140 Z" fill="#7cc24a" style="animation-delay:-3.7s;animation-duration:4.0s"/><path class="gb" d="M801.0 140 Q805.3 105.0 811.7 81.6 Q810.1 105.0 809.1 140 Z" fill="#8fd05a" style="animation-delay:-1.9s;animation-duration:4.1s"/><path class="gb" d="M610.3 140 Q610.5 92.6 610.9 61.1 Q614.5 92.6 616.9 140 Z" fill="#6bb340" style="animation-delay:-3.7s;animation-duration:4.2s"/><path class="gb" d="M366.4 140 Q367.7 90.6 369.6 57.6 Q372.1 90.6 373.7 140 Z" fill="#8fd05a" style="animation-delay:-0.9s;animation-duration:4.3s"/><path class="gb" d="M1188.1 140 Q1188.5 92.9 1189.2 61.5 Q1193.6 92.9 1196.5 140 Z" fill="#7cc24a" style="animation-delay:-2.0s;animation-duration:3.9s"/><path class="gb" d="M1023.9 140 Q1028.5 105.4 1035.4 82.3 Q1033.1 105.4 1031.5 140 Z" fill="#8fd05a" style="animation-delay:-4.8s;animation-duration:3.0s"/><path class="gb" d="M946.1 140 Q950.4 91.4 956.9 59.0 Q955.2 91.4 954.1 140 Z" fill="#7cc24a" style="animation-delay:-2.6s;animation-duration:4.4s"/><path class="gb" d="M509.8 140 Q513.9 114.3 520.2 97.2 Q518.3 114.3 517.1 140 Z" fill="#7cc24a" style="animation-delay:-4.7s;animation-duration:4.0s"/><path class="gb" d="M982.3 140 Q976.7 103.6 968.3 79.3 Q981.0 103.6 989.5 140 Z" fill="#8fd05a" style="animation-delay:-1.7s;animation-duration:4.5s"/><path class="gb" d="M971.6 140 Q972.2 96.9 973.0 68.2 Q975.6 96.9 977.3 140 Z" fill="#7cc24a" style="animation-delay:-4.0s;animation-duration:5.0s"/><path class="gb" d="M986.1 140 Q989.9 108.3 995.7 87.2 Q994.5 108.3 993.8 140 Z" fill="#7cc24a" style="animation-delay:-4.3s;animation-duration:4.1s"/><path class="gb" d="M910.1 140 Q907.5 107.6 903.6 85.9 Q912.4 107.6 918.3 140 Z" fill="#7cc24a" style="animation-delay:-1.7s;animation-duration:3.2s"/><path class="gb" d="M184.7 140 Q181.0 100.2 175.4 73.6 Q184.6 100.2 190.8 140 Z" fill="#8fd05a" style="animation-delay:-1.5s;animation-duration:4.8s"/><path class="gb" d="M595.7 140 Q593.6 112.6 590.4 94.3 Q597.4 112.6 602.1 140 Z" fill="#7cc24a" style="animation-delay:-1.3s;animation-duration:3.6s"/><path class="gb" d="M880.8 140 Q886.0 86.7 893.8 51.2 Q890.1 86.7 887.5 140 Z" fill="#7cc24a" style="animation-delay:-1.1s;animation-duration:4.0s"/><path class="gb" d="M33.1 140 Q32.5 87.2 31.6 52.0 Q36.7 87.2 40.1 140 Z" fill="#6bb340" style="animation-delay:-2.7s;animation-duration:3.6s"/><path class="gb" d="M1180.2 140 Q1180.4 92.1 1180.7 60.1 Q1183.9 92.1 1186.1 140 Z" fill="#8fd05a" style="animation-delay:-0.2s;animation-duration:4.7s"/><path class="gb" d="M970.1 140 Q969.3 96.2 968.0 67.0 Q974.0 96.2 978.0 140 Z" fill="#7cc24a" style="animation-delay:-4.8s;animation-duration:5.2s"/><path class="gb" d="M363.8 140 Q361.7 90.2 358.5 57.1 Q366.9 90.2 372.6 140 Z" fill="#8fd05a" style="animation-delay:-0.8s;animation-duration:4.4s"/><path class="gb" d="M149.1 140 Q153.0 99.2 158.9 72.0 Q157.4 99.2 156.5 140 Z" fill="#7cc24a" style="animation-delay:-4.8s;animation-duration:4.4s"/><path class="gb" d="M199.3 140 Q204.6 90.0 212.6 56.6 Q209.3 90.0 207.1 140 Z" fill="#8fd05a" style="animation-delay:-0.2s;animation-duration:3.5s"/><path class="gb" d="M110.8 140 Q115.2 98.8 121.9 71.3 Q119.7 98.8 118.2 140 Z" fill="#6bb340" style="animation-delay:-0.5s;animation-duration:4.7s"/><path class="gb" d="M351.2 140 Q349.2 101.0 346.3 75.0 Q354.3 101.0 359.7 140 Z" fill="#6bb340" style="animation-delay:-0.1s;animation-duration:3.5s"/><path class="gb" d="M389.8 140 Q393.0 86.4 397.7 50.6 Q396.8 86.4 396.2 140 Z" fill="#7cc24a" style="animation-delay:-1.3s;animation-duration:3.2s"/><path class="gb" d="M452.7 140 Q457.3 99.6 464.3 72.6 Q462.4 99.6 461.1 140 Z" fill="#8fd05a" style="animation-delay:-2.4s;animation-duration:5.5s"/><path class="gb" d="M276.3 140 Q271.6 94.2 264.7 63.7 Q275.1 94.2 282.0 140 Z" fill="#8fd05a" style="animation-delay:-1.1s;animation-duration:4.9s"/><path class="gb" d="M722.3 140 Q720.8 90.8 718.6 57.9 Q724.6 90.8 728.7 140 Z" fill="#6bb340" style="animation-delay:-1.2s;animation-duration:5.4s"/><path class="gb" d="M941.0 140 Q940.9 94.5 940.7 64.2 Q945.3 94.5 948.3 140 Z" fill="#7cc24a" style="animation-delay:-1.6s;animation-duration:4.0s"/><path class="gb" d="M453.9 140 Q450.0 86.3 444.0 50.4 Q453.3 86.3 459.4 140 Z" fill="#7cc24a" style="animation-delay:-3.1s;animation-duration:5.0s"/><path class="gb" d="M451.2 140 Q448.1 98.9 443.5 71.5 Q451.3 98.9 456.5 140 Z" fill="#6bb340" style="animation-delay:-1.8s;animation-duration:3.7s"/><path class="gb" d="M641.8 140 Q646.2 112.6 652.9 94.3 Q649.5 112.6 647.2 140 Z" fill="#7cc24a" style="animation-delay:-4.1s;animation-duration:3.0s"/><path class="gb" d="M807.9 140 Q803.6 113.2 797.1 95.4 Q808.7 113.2 816.4 140 Z" fill="#7cc24a" style="animation-delay:-0.9s;animation-duration:5.0s"/><path class="gb" d="M705.9 140 Q705.4 111.1 704.5 91.9 Q710.0 111.1 713.6 140 Z" fill="#7cc24a" style="animation-delay:-3.7s;animation-duration:3.3s"/><path class="gb" d="M1101.1 140 Q1106.4 104.7 1114.3 81.1 Q1111.5 104.7 1109.7 140 Z" fill="#6bb340" style="animation-delay:-2.8s;animation-duration:4.8s"/><path class="gb" d="M373.6 140 Q371.6 109.8 368.5 89.6 Q374.6 109.8 378.7 140 Z" fill="#6bb340" style="animation-delay:-3.6s;animation-duration:3.8s"/><path class="gb" d="M467.3 140 Q462.4 104.0 455.1 80.1 Q466.2 104.0 473.6 140 Z" fill="#8fd05a" style="animation-delay:-4.8s;animation-duration:3.3s"/><path class="gb" d="M252.5 140 Q257.9 97.5 265.9 69.1 Q262.2 97.5 259.7 140 Z" fill="#8fd05a" style="animation-delay:-2.3s;animation-duration:3.9s"/><path class="gb" d="M213.5 140 Q210.1 109.8 205.1 89.6 Q214.0 109.8 219.9 140 Z" fill="#6bb340" style="animation-delay:-0.4s;animation-duration:4.9s"/><path class="gb" d="M100.4 140 Q98.6 98.8 95.9 71.3 Q102.1 98.8 106.3 140 Z" fill="#6bb340" style="animation-delay:-0.2s;animation-duration:3.5s"/><path class="gb" d="M957.1 140 Q961.8 98.6 968.9 71.0 Q965.4 98.6 963.1 140 Z" fill="#7cc24a" style="animation-delay:-2.7s;animation-duration:4.4s"/><path class="gb" d="M717.1 140 Q711.7 108.6 703.7 87.7 Q715.3 108.6 723.1 140 Z" fill="#7cc24a" style="animation-delay:-1.3s;animation-duration:5.2s"/><path class="gb" d="M879.6 140 Q874.1 115.4 865.9 98.9 Q878.9 115.4 887.6 140 Z" fill="#6bb340" style="animation-delay:-2.5s;animation-duration:5.2s"/><path class="gb" d="M178.1 140 Q181.4 101.0 186.4 74.9 Q184.6 101.0 183.4 140 Z" fill="#8fd05a" style="animation-delay:-0.9s;animation-duration:4.9s"/><path class="gb" d="M1191.6 140 Q1189.6 91.4 1186.6 58.9 Q1192.8 91.4 1197.0 140 Z" fill="#8fd05a" style="animation-delay:-4.2s;animation-duration:4.5s"/><path class="gb" d="M144.1 140 Q144.6 109.8 145.4 89.7 Q149.3 109.8 152.0 140 Z" fill="#6bb340" style="animation-delay:-4.1s;animation-duration:4.6s"/><path class="gb" d="M810.1 140 Q815.1 99.4 822.5 72.4 Q820.4 99.4 819.0 140 Z" fill="#7cc24a" style="animation-delay:-0.9s;animation-duration:4.1s"/><path class="gb" d="M182.6 140 Q184.5 94.6 187.3 64.3 Q188.1 94.6 188.6 140 Z" fill="#7cc24a" style="animation-delay:-3.4s;animation-duration:4.1s"/><path class="gb" d="M514.8 140 Q514.1 108.5 513.1 87.5 Q518.4 108.5 522.0 140 Z" fill="#7cc24a" style="animation-delay:-2.0s;animation-duration:3.8s"/><path class="gb" d="M304.7 140 Q306.3 115.3 308.8 98.8 Q310.3 115.3 311.4 140 Z" fill="#8fd05a" style="animation-delay:-0.1s;animation-duration:4.7s"/><path class="gb" d="M697.7 140 Q693.7 98.2 687.6 70.3 Q699.0 98.2 706.6 140 Z" fill="#6bb340" style="animation-delay:-2.0s;animation-duration:4.0s"/><path class="gb" d="M737.2 140 Q731.7 109.0 723.4 88.3 Q736.0 109.0 744.3 140 Z" fill="#8fd05a" style="animation-delay:-4.5s;animation-duration:5.3s"/><path class="gb" d="M1124.7 140 Q1121.6 96.8 1117.0 68.0 Q1125.4 96.8 1131.0 140 Z" fill="#8fd05a" style="animation-delay:-2.4s;animation-duration:3.6s"/><path class="gb" d="M492.9 140 Q497.5 99.2 504.3 72.0 Q502.7 99.2 501.6 140 Z" fill="#6bb340" style="animation-delay:-4.9s;animation-duration:3.5s"/><path class="gb" d="M1114.4 140 Q1116.0 93.1 1118.5 61.8 Q1119.9 93.1 1120.9 140 Z" fill="#8fd05a" style="animation-delay:-3.8s;animation-duration:5.2s"/><path class="gb" d="M370.4 140 Q374.3 95.2 380.2 65.4 Q378.2 95.2 376.9 140 Z" fill="#8fd05a" style="animation-delay:-3.5s;animation-duration:4.2s"/><path class="gb" d="M93.7 140 Q94.9 112.3 96.7 93.8 Q99.1 112.3 100.8 140 Z" fill="#6bb340" style="animation-delay:-0.9s;animation-duration:3.6s"/><path class="gb" d="M255.5 140 Q258.4 98.9 262.7 71.5 Q261.5 98.9 260.7 140 Z" fill="#8fd05a" style="animation-delay:-2.0s;animation-duration:4.6s"/><path class="gb" d="M458.5 140 Q459.0 90.6 459.7 57.7 Q464.4 90.6 467.5 140 Z" fill="#8fd05a" style="animation-delay:-4.9s;animation-duration:5.0s"/><path class="gb" d="M756.7 140 Q761.3 108.0 768.3 86.6 Q766.6 108.0 765.5 140 Z" fill="#7cc24a" style="animation-delay:-4.8s;animation-duration:4.5s"/><path class="gb" d="M1169.5 140 Q1164.8 95.4 1157.8 65.7 Q1169.9 95.4 1177.9 140 Z" fill="#7cc24a" style="animation-delay:-4.9s;animation-duration:4.0s"/><path class="gb" d="M969.3 140 Q965.5 103.0 959.9 78.4 Q969.3 103.0 975.6 140 Z" fill="#7cc24a" style="animation-delay:-3.1s;animation-duration:4.2s"/><path class="gb" d="M248.7 140 Q249.1 103.1 249.7 78.4 Q254.3 103.1 257.3 140 Z" fill="#8fd05a" style="animation-delay:-1.5s;animation-duration:3.6s"/><path class="gb" d="M904.5 140 Q901.0 115.9 895.8 99.8 Q905.1 115.9 911.3 140 Z" fill="#7cc24a" style="animation-delay:-0.2s;animation-duration:5.4s"/><path class="gb" d="M285.5 140 Q281.8 108.2 276.3 87.0 Q285.2 108.2 291.1 140 Z" fill="#7cc24a" style="animation-delay:-1.4s;animation-duration:4.5s"/><path class="gb" d="M296.1 140 Q299.4 95.5 304.3 65.8 Q304.3 95.5 304.3 140 Z" fill="#7cc24a" style="animation-delay:-2.7s;animation-duration:4.2s"/><path class="gb" d="M1034.0 140 Q1034.8 92.9 1036.0 61.5 Q1038.7 92.9 1040.5 140 Z" fill="#6bb340" style="animation-delay:-4.1s;animation-duration:5.3s"/><path class="gb" d="M19.5 140 Q14.0 98.9 5.9 71.5 Q17.8 98.9 25.7 140 Z" fill="#8fd05a" style="animation-delay:-3.8s;animation-duration:5.4s"/><path class="gb" d="M156.6 140 Q157.4 101.0 158.6 75.0 Q161.2 101.0 162.8 140 Z" fill="#8fd05a" style="animation-delay:-3.4s;animation-duration:4.9s"/><path class="gb" d="M384.9 140 Q387.3 112.3 391.0 93.8 Q391.2 112.3 391.3 140 Z" fill="#8fd05a" style="animation-delay:-2.0s;animation-duration:5.0s"/><path class="gb" d="M823.8 140 Q825.5 101.2 827.9 75.4 Q829.4 101.2 830.3 140 Z" fill="#7cc24a" style="animation-delay:-2.8s;animation-duration:5.5s"/><path class="gb" d="M765.4 140 Q768.1 94.3 772.1 63.9 Q772.8 94.3 773.3 140 Z" fill="#7cc24a" style="animation-delay:-4.9s;animation-duration:4.2s"/><path class="gb" d="M1008.2 140 Q1010.9 103.7 1015.0 79.6 Q1016.3 103.7 1017.2 140 Z" fill="#6bb340" style="animation-delay:-3.5s;animation-duration:4.1s"/><path class="gb" d="M806.0 140 Q806.3 110.1 806.7 90.1 Q810.9 110.1 813.7 140 Z" fill="#8fd05a" style="animation-delay:-2.1s;animation-duration:4.0s"/><path class="gb" d="M1040.7 140 Q1043.3 98.5 1047.2 70.8 Q1048.5 98.5 1049.3 140 Z" fill="#8fd05a" style="animation-delay:-0.3s;animation-duration:5.5s"/><path class="gb" d="M292.1 140 Q289.8 87.0 286.2 51.6 Q292.8 87.0 297.2 140 Z" fill="#8fd05a" style="animation-delay:-3.1s;animation-duration:4.6s"/><path class="gb" d="M1133.3 140 Q1137.2 92.5 1143.0 60.9 Q1142.0 92.5 1141.4 140 Z" fill="#8fd05a" style="animation-delay:-0.1s;animation-duration:5.3s"/><path class="gb" d="M963.9 140 Q966.0 103.7 969.1 79.4 Q969.7 103.7 970.1 140 Z" fill="#6bb340" style="animation-delay:-4.2s;animation-duration:4.2s"/><path class="gb" d="M559.9 140 Q560.0 114.6 560.2 97.7 Q564.8 114.6 567.9 140 Z" fill="#6bb340" style="animation-delay:-0.3s;animation-duration:3.2s"/><path class="gb" d="M529.8 140 Q532.2 111.1 535.7 91.8 Q535.5 111.1 535.4 140 Z" fill="#7cc24a" style="animation-delay:-2.0s;animation-duration:4.7s"/><path class="gb" d="M728.1 140 Q724.8 109.7 719.9 89.6 Q730.0 109.7 736.6 140 Z" fill="#6bb340" style="animation-delay:-0.3s;animation-duration:4.7s"/><path class="gb" d="M1100.6 140 Q1100.2 96.2 1099.7 67.1 Q1104.6 96.2 1107.8 140 Z" fill="#7cc24a" style="animation-delay:-0.8s;animation-duration:4.6s"/><path class="gb" d="M860.4 140 Q857.8 91.5 854.0 59.2 Q862.3 91.5 867.8 140 Z" fill="#7cc24a" style="animation-delay:-2.0s;animation-duration:4.0s"/><path class="gb" d="M580.0 140 Q581.2 108.2 583.1 87.0 Q586.0 108.2 587.9 140 Z" fill="#6bb340" style="animation-delay:-4.8s;animation-duration:4.8s"/><path class="gb" d="M1019.4 140 Q1023.9 115.1 1030.6 98.5 Q1028.4 115.1 1026.9 140 Z" fill="#6bb340" style="animation-delay:-4.6s;animation-duration:5.3s"/><path class="gb" d="M293.1 140 Q288.3 107.9 281.1 86.5 Q293.1 107.9 301.0 140 Z" fill="#8fd05a" style="animation-delay:-2.2s;animation-duration:5.3s"/><path class="gb" d="M878.5 140 Q875.8 97.8 871.8 69.7 Q880.1 97.8 885.6 140 Z" fill="#7cc24a" style="animation-delay:-3.9s;animation-duration:5.2s"/><path class="gb" d="M527.6 140 Q526.5 106.7 524.8 84.5 Q529.8 106.7 533.1 140 Z" fill="#7cc24a" style="animation-delay:-3.6s;animation-duration:3.8s"/><path class="gb" d="M119.8 140 Q119.7 104.1 119.6 80.1 Q123.0 104.1 125.2 140 Z" fill="#7cc24a" style="animation-delay:-0.2s;animation-duration:5.0s"/><path class="gb" d="M18.4 140 Q20.5 93.4 23.5 62.4 Q24.6 93.4 25.4 140 Z" fill="#8fd05a" style="animation-delay:-4.1s;animation-duration:5.4s"/><path class="gb" d="M738.1 140 Q741.9 105.7 747.6 82.9 Q745.2 105.7 743.6 140 Z" fill="#8fd05a" style="animation-delay:-0.9s;animation-duration:3.6s"/><path class="gb" d="M274.5 140 Q277.3 102.5 281.5 77.5 Q282.6 102.5 283.4 140 Z" fill="#7cc24a" style="animation-delay:-4.1s;animation-duration:4.2s"/><path class="gb" d="M697.5 140 Q699.9 109.6 703.5 89.4 Q703.7 109.6 703.8 140 Z" fill="#8fd05a" style="animation-delay:-0.6s;animation-duration:3.5s"/><path class="gb" d="M86.2 140 Q80.7 115.5 72.3 99.2 Q84.8 115.5 93.1 140 Z" fill="#6bb340" style="animation-delay:-4.2s;animation-duration:3.7s"/><path class="gb" d="M229.0 140 Q232.6 111.2 238.1 92.0 Q237.2 111.2 236.6 140 Z" fill="#7cc24a" style="animation-delay:-0.1s;animation-duration:3.4s"/><path class="gb" d="M801.1 140 Q799.8 114.3 797.7 97.1 Q803.1 114.3 806.6 140 Z" fill="#6bb340" style="animation-delay:-3.3s;animation-duration:3.8s"/><path class="gb" d="M7.6 140 Q7.9 99.9 8.3 73.2 Q11.2 99.9 13.1 140 Z" fill="#6bb340" style="animation-delay:-3.9s;animation-duration:4.1s"/><path class="gb" d="M221.9 140 Q217.8 101.0 211.5 75.0 Q221.4 101.0 228.0 140 Z" fill="#7cc24a" style="animation-delay:-3.3s;animation-duration:4.0s"/><path class="gb" d="M759.9 140 Q761.5 86.9 763.9 51.5 Q765.1 86.9 765.9 140 Z" fill="#7cc24a" style="animation-delay:-2.9s;animation-duration:5.0s"/><path class="gb" d="M203.8 140 Q206.0 103.1 209.3 78.6 Q210.6 103.1 211.4 140 Z" fill="#7cc24a" style="animation-delay:-4.5s;animation-duration:4.4s"/><path class="gb" d="M646.5 140 Q646.9 94.7 647.5 64.4 Q652.1 94.7 655.2 140 Z" fill="#7cc24a" style="animation-delay:-3.6s;animation-duration:4.9s"/><path class="gb" d="M869.8 140 Q867.0 93.4 862.8 62.4 Q872.4 93.4 878.7 140 Z" fill="#7cc24a" style="animation-delay:-0.3s;animation-duration:3.5s"/><path class="gb" d="M512.3 140 Q513.8 114.7 516.1 97.8 Q519.0 114.7 520.9 140 Z" fill="#8fd05a" style="animation-delay:-2.3s;animation-duration:3.9s"/><path class="gb" d="M1191.3 140 Q1191.7 114.8 1192.2 98.0 Q1195.7 114.8 1198.1 140 Z" fill="#7cc24a" style="animation-delay:-4.5s;animation-duration:4.9s"/><path class="gb" d="M1086.5 140 Q1089.2 102.6 1093.1 77.7 Q1092.8 102.6 1092.6 140 Z" fill="#6bb340" style="animation-delay:-4.0s;animation-duration:3.2s"/><path class="gb" d="M31.7 140 Q34.3 104.5 38.2 80.8 Q38.1 104.5 38.0 140 Z" fill="#7cc24a" style="animation-delay:-1.3s;animation-duration:4.0s"/><path class="gb" d="M132.9 140 Q128.4 95.7 121.5 66.1 Q133.4 95.7 141.3 140 Z" fill="#8fd05a" style="animation-delay:-2.8s;animation-duration:3.8s"/><path class="gb" d="M403.2 140 Q408.3 92.5 416.0 60.8 Q412.7 92.5 410.5 140 Z" fill="#7cc24a" style="animation-delay:-0.6s;animation-duration:5.0s"/><path class="gb" d="M629.0 140 Q632.9 99.2 638.6 72.1 Q637.2 99.2 636.3 140 Z" fill="#8fd05a" style="animation-delay:-2.7s;animation-duration:5.2s"/><path class="gb" d="M1004.6 140 Q1000.8 107.3 995.0 85.4 Q1004.6 107.3 1011.1 140 Z" fill="#8fd05a" style="animation-delay:-1.6s;animation-duration:4.0s"/><path class="gb" d="M144.2 140 Q142.0 114.1 138.6 96.8 Q146.9 114.1 152.4 140 Z" fill="#8fd05a" style="animation-delay:-1.6s;animation-duration:3.7s"/><path class="gb" d="M420.2 140 Q423.0 106.2 427.2 83.7 Q427.2 106.2 427.2 140 Z" fill="#8fd05a" style="animation-delay:-0.6s;animation-duration:3.8s"/><path class="gb" d="M876.7 140 Q877.5 92.5 878.7 60.8 Q881.6 92.5 883.5 140 Z" fill="#6bb340" style="animation-delay:-2.4s;animation-duration:5.3s"/><path class="gb" d="M1121.7 140 Q1125.2 86.9 1130.5 51.5 Q1130.5 86.9 1130.4 140 Z" fill="#8fd05a" style="animation-delay:-4.0s;animation-duration:3.3s"/><path class="gb" d="M628.9 140 Q634.4 98.7 642.7 71.2 Q639.3 98.7 637.0 140 Z" fill="#8fd05a" style="animation-delay:-2.9s;animation-duration:3.8s"/><path class="gb" d="M1198.5 140 Q1197.0 92.1 1194.9 60.2 Q1200.8 92.1 1204.7 140 Z" fill="#8fd05a" style="animation-delay:-4.9s;animation-duration:4.3s"/><path class="gb" d="M194.7 140 Q196.8 111.5 199.9 92.6 Q201.1 111.5 202.0 140 Z" fill="#7cc24a" style="animation-delay:-0.9s;animation-duration:4.0s"/><path class="gb" d="M878.1 140 Q873.6 114.5 866.9 97.5 Q877.9 114.5 885.3 140 Z" fill="#6bb340" style="animation-delay:-3.6s;animation-duration:3.5s"/><path class="gb" d="M71.5 140 Q73.1 98.9 75.4 71.4 Q78.1 98.9 79.9 140 Z" fill="#7cc24a" style="animation-delay:-3.2s;animation-duration:3.4s"/><path class="gb" d="M1041.4 140 Q1039.9 115.3 1037.7 98.9 Q1045.0 115.3 1049.8 140 Z" fill="#8fd05a" style="animation-delay:-4.0s;animation-duration:3.5s"/><path class="gb" d="M234.5 140 Q239.0 101.2 245.7 75.3 Q242.5 101.2 240.4 140 Z" fill="#6bb340" style="animation-delay:-3.4s;animation-duration:4.4s"/><path class="gb" d="M1142.6 140 Q1145.1 92.1 1148.9 60.1 Q1150.1 92.1 1150.9 140 Z" fill="#6bb340" style="animation-delay:-2.0s;animation-duration:3.0s"/><path class="gb" d="M639.0 140 Q643.2 104.6 649.5 81.0 Q646.4 104.6 644.3 140 Z" fill="#8fd05a" style="animation-delay:-4.4s;animation-duration:5.0s"/><path class="gb" d="M703.2 140 Q707.1 114.8 713.0 98.0 Q711.2 114.8 710.0 140 Z" fill="#7cc24a" style="animation-delay:-4.8s;animation-duration:4.7s"/><path class="gb" d="M773.3 140 Q776.9 99.8 782.3 73.0 Q781.1 99.8 780.3 140 Z" fill="#8fd05a" style="animation-delay:-1.6s;animation-duration:4.9s"/><path class="gb" d="M777.0 140 Q774.6 86.2 770.9 50.3 Q778.6 86.2 783.6 140 Z" fill="#8fd05a" style="animation-delay:-2.0s;animation-duration:4.6s"/><path class="gb" d="M365.5 140 Q365.6 106.9 365.7 84.9 Q370.0 106.9 372.8 140 Z" fill="#8fd05a" style="animation-delay:-3.9s;animation-duration:5.4s"/><path class="gb" d="M298.3 140 Q297.5 115.7 296.2 99.5 Q302.0 115.7 305.9 140 Z" fill="#7cc24a" style="animation-delay:-1.8s;animation-duration:4.0s"/><path class="gb" d="M1132.6 140 Q1134.5 89.1 1137.4 55.2 Q1139.7 89.1 1141.2 140 Z" fill="#7cc24a" style="animation-delay:-4.2s;animation-duration:4.0s"/><path class="gb" d="M556.5 140 Q555.1 92.1 552.9 60.2 Q559.9 92.1 564.5 140 Z" fill="#6bb340" style="animation-delay:-3.8s;animation-duration:4.0s"/><path class="gb" d="M970.3 140 Q966.3 101.5 960.4 75.8 Q969.7 101.5 975.9 140 Z" fill="#7cc24a" style="animation-delay:-4.1s;animation-duration:3.9s"/><path class="gb" d="M145.1 140 Q150.1 92.4 157.7 60.7 Q154.1 92.4 151.8 140 Z" fill="#8fd05a" style="animation-delay:-1.4s;animation-duration:4.1s"/><path class="gb" d="M323.9 140 Q328.5 105.9 335.5 83.2 Q332.1 105.9 329.8 140 Z" fill="#6bb340" style="animation-delay:-4.7s;animation-duration:4.0s"/><path class="gb" d="M508.6 140 Q505.3 114.1 500.4 96.8 Q508.7 114.1 514.2 140 Z" fill="#8fd05a" style="animation-delay:-0.1s;animation-duration:3.6s"/><path class="gb" d="M575.3 140 Q574.2 87.4 572.5 52.4 Q578.9 87.4 583.2 140 Z" fill="#7cc24a" style="animation-delay:-0.4s;animation-duration:4.5s"/><path class="gb" d="M1204.9 140 Q1205.3 99.5 1205.9 72.5 Q1209.1 99.5 1211.3 140 Z" fill="#8fd05a" style="animation-delay:-4.8s;animation-duration:3.3s"/><path class="gb" d="M664.5 140 Q666.4 103.4 669.3 79.0 Q669.7 103.4 670.0 140 Z" fill="#6bb340" style="animation-delay:-3.4s;animation-duration:3.4s"/><path class="gb" d="M972.2 140 Q967.1 94.9 959.5 64.8 Q970.6 94.9 978.1 140 Z" fill="#8fd05a" style="animation-delay:-0.4s;animation-duration:4.0s"/><path class="gb" d="M805.8 140 Q805.9 107.2 806.0 85.3 Q811.1 107.2 814.4 140 Z" fill="#7cc24a" style="animation-delay:-3.0s;animation-duration:4.2s"/><path class="gb" d="M171.9 140 Q174.2 97.6 177.6 69.3 Q177.6 97.6 177.6 140 Z" fill="#6bb340" style="animation-delay:-2.1s;animation-duration:5.2s"/><path class="gb" d="M1200.3 140 Q1200.2 107.3 1200.1 85.6 Q1205.4 107.3 1208.9 140 Z" fill="#8fd05a" style="animation-delay:-4.6s;animation-duration:5.0s"/><path class="gb" d="M750.7 140 Q746.3 90.2 739.6 56.9 Q751.1 90.2 758.7 140 Z" fill="#8fd05a" style="animation-delay:-3.3s;animation-duration:5.3s"/><path class="gb" d="M1171.8 140 Q1172.3 108.0 1172.9 86.6 Q1176.3 108.0 1178.6 140 Z" fill="#7cc24a" style="animation-delay:-1.1s;animation-duration:3.7s"/><path class="gb" d="M1156.4 140 Q1151.4 67.2 1144.0 18.7 Q1154.6 67.2 1161.7 140 Z" fill="#247a32" style="animation-delay:-3.7s;animation-duration:4.7s"/><path class="gb" d="M365.9 140 Q367.1 81.6 368.9 42.6 Q371.5 81.6 373.2 140 Z" fill="#247a32" style="animation-delay:-5.0s;animation-duration:4.6s"/><path class="gb" d="M970.5 140 Q970.6 70.9 970.8 24.8 Q974.5 70.9 977.0 140 Z" fill="#1c6a2c" style="animation-delay:-2.5s;animation-duration:5.3s"/><path class="gb" d="M1052.7 140 Q1057.5 91.7 1064.8 59.5 Q1062.7 91.7 1061.3 140 Z" fill="#1c6a2c" style="animation-delay:-4.5s;animation-duration:4.3s"/><path class="gb" d="M673.8 140 Q668.5 97.1 660.5 68.5 Q672.2 97.1 680.1 140 Z" fill="#247a32" style="animation-delay:-2.6s;animation-duration:3.9s"/><path class="gb" d="M616.8 140 Q622.3 83.5 630.7 45.8 Q626.4 83.5 623.6 140 Z" fill="#1c6a2c" style="animation-delay:-3.7s;animation-duration:5.3s"/><path class="gb" d="M920.7 140 Q919.1 73.8 916.6 29.7 Q924.4 73.8 929.6 140 Z" fill="#1c6a2c" style="animation-delay:-0.8s;animation-duration:4.9s"/><path class="gb" d="M862.5 140 Q862.8 87.6 863.3 52.7 Q867.0 87.6 869.5 140 Z" fill="#1c6a2c" style="animation-delay:-2.5s;animation-duration:5.1s"/><path class="gb" d="M421.8 140 Q426.3 69.9 433.0 23.2 Q430.4 69.9 428.6 140 Z" fill="#1c6a2c" style="animation-delay:-2.4s;animation-duration:3.6s"/><path class="gb" d="M386.1 140 Q382.4 77.6 376.7 36.0 Q387.5 77.6 394.7 140 Z" fill="#3aa045" style="animation-delay:-3.9s;animation-duration:4.2s"/><path class="gb" d="M360.0 140 Q363.7 73.4 369.3 29.1 Q368.1 73.4 367.2 140 Z" fill="#1c6a2c" style="animation-delay:-1.6s;animation-duration:3.5s"/><path class="gb" d="M614.5 140 Q615.9 67.8 618.0 19.6 Q619.1 67.8 619.8 140 Z" fill="#3aa045" style="animation-delay:-3.6s;animation-duration:5.3s"/><path class="gb" d="M223.5 140 Q218.6 75.7 211.1 32.9 Q223.1 75.7 231.1 140 Z" fill="#3aa045" style="animation-delay:-3.0s;animation-duration:4.7s"/><path class="gb" d="M1107.3 140 Q1103.2 75.3 1097.1 32.2 Q1106.9 75.3 1113.4 140 Z" fill="#247a32" style="animation-delay:-4.7s;animation-duration:3.2s"/><path class="gb" d="M1085.5 140 Q1080.5 75.1 1073.1 31.8 Q1084.4 75.1 1091.9 140 Z" fill="#247a32" style="animation-delay:-3.4s;animation-duration:3.2s"/><path class="gb" d="M1154.6 140 Q1157.2 105.9 1161.0 83.2 Q1160.2 105.9 1159.7 140 Z" fill="#3aa045" style="animation-delay:-0.6s;animation-duration:5.3s"/><path class="gb" d="M886.4 140 Q880.8 85.0 872.5 48.4 Q885.2 85.0 893.8 140 Z" fill="#247a32" style="animation-delay:-0.8s;animation-duration:3.1s"/><path class="gb" d="M409.9 140 Q412.6 81.2 416.7 41.9 Q415.9 81.2 415.4 140 Z" fill="#3aa045" style="animation-delay:-2.4s;animation-duration:3.8s"/><path class="gb" d="M662.8 140 Q657.7 81.6 650.1 42.6 Q661.3 81.6 668.9 140 Z" fill="#1c6a2c" style="animation-delay:-4.3s;animation-duration:4.8s"/><path class="gb" d="M566.8 140 Q568.6 97.5 571.3 69.2 Q572.4 97.5 573.1 140 Z" fill="#2f8f3a" style="animation-delay:-0.1s;animation-duration:5.0s"/><path class="gb" d="M1146.7 140 Q1149.8 85.2 1154.6 48.7 Q1154.0 85.2 1153.6 140 Z" fill="#3aa045" style="animation-delay:-0.7s;animation-duration:5.4s"/><path class="gb" d="M306.1 140 Q305.2 81.5 303.9 42.6 Q308.2 81.5 311.2 140 Z" fill="#247a32" style="animation-delay:-3.4s;animation-duration:3.6s"/><path class="gb" d="M150.7 140 Q150.2 99.8 149.4 73.1 Q153.7 99.8 156.6 140 Z" fill="#2f8f3a" style="animation-delay:-5.0s;animation-duration:3.6s"/><path class="gb" d="M532.5 140 Q533.5 96.5 535.1 67.4 Q538.0 96.5 540.0 140 Z" fill="#3aa045" style="animation-delay:-1.3s;animation-duration:4.1s"/><path class="gb" d="M632.0 140 Q626.8 106.8 619.0 84.7 Q630.8 106.8 638.6 140 Z" fill="#2f8f3a" style="animation-delay:-2.6s;animation-duration:3.2s"/><path class="gb" d="M114.3 140 Q117.1 106.2 121.3 83.6 Q120.4 106.2 119.7 140 Z" fill="#2f8f3a" style="animation-delay:-2.6s;animation-duration:4.2s"/><path class="gb" d="M367.9 140 Q364.7 80.0 359.8 40.1 Q369.9 80.0 376.5 140 Z" fill="#247a32" style="animation-delay:-3.6s;animation-duration:4.1s"/><path class="gb" d="M614.0 140 Q609.0 82.6 601.4 44.3 Q613.0 82.6 620.7 140 Z" fill="#247a32" style="animation-delay:-4.6s;animation-duration:4.7s"/><path class="gb" d="M575.4 140 Q580.6 106.2 588.3 83.6 Q583.8 106.2 580.9 140 Z" fill="#3aa045" style="animation-delay:-1.4s;animation-duration:5.5s"/><path class="gb" d="M444.1 140 Q446.2 106.2 449.3 83.7 Q449.4 106.2 449.5 140 Z" fill="#3aa045" style="animation-delay:-1.0s;animation-duration:4.9s"/><path class="gb" d="M997.0 140 Q992.1 72.9 984.7 28.2 Q996.6 72.9 1004.5 140 Z" fill="#1c6a2c" style="animation-delay:-1.0s;animation-duration:4.5s"/><path class="gb" d="M80.0 140 Q78.6 95.1 76.4 65.1 Q83.8 95.1 88.7 140 Z" fill="#2f8f3a" style="animation-delay:-1.1s;animation-duration:4.2s"/><path class="gb" d="M131.2 140 Q133.6 91.3 137.2 58.9 Q137.0 91.3 136.8 140 Z" fill="#3aa045" style="animation-delay:-2.0s;animation-duration:3.3s"/><path class="gb" d="M138.6 140 Q142.5 103.6 148.4 79.4 Q147.1 103.6 146.2 140 Z" fill="#247a32" style="animation-delay:-3.5s;animation-duration:3.1s"/><path class="gb" d="M794.2 140 Q796.7 74.4 800.5 30.6 Q800.9 74.4 801.2 140 Z" fill="#3aa045" style="animation-delay:-4.8s;animation-duration:3.4s"/><path class="gb" d="M447.4 140 Q451.5 86.7 457.6 51.1 Q456.2 86.7 455.3 140 Z" fill="#1c6a2c" style="animation-delay:-4.7s;animation-duration:5.1s"/><path class="gb" d="M352.1 140 Q352.0 97.3 351.8 68.8 Q355.6 97.3 358.1 140 Z" fill="#1c6a2c" style="animation-delay:-3.5s;animation-duration:4.7s"/><path class="gb" d="M92.9 140 Q93.7 76.4 95.0 34.1 Q96.9 76.4 98.2 140 Z" fill="#247a32" style="animation-delay:-5.0s;animation-duration:3.4s"/><path class="gb" d="M498.5 140 Q493.9 104.2 486.9 80.3 Q499.0 104.2 507.1 140 Z" fill="#2f8f3a" style="animation-delay:-0.6s;animation-duration:3.7s"/><path class="gb" d="M272.7 140 Q274.7 78.8 277.8 38.0 Q278.8 78.8 279.5 140 Z" fill="#3aa045" style="animation-delay:-0.6s;animation-duration:4.4s"/><path class="gb" d="M1148.9 140 Q1144.4 75.3 1137.6 32.1 Q1148.6 75.3 1156.0 140 Z" fill="#3aa045" style="animation-delay:-0.8s;animation-duration:3.4s"/><path class="gb" d="M1145.8 140 Q1150.0 97.2 1156.3 68.6 Q1153.9 97.2 1152.2 140 Z" fill="#247a32" style="animation-delay:-2.3s;animation-duration:4.8s"/><path class="gb" d="M977.9 140 Q980.6 90.9 984.5 58.2 Q984.5 90.9 984.5 140 Z" fill="#2f8f3a" style="animation-delay:-2.4s;animation-duration:4.0s"/><path class="gb" d="M856.8 140 Q859.1 67.7 862.6 19.4 Q863.2 67.7 863.7 140 Z" fill="#3aa045" style="animation-delay:-3.6s;animation-duration:5.3s"/><path class="gb" d="M89.3 140 Q91.8 72.6 95.6 27.6 Q96.1 72.6 96.4 140 Z" fill="#247a32" style="animation-delay:-2.0s;animation-duration:4.7s"/><path class="gb" d="M1182.2 140 Q1176.7 80.3 1168.5 40.6 Q1180.8 80.3 1189.1 140 Z" fill="#1c6a2c" style="animation-delay:-3.3s;animation-duration:5.0s"/><path class="gb" d="M10.9 140 Q13.5 67.4 17.3 19.0 Q17.9 67.4 18.3 140 Z" fill="#247a32" style="animation-delay:-4.4s;animation-duration:3.3s"/><path class="gb" d="M985.1 140 Q981.7 74.8 976.7 31.3 Q986.5 74.8 993.1 140 Z" fill="#247a32" style="animation-delay:-2.4s;animation-duration:4.5s"/><path class="gb" d="M0.4 140 Q0.2 78.5 -0.1 37.5 Q4.4 78.5 7.5 140 Z" fill="#247a32" style="animation-delay:-2.3s;animation-duration:3.5s"/><path class="gb" d="M1169.5 140 Q1163.9 103.9 1155.6 79.9 Q1168.1 103.9 1176.4 140 Z" fill="#2f8f3a" style="animation-delay:-3.8s;animation-duration:4.2s"/><path class="gb" d="M813.3 140 Q810.7 92.9 806.8 61.6 Q814.9 92.9 820.3 140 Z" fill="#2f8f3a" style="animation-delay:-4.9s;animation-duration:4.5s"/><path class="gb" d="M414.1 140 Q419.0 75.1 426.4 31.8 Q424.4 75.1 423.1 140 Z" fill="#3aa045" style="animation-delay:-3.4s;animation-duration:5.0s"/><path class="gb" d="M1044.1 140 Q1040.3 101.3 1034.7 75.6 Q1044.2 101.3 1050.6 140 Z" fill="#1c6a2c" style="animation-delay:-3.4s;animation-duration:3.4s"/><path class="gb" d="M334.8 140 Q329.2 87.4 320.9 52.3 Q332.3 87.4 339.9 140 Z" fill="#1c6a2c" style="animation-delay:-2.8s;animation-duration:3.5s"/><path class="gb" d="M815.2 140 Q811.1 86.1 804.9 50.1 Q815.7 86.1 823.0 140 Z" fill="#3aa045" style="animation-delay:-0.4s;animation-duration:5.1s"/><path class="gb" d="M361.1 140 Q364.4 79.9 369.4 39.8 Q369.0 79.9 368.7 140 Z" fill="#1c6a2c" style="animation-delay:-2.6s;animation-duration:5.3s"/><path class="gb" d="M610.3 140 Q611.4 98.2 613.0 70.3 Q616.4 98.2 618.7 140 Z" fill="#247a32" style="animation-delay:-4.0s;animation-duration:4.6s"/><path class="gb" d="M365.9 140 Q365.4 97.2 364.7 68.7 Q369.0 97.2 371.8 140 Z" fill="#3aa045" style="animation-delay:-0.3s;animation-duration:3.3s"/><path class="gb" d="M814.0 140 Q818.0 73.9 824.0 29.9 Q821.5 73.9 819.9 140 Z" fill="#3aa045" style="animation-delay:-0.4s;animation-duration:4.1s"/><path class="gb" d="M193.1 140 Q190.8 88.4 187.3 54.1 Q195.9 88.4 201.7 140 Z" fill="#1c6a2c" style="animation-delay:-5.0s;animation-duration:3.5s"/><path class="gb" d="M323.1 140 Q327.4 100.3 334.0 73.9 Q331.6 100.3 330.0 140 Z" fill="#3aa045" style="animation-delay:-0.9s;animation-duration:3.4s"/><path class="gb" d="M155.2 140 Q155.8 95.7 156.6 66.2 Q159.7 95.7 161.7 140 Z" fill="#3aa045" style="animation-delay:-1.4s;animation-duration:4.8s"/><path class="gb" d="M716.0 140 Q718.6 82.6 722.5 44.3 Q722.4 82.6 722.3 140 Z" fill="#1c6a2c" style="animation-delay:-3.8s;animation-duration:5.2s"/><path class="gb" d="M1131.4 140 Q1136.8 75.4 1144.8 32.3 Q1140.5 75.4 1137.6 140 Z" fill="#2f8f3a" style="animation-delay:-1.8s;animation-duration:4.0s"/><path class="gb" d="M203.2 140 Q201.6 66.8 199.1 18.0 Q205.7 66.8 210.1 140 Z" fill="#247a32" style="animation-delay:-1.6s;animation-duration:3.9s"/><path class="gb" d="M1170.9 140 Q1167.2 102.6 1161.6 77.7 Q1170.4 102.6 1176.2 140 Z" fill="#1c6a2c" style="animation-delay:-0.0s;animation-duration:3.8s"/><path class="gb" d="M996.6 140 Q997.1 82.0 997.8 43.4 Q1001.2 82.0 1003.5 140 Z" fill="#247a32" style="animation-delay:-1.8s;animation-duration:3.5s"/><path class="gb" d="M598.1 140 Q601.3 66.2 606.0 17.0 Q605.1 66.2 604.4 140 Z" fill="#247a32" style="animation-delay:-2.1s;animation-duration:3.6s"/><path class="gb" d="M408.1 140 Q405.2 96.6 400.8 67.7 Q409.7 96.6 415.5 140 Z" fill="#3aa045" style="animation-delay:-4.7s;animation-duration:4.6s"/><path class="gb" d="M736.0 140 Q732.4 70.8 727.0 24.6 Q735.5 70.8 741.3 140 Z" fill="#1c6a2c" style="animation-delay:-3.9s;animation-duration:3.3s"/><path class="gb" d="M628.0 140 Q626.2 71.5 623.5 25.8 Q631.0 71.5 636.1 140 Z" fill="#1c6a2c" style="animation-delay:-1.1s;animation-duration:3.1s"/><path class="gb" d="M925.2 140 Q929.4 86.4 935.6 50.7 Q933.7 86.4 932.4 140 Z" fill="#2f8f3a" style="animation-delay:-2.9s;animation-duration:4.3s"/><path class="gb" d="M1191.6 140 Q1195.4 65.5 1201.1 15.8 Q1199.5 65.5 1198.4 140 Z" fill="#1c6a2c" style="animation-delay:-1.9s;animation-duration:4.1s"/><path class="gb" d="M1062.2 140 Q1063.2 88.0 1064.8 53.4 Q1066.5 88.0 1067.7 140 Z" fill="#247a32" style="animation-delay:-0.4s;animation-duration:3.8s"/><path class="gb" d="M963.5 140 Q959.1 106.6 952.5 84.4 Q962.9 106.6 969.9 140 Z" fill="#247a32" style="animation-delay:-0.1s;animation-duration:4.1s"/><path class="gb" d="M1189.7 140 Q1193.3 92.9 1198.7 61.5 Q1197.4 92.9 1196.6 140 Z" fill="#1c6a2c" style="animation-delay:-1.2s;animation-duration:4.2s"/><path class="gb" d="M671.7 140 Q671.7 101.2 671.8 75.3 Q674.9 101.2 676.9 140 Z" fill="#247a32" style="animation-delay:-2.7s;animation-duration:3.0s"/><path class="gb" d="M983.4 140 Q983.7 92.8 984.2 61.4 Q987.3 92.8 989.4 140 Z" fill="#3aa045" style="animation-delay:-2.5s;animation-duration:3.3s"/><path class="gb" d="M132.2 140 Q129.0 102.5 124.1 77.4 Q132.1 102.5 137.4 140 Z" fill="#247a32" style="animation-delay:-3.1s;animation-duration:3.8s"/><path class="gb" d="M780.1 140 Q785.0 90.5 792.3 57.4 Q789.2 90.5 787.2 140 Z" fill="#247a32" style="animation-delay:-2.6s;animation-duration:5.1s"/><path class="gb" d="M174.7 140 Q171.0 66.8 165.6 18.0 Q174.5 66.8 180.5 140 Z" fill="#3aa045" style="animation-delay:-2.2s;animation-duration:4.1s"/><path class="gb" d="M475.8 140 Q479.3 73.5 484.5 29.2 Q483.6 73.5 483.0 140 Z" fill="#1c6a2c" style="animation-delay:-1.4s;animation-duration:4.3s"/><path class="gb" d="M586.5 140 Q585.6 95.2 584.3 65.4 Q588.9 95.2 592.1 140 Z" fill="#2f8f3a" style="animation-delay:-0.2s;animation-duration:4.4s"/><path class="gb" d="M236.5 140 Q237.4 98.8 238.7 71.4 Q241.9 98.8 244.1 140 Z" fill="#2f8f3a" style="animation-delay:-3.7s;animation-duration:4.8s"/><path class="gb" d="M569.7 140 Q572.7 105.0 577.3 81.7 Q577.7 105.0 578.0 140 Z" fill="#247a32" style="animation-delay:-3.0s;animation-duration:3.1s"/><path class="gb" d="M229.0 140 Q230.5 102.4 232.8 77.4 Q234.8 102.4 236.2 140 Z" fill="#247a32" style="animation-delay:-3.8s;animation-duration:3.2s"/><path class="gb" d="M827.9 140 Q829.4 70.5 831.5 24.2 Q834.7 70.5 836.8 140 Z" fill="#247a32" style="animation-delay:-4.1s;animation-duration:4.8s"/><path class="gb" d="M328.4 140 Q329.2 69.1 330.3 21.8 Q333.2 69.1 335.1 140 Z" fill="#1c6a2c" style="animation-delay:-3.3s;animation-duration:3.1s"/><path class="gb" d="M352.8 140 Q354.3 70.8 356.6 24.7 Q359.1 70.8 360.7 140 Z" fill="#2f8f3a" style="animation-delay:-1.1s;animation-duration:3.8s"/><path class="gb" d="M646.4 140 Q646.7 90.5 647.1 57.5 Q651.9 90.5 655.1 140 Z" fill="#247a32" style="animation-delay:-2.1s;animation-duration:3.3s"/><path class="gb" d="M198.4 140 Q202.6 70.3 208.8 23.8 Q207.9 70.3 207.3 140 Z" fill="#1c6a2c" style="animation-delay:-2.4s;animation-duration:3.6s"/><path class="gb" d="M222.8 140 Q219.4 87.0 214.2 51.7 Q223.5 87.0 229.7 140 Z" fill="#3aa045" style="animation-delay:-1.5s;animation-duration:3.4s"/><path class="gb" d="M728.2 140 Q725.1 70.9 720.4 24.8 Q729.6 70.9 735.7 140 Z" fill="#247a32" style="animation-delay:-3.4s;animation-duration:3.8s"/><path class="gb" d="M242.9 140 Q240.7 71.9 237.3 26.4 Q243.7 71.9 248.0 140 Z" fill="#2f8f3a" style="animation-delay:-1.0s;animation-duration:3.8s"/><path class="gb" d="M379.1 140 Q381.6 96.3 385.4 67.1 Q385.4 96.3 385.5 140 Z" fill="#1c6a2c" style="animation-delay:-0.4s;animation-duration:4.2s"/><path class="gb" d="M858.3 140 Q859.1 95.1 860.4 65.2 Q862.6 95.1 864.1 140 Z" fill="#247a32" style="animation-delay:-3.0s;animation-duration:3.9s"/><path class="gb" d="M69.1 140 Q73.7 82.3 80.7 43.8 Q78.3 82.3 76.7 140 Z" fill="#1c6a2c" style="animation-delay:-2.4s;animation-duration:5.0s"/><path class="gb" d="M279.8 140 Q283.7 83.3 289.6 45.5 Q288.8 83.3 288.2 140 Z" fill="#247a32" style="animation-delay:-1.0s;animation-duration:4.8s"/><path class="gb" d="M1056.7 140 Q1059.0 82.2 1062.4 43.6 Q1063.2 82.2 1063.8 140 Z" fill="#247a32" style="animation-delay:-3.2s;animation-duration:4.4s"/><path class="gb" d="M309.0 140 Q314.0 96.5 321.4 67.5 Q318.7 96.5 316.9 140 Z" fill="#1c6a2c" style="animation-delay:-0.6s;animation-duration:4.1s"/><path class="gb" d="M471.9 140 Q469.5 66.6 465.9 17.7 Q473.1 66.6 477.9 140 Z" fill="#2f8f3a" style="animation-delay:-2.7s;animation-duration:5.0s"/><path class="gb" d="M100.4 140 Q102.4 67.3 105.3 18.8 Q105.5 67.3 105.6 140 Z" fill="#1c6a2c" style="animation-delay:-2.0s;animation-duration:4.3s"/><path class="gb" d="M113.2 140 Q113.4 85.6 113.8 49.3 Q118.3 85.6 121.3 140 Z" fill="#2f8f3a" style="animation-delay:-3.5s;animation-duration:4.8s"/><path class="gb" d="M259.8 140 Q259.6 106.0 259.2 83.3 Q262.9 106.0 265.3 140 Z" fill="#247a32" style="animation-delay:-1.0s;animation-duration:3.6s"/><path class="gb" d="M49.3 140 Q47.0 100.9 43.6 74.9 Q51.8 100.9 57.3 140 Z" fill="#2f8f3a" style="animation-delay:-3.4s;animation-duration:3.3s"/><path class="gb" d="M852.9 140 Q853.0 105.6 853.2 82.6 Q856.7 105.6 859.0 140 Z" fill="#2f8f3a" style="animation-delay:-4.7s;animation-duration:3.9s"/><path class="gb" d="M404.9 140 Q406.1 68.3 407.9 20.4 Q409.3 68.3 410.3 140 Z" fill="#3aa045" style="animation-delay:-1.8s;animation-duration:5.4s"/><path class="gb" d="M765.8 140 Q770.2 73.2 776.9 28.7 Q774.5 73.2 772.8 140 Z" fill="#247a32" style="animation-delay:-0.1s;animation-duration:3.9s"/><path class="gb" d="M1012.1 140 Q1014.0 106.7 1016.9 84.4 Q1019.4 106.7 1021.1 140 Z" fill="#2f8f3a" style="animation-delay:-4.3s;animation-duration:3.2s"/><path class="gb" d="M649.2 140 Q648.5 81.4 647.4 42.3 Q652.5 81.4 655.9 140 Z" fill="#247a32" style="animation-delay:-0.8s;animation-duration:3.1s"/><path class="gb" d="M713.6 140 Q717.3 66.4 722.8 17.3 Q721.9 66.4 721.3 140 Z" fill="#3aa045" style="animation-delay:-0.1s;animation-duration:5.2s"/><path class="gb" d="M1171.4 140 Q1176.3 83.2 1183.5 45.4 Q1179.8 83.2 1177.3 140 Z" fill="#2f8f3a" style="animation-delay:-4.5s;animation-duration:3.3s"/><path class="gb" d="M718.3 140 Q715.3 104.2 710.8 80.3 Q718.8 104.2 724.1 140 Z" fill="#2f8f3a" style="animation-delay:-3.5s;animation-duration:3.2s"/><path class="gb" d="M1030.5 140 Q1027.4 82.6 1022.7 44.3 Q1031.6 82.6 1037.6 140 Z" fill="#1c6a2c" style="animation-delay:-2.1s;animation-duration:5.0s"/><path class="gb" d="M178.8 140 Q181.4 101.6 185.4 75.9 Q184.6 101.6 184.0 140 Z" fill="#247a32" style="animation-delay:-2.6s;animation-duration:4.1s"/><path class="gb" d="M523.7 140 Q527.1 67.1 532.1 18.4 Q531.6 67.1 531.3 140 Z" fill="#247a32" style="animation-delay:-2.5s;animation-duration:5.5s"/><path class="gb" d="M1030.3 140 Q1027.5 100.9 1023.3 74.8 Q1031.0 100.9 1036.0 140 Z" fill="#247a32" style="animation-delay:-3.2s;animation-duration:4.4s"/><path class="gb" d="M295.5 140 Q295.1 88.4 294.5 54.0 Q299.1 88.4 302.2 140 Z" fill="#3aa045" style="animation-delay:-3.9s;animation-duration:3.9s"/><path class="gb" d="M761.6 140 Q760.4 105.7 758.7 82.8 Q765.4 105.7 769.9 140 Z" fill="#1c6a2c" style="animation-delay:-1.5s;animation-duration:5.1s"/><path class="gb" d="M1176.7 140 Q1177.5 84.0 1178.6 46.7 Q1182.1 84.0 1184.4 140 Z" fill="#247a32" style="animation-delay:-2.3s;animation-duration:4.1s"/><path class="gb" d="M626.8 140 Q631.4 81.0 638.2 41.7 Q635.0 81.0 632.8 140 Z" fill="#247a32" style="animation-delay:-2.3s;animation-duration:5.4s"/><path class="gb" d="M910.9 140 Q911.0 89.4 911.1 55.6 Q916.1 89.4 919.5 140 Z" fill="#1c6a2c" style="animation-delay:-0.6s;animation-duration:4.5s"/><path class="gb" d="M751.6 140 Q756.8 87.9 764.6 53.2 Q762.1 87.9 760.5 140 Z" fill="#1c6a2c" style="animation-delay:-2.3s;animation-duration:5.4s"/><path class="gb" d="M857.9 140 Q862.5 76.0 869.5 33.3 Q866.9 76.0 865.1 140 Z" fill="#247a32" style="animation-delay:-0.7s;animation-duration:4.7s"/><path class="gb" d="M782.1 140 Q782.1 89.8 782.1 56.4 Q787.5 89.8 791.1 140 Z" fill="#247a32" style="animation-delay:-2.0s;animation-duration:5.3s"/><path class="gb" d="M685.8 140 Q687.4 90.0 689.9 56.7 Q692.3 90.0 693.9 140 Z" fill="#3aa045" style="animation-delay:-3.4s;animation-duration:4.7s"/><path class="gb" d="M479.0 140 Q478.5 105.3 477.7 82.2 Q481.8 105.3 484.5 140 Z" fill="#3aa045" style="animation-delay:-1.6s;animation-duration:3.8s"/><path class="gb" d="M485.3 140 Q490.1 75.6 497.2 32.7 Q494.9 75.6 493.4 140 Z" fill="#1c6a2c" style="animation-delay:-2.0s;animation-duration:5.3s"/><path class="gb" d="M532.5 140 Q527.1 103.0 519.0 78.4 Q530.2 103.0 537.6 140 Z" fill="#1c6a2c" style="animation-delay:-0.7s;animation-duration:4.8s"/><path class="gb" d="M1.5 140 Q3.2 90.0 5.7 56.6 Q7.7 90.0 9.0 140 Z" fill="#2f8f3a" style="animation-delay:-4.4s;animation-duration:4.6s"/><path class="gb" d="M691.6 140 Q692.9 97.6 694.7 69.4 Q696.3 97.6 697.3 140 Z" fill="#3aa045" style="animation-delay:-3.9s;animation-duration:4.0s"/><path class="gb" d="M719.6 140 Q722.5 86.6 727.0 51.0 Q725.7 86.6 724.9 140 Z" fill="#247a32" style="animation-delay:-2.9s;animation-duration:3.6s"/><path class="gb" d="M1021.4 140 Q1017.8 65.8 1012.5 16.3 Q1021.4 65.8 1027.4 140 Z" fill="#247a32" style="animation-delay:-1.0s;animation-duration:4.2s"/><path class="gb" d="M475.5 140 Q472.2 95.8 467.2 66.4 Q477.3 95.8 484.0 140 Z" fill="#2f8f3a" style="animation-delay:-2.0s;animation-duration:4.2s"/><path class="gb" d="M431.4 140 Q428.0 99.4 422.9 72.4 Q432.7 99.4 439.2 140 Z" fill="#247a32" style="animation-delay:-4.2s;animation-duration:4.5s"/><path class="gb" d="M955.0 140 Q951.8 101.4 946.9 75.6 Q956.4 101.4 962.8 140 Z" fill="#2f8f3a" style="animation-delay:-3.1s;animation-duration:4.1s"/><path class="gb" d="M769.1 140 Q766.6 75.9 762.7 33.1 Q771.0 75.9 776.6 140 Z" fill="#2f8f3a" style="animation-delay:-0.1s;animation-duration:5.2s"/><path class="gb" d="M361.9 140 Q361.6 83.0 361.1 45.0 Q364.9 83.0 367.4 140 Z" fill="#1c6a2c" style="animation-delay:-0.9s;animation-duration:5.0s"/><path class="gb" d="M1062.3 140 Q1067.5 87.9 1075.2 53.2 Q1070.6 87.9 1067.6 140 Z" fill="#247a32" style="animation-delay:-4.4s;animation-duration:4.3s"/><path class="gb" d="M1102.4 140 Q1104.7 69.3 1108.2 22.2 Q1108.4 69.3 1108.6 140 Z" fill="#2f8f3a" style="animation-delay:-2.7s;animation-duration:4.4s"/><path class="gb" d="M84.9 140 Q81.4 68.7 76.1 21.2 Q85.1 68.7 91.1 140 Z" fill="#247a32" style="animation-delay:-4.3s;animation-duration:4.7s"/><path class="gb" d="M550.3 140 Q555.7 104.4 563.8 80.6 Q560.8 104.4 558.7 140 Z" fill="#3aa045" style="animation-delay:-3.2s;animation-duration:5.0s"/><path class="gb" d="M777.0 140 Q773.1 71.3 767.4 25.5 Q778.4 71.3 785.7 140 Z" fill="#2f8f3a" style="animation-delay:-1.6s;animation-duration:3.7s"/><path class="gb" d="M445.1 140 Q448.6 104.0 453.8 80.0 Q453.6 104.0 453.5 140 Z" fill="#247a32" style="animation-delay:-1.8s;animation-duration:5.4s"/><path class="gb" d="M883.8 140 Q884.4 98.8 885.3 71.3 Q887.4 98.8 888.9 140 Z" fill="#2f8f3a" style="animation-delay:-1.7s;animation-duration:3.4s"/><path class="gb" d="M79.8 140 Q74.7 84.1 67.1 46.9 Q80.1 84.1 88.7 140 Z" fill="#1c6a2c" style="animation-delay:-4.9s;animation-duration:4.7s"/><path class="gb" d="M576.4 140 Q571.5 94.6 564.2 64.4 Q576.0 94.6 583.9 140 Z" fill="#2f8f3a" style="animation-delay:-0.0s;animation-duration:3.2s"/><path class="gb" d="M164.1 140 Q166.5 69.6 170.0 22.7 Q171.8 69.6 172.9 140 Z" fill="#247a32" style="animation-delay:-0.4s;animation-duration:5.3s"/><path class="gb" d="M687.3 140 Q684.3 74.3 679.7 30.5 Q688.1 74.3 693.6 140 Z" fill="#2f8f3a" style="animation-delay:-4.4s;animation-duration:4.7s"/><path class="gb" d="M246.2 140 Q241.0 79.7 233.2 39.5 Q246.3 79.7 255.1 140 Z" fill="#1c6a2c" style="animation-delay:-4.6s;animation-duration:4.6s"/></svg><button type="button" class="psk" id="psk">এড়িয়ে যান ›</button><div class="pz"><div class="pph" id="ph">১. জমির তথ্য নথিভুক্ত হচ্ছে</div><div class="pst"><svg class="psv" viewBox="0 0 400 310" aria-hidden="true"><defs><pattern id="pgr" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" stroke-opacity=".22"/></pattern><pattern id="prc" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(72)"><rect width="9" height="9" fill="rgba(255,255,255,.2)"/><path d="M0 0V9" stroke="rgba(25,110,45,.6)" stroke-width="2.4"/></pattern><linearGradient id="pgp" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfe3d4"/></linearGradient></defs><g class="card"><rect x="55" y="20" width="290" height="275" rx="12" fill="#fbf4df" stroke="#cdb77a" stroke-width="1.5"/><text x="75" y="54" font-size="17" font-weight="700" fill="#3d2f10">খতিয়ান — জমির তথ্য</text><line x1="75" y1="66" x2="325" y2="66" stroke="#b79c4a" stroke-width="2"/><g class="r" style="--t:0.70s"><text x="75" y="98" font-size="13" fill="#7a6330" font-weight="600">খতিয়ান নং</text><text x="170" y="98" font-size="14.5" fill="#1d1608" font-weight="700">১২৩</text></g><path class="d" pathLength="1" d="M300 92 l6 6 l12 -13" fill="none" stroke="#0d7a4e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="--t:1.00s;--du:.35s"/><g class="r" style="--t:1.10s"><text x="75" y="132" font-size="13" fill="#7a6330" font-weight="600">মৌজা</text><text x="170" y="132" font-size="14.5" fill="#1d1608" font-weight="700">শ্যামপুর</text></g><path class="d" pathLength="1" d="M300 126 l6 6 l12 -13" fill="none" stroke="#0d7a4e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="--t:1.40s;--du:.35s"/><g class="r" style="--t:1.50s"><text x="75" y="166" font-size="13" fill="#7a6330" font-weight="600">দাগ নং</text><text x="170" y="166" font-size="14.5" fill="#1d1608" font-weight="700">৪৫৬</text></g><path class="d" pathLength="1" d="M300 160 l6 6 l12 -13" fill="none" stroke="#0d7a4e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="--t:1.80s;--du:.35s"/><g class="r" style="--t:1.90s"><text x="75" y="200" font-size="13" fill="#7a6330" font-weight="600">জমির শ্রেণি</text><text x="170" y="200" font-size="14.5" fill="#1d1608" font-weight="700">ধানি জমি</text></g><path class="d" pathLength="1" d="M300 194 l6 6 l12 -13" fill="none" stroke="#0d7a4e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="--t:2.20s;--du:.35s"/><g class="r" style="--t:2.30s"><text x="75" y="234" font-size="13" fill="#7a6330" font-weight="600">মালিক</text><text x="170" y="234" font-size="14.5" fill="#1d1608" font-weight="700">আব্দুল করিম</text></g><path class="d" pathLength="1" d="M300 228 l6 6 l12 -13" fill="none" stroke="#0d7a4e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="--t:2.60s;--du:.35s"/><g class="r" style="--t:2.70s"><text x="75" y="268" font-size="13" fill="#7a6330" font-weight="600">পরিমাণ</text><text x="170" y="268" font-size="14.5" fill="#1d1608" font-weight="700">০.৩৩ একর</text></g><path class="d" pathLength="1" d="M300 262 l6 6 l12 -13" fill="none" stroke="#0d7a4e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="--t:3.00s;--du:.35s"/></g><rect class="a" x="8" y="8" width="384" height="294" rx="16" fill="url(#pgr)" stroke="rgba(255,255,255,.35)" stroke-width="1.5" style="--t:3.35s"/><path class="a x" d="M110 90 L250 80 L270 210 L120 225 Z" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-dasharray="6 6" style="--t:3.45s;--x:6.9s"/><path class="d x" pathLength="1" d="M110 90 L250 80" stroke="#ffd54a" stroke-width="4.5" stroke-linecap="round" style="--t:3.9s;--du:0.5s;--x:6.9s"/><path class="d x" pathLength="1" d="M250 80 L270 210" stroke="#ffd54a" stroke-width="4.5" stroke-linecap="round" style="--t:4.4s;--du:0.5s;--x:6.9s"/><path class="d x" pathLength="1" d="M270 210 L120 225" stroke="#ffd54a" stroke-width="4.5" stroke-linecap="round" style="--t:4.9s;--du:0.5s;--x:6.9s"/><path class="d x" pathLength="1" d="M120 225 L110 90" stroke="#ffd54a" stroke-width="4.5" stroke-linecap="round" style="--t:5.4s;--du:0.5s;--x:6.9s"/><line class="a x" x1="122.9" y1="91.6" x2="122.5" y2="86.6" stroke="#5a4300" stroke-width="1.4" style="--t:3.95s;--x:6.9s"/><line class="a x" x1="135.6" y1="90.7" x2="135.3" y2="85.7" stroke="#5a4300" stroke-width="1.4" style="--t:3.99s;--x:6.9s"/><line class="a x" x1="148.4" y1="89.8" x2="148.0" y2="84.8" stroke="#5a4300" stroke-width="1.4" style="--t:4.04s;--x:6.9s"/><line class="a x" x1="161.1" y1="88.9" x2="160.7" y2="83.9" stroke="#5a4300" stroke-width="1.4" style="--t:4.08s;--x:6.9s"/><line class="a x" x1="173.9" y1="89.4" x2="173.4" y2="81.5" stroke="#5a4300" stroke-width="1.4" style="--t:4.13s;--x:6.9s"/><line class="a x" x1="186.5" y1="87.0" x2="186.2" y2="82.1" stroke="#5a4300" stroke-width="1.4" style="--t:4.17s;--x:6.9s"/><line class="a x" x1="199.3" y1="86.1" x2="198.9" y2="81.1" stroke="#5a4300" stroke-width="1.4" style="--t:4.22s;--x:6.9s"/><line class="a x" x1="212.0" y1="85.2" x2="211.6" y2="80.2" stroke="#5a4300" stroke-width="1.4" style="--t:4.26s;--x:6.9s"/><line class="a x" x1="224.7" y1="84.3" x2="224.4" y2="79.3" stroke="#5a4300" stroke-width="1.4" style="--t:4.31s;--x:6.9s"/><line class="a x" x1="237.6" y1="84.9" x2="237.0" y2="76.9" stroke="#5a4300" stroke-width="1.4" style="--t:4.35s;--x:6.9s"/><line class="a x" x1="249.5" y1="93.4" x2="254.5" y2="92.6" stroke="#5a4300" stroke-width="1.4" style="--t:4.45s;--x:6.9s"/><line class="a x" x1="251.5" y1="106.4" x2="256.5" y2="105.6" stroke="#5a4300" stroke-width="1.4" style="--t:4.50s;--x:6.9s"/><line class="a x" x1="253.5" y1="119.4" x2="258.5" y2="118.6" stroke="#5a4300" stroke-width="1.4" style="--t:4.55s;--x:6.9s"/><line class="a x" x1="255.5" y1="132.4" x2="260.5" y2="131.6" stroke="#5a4300" stroke-width="1.4" style="--t:4.60s;--x:6.9s"/><line class="a x" x1="256.0" y1="145.6" x2="264.0" y2="144.4" stroke="#5a4300" stroke-width="1.4" style="--t:4.65s;--x:6.9s"/><line class="a x" x1="259.5" y1="158.4" x2="264.5" y2="157.6" stroke="#5a4300" stroke-width="1.4" style="--t:4.70s;--x:6.9s"/><line class="a x" x1="261.5" y1="171.4" x2="266.5" y2="170.6" stroke="#5a4300" stroke-width="1.4" style="--t:4.75s;--x:6.9s"/><line class="a x" x1="263.5" y1="184.4" x2="268.5" y2="183.6" stroke="#5a4300" stroke-width="1.4" style="--t:4.80s;--x:6.9s"/><line class="a x" x1="265.5" y1="197.4" x2="270.5" y2="196.6" stroke="#5a4300" stroke-width="1.4" style="--t:4.85s;--x:6.9s"/><line class="a x" x1="257.3" y1="208.8" x2="257.7" y2="213.7" stroke="#5a4300" stroke-width="1.4" style="--t:4.94s;--x:6.9s"/><line class="a x" x1="244.8" y1="210.0" x2="245.2" y2="215.0" stroke="#5a4300" stroke-width="1.4" style="--t:4.98s;--x:6.9s"/><line class="a x" x1="232.3" y1="211.3" x2="232.7" y2="216.2" stroke="#5a4300" stroke-width="1.4" style="--t:5.03s;--x:6.9s"/><line class="a x" x1="219.8" y1="212.5" x2="220.2" y2="217.5" stroke="#5a4300" stroke-width="1.4" style="--t:5.07s;--x:6.9s"/><line class="a x" x1="207.1" y1="212.3" x2="207.9" y2="220.2" stroke="#5a4300" stroke-width="1.4" style="--t:5.11s;--x:6.9s"/><line class="a x" x1="194.8" y1="215.0" x2="195.2" y2="220.0" stroke="#5a4300" stroke-width="1.4" style="--t:5.15s;--x:6.9s"/><line class="a x" x1="182.3" y1="216.3" x2="182.7" y2="221.2" stroke="#5a4300" stroke-width="1.4" style="--t:5.19s;--x:6.9s"/><line class="a x" x1="169.8" y1="217.5" x2="170.2" y2="222.5" stroke="#5a4300" stroke-width="1.4" style="--t:5.23s;--x:6.9s"/><line class="a x" x1="157.3" y1="218.8" x2="157.7" y2="223.7" stroke="#5a4300" stroke-width="1.4" style="--t:5.28s;--x:6.9s"/><line class="a x" x1="144.6" y1="218.5" x2="145.4" y2="226.5" stroke="#5a4300" stroke-width="1.4" style="--t:5.32s;--x:6.9s"/><line class="a x" x1="132.3" y1="221.3" x2="132.7" y2="226.2" stroke="#5a4300" stroke-width="1.4" style="--t:5.36s;--x:6.9s"/><line class="a x" x1="121.6" y1="212.5" x2="116.6" y2="212.9" stroke="#5a4300" stroke-width="1.4" style="--t:5.45s;--x:6.9s"/><line class="a x" x1="120.7" y1="200.3" x2="115.7" y2="200.6" stroke="#5a4300" stroke-width="1.4" style="--t:5.49s;--x:6.9s"/><line class="a x" x1="119.8" y1="188.0" x2="114.8" y2="188.4" stroke="#5a4300" stroke-width="1.4" style="--t:5.54s;--x:6.9s"/><line class="a x" x1="118.9" y1="175.7" x2="113.9" y2="176.1" stroke="#5a4300" stroke-width="1.4" style="--t:5.58s;--x:6.9s"/><line class="a x" x1="119.4" y1="163.3" x2="111.5" y2="163.9" stroke="#5a4300" stroke-width="1.4" style="--t:5.63s;--x:6.9s"/><line class="a x" x1="117.0" y1="151.2" x2="112.1" y2="151.5" stroke="#5a4300" stroke-width="1.4" style="--t:5.67s;--x:6.9s"/><line class="a x" x1="116.1" y1="138.9" x2="111.1" y2="139.3" stroke="#5a4300" stroke-width="1.4" style="--t:5.72s;--x:6.9s"/><line class="a x" x1="115.2" y1="126.6" x2="110.2" y2="127.0" stroke="#5a4300" stroke-width="1.4" style="--t:5.76s;--x:6.9s"/><line class="a x" x1="114.3" y1="114.4" x2="109.3" y2="114.7" stroke="#5a4300" stroke-width="1.4" style="--t:5.81s;--x:6.9s"/><line class="a x" x1="114.9" y1="102.0" x2="106.9" y2="102.6" stroke="#5a4300" stroke-width="1.4" style="--t:5.85s;--x:6.9s"/><g class="bc" style="--t:3.9s;--dx:140px;--dy:-10px"><circle cx="110" cy="90" r="9" fill="rgba(255,229,138,.35)"/><circle cx="110" cy="90" r="4.5" fill="#fff6c9" stroke="#ffb300" stroke-width="2"/></g><g class="bc" style="--t:4.4s;--dx:20px;--dy:130px"><circle cx="250" cy="80" r="9" fill="rgba(255,229,138,.35)"/><circle cx="250" cy="80" r="4.5" fill="#fff6c9" stroke="#ffb300" stroke-width="2"/></g><g class="bc" style="--t:4.9s;--dx:-150px;--dy:15px"><circle cx="270" cy="210" r="9" fill="rgba(255,229,138,.35)"/><circle cx="270" cy="210" r="4.5" fill="#fff6c9" stroke="#ffb300" stroke-width="2"/></g><g class="bc" style="--t:5.4s;--dx:-10px;--dy:-135px"><circle cx="120" cy="225" r="9" fill="rgba(255,229,138,.35)"/><circle cx="120" cy="225" r="4.5" fill="#fff6c9" stroke="#ffb300" stroke-width="2"/></g><g class="dr x" style="--t:3.7s;--x:7s"><circle cx="110" cy="90" r="6" fill="#e53935" stroke="#fff" stroke-width="2"/></g><circle class="rp" cx="110" cy="90" r="6" fill="none" stroke="#fff" stroke-width="2" style="--t:4.05s"/><g class="dr x" style="--t:4.0s;--x:7s"><circle cx="250" cy="80" r="6" fill="#e53935" stroke="#fff" stroke-width="2"/></g><circle class="rp" cx="250" cy="80" r="6" fill="none" stroke="#fff" stroke-width="2" style="--t:4.35s"/><g class="dr x" style="--t:4.3s;--x:7s"><circle cx="270" cy="210" r="6" fill="#e53935" stroke="#fff" stroke-width="2"/></g><circle class="rp" cx="270" cy="210" r="6" fill="none" stroke="#fff" stroke-width="2" style="--t:4.65s"/><g class="dr x" style="--t:4.6s;--x:7s"><circle cx="120" cy="225" r="6" fill="#e53935" stroke="#fff" stroke-width="2"/></g><circle class="rp" cx="120" cy="225" r="6" fill="none" stroke="#fff" stroke-width="2" style="--t:4.95s"/><g class="a x" style="--t:4.35s;--x:6.9s"><path d="M108.6 70.1 L248.6 60.1 M108.9 75.0 L108.2 65.1 M248.9 65.0 L248.2 55.1" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".9"/><path d="M110.0 90.0 L108.2 65.1 M250.0 80.0 L248.2 55.1" stroke="rgba(255,255,255,.55)" stroke-width="1" fill="none"/></g><g class="a x" style="--t:4.85s;--x:6.9s"><path d="M269.8 77.0 L289.8 207.0 M264.8 77.7 L274.7 76.2 M284.8 207.7 L294.7 206.2" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".9"/><path d="M250.0 80.0 L274.7 76.2 M270.0 210.0 L294.7 206.2" stroke="rgba(255,255,255,.55)" stroke-width="1" fill="none"/></g><g class="a x" style="--t:5.35s;--x:6.9s"><path d="M272.0 229.9 L122.0 244.9 M271.5 224.9 L272.5 234.9 M121.5 239.9 L122.5 249.9" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".9"/><path d="M270.0 210.0 L272.5 234.9 M120.0 225.0 L122.5 249.9" stroke="rgba(255,255,255,.55)" stroke-width="1" fill="none"/></g><g class="a x" style="--t:5.85s;--x:6.9s"><path d="M100.1 226.5 L90.1 91.5 M105.0 226.1 L95.1 226.8 M95.0 91.1 L85.1 91.8" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".9"/><path d="M120.0 225.0 L95.1 226.8 M110.0 90.0 L85.1 91.8" stroke="rgba(255,255,255,.55)" stroke-width="1" fill="none"/></g><g class="p x" style="--t:4.45s;--x:6.9s"><rect x="150.0" y="45" width="56" height="20" rx="10" fill="rgba(6,40,20,.88)"/><text x="178" y="59" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">৮০ ফুট</text></g><g class="p x" style="--t:4.95s;--x:6.9s"><rect x="262.0" y="130" width="56" height="20" rx="10" fill="rgba(6,40,20,.88)"/><text x="290" y="144" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">৬৫ ফুট</text></g><g class="p x" style="--t:5.45s;--x:6.9s"><rect x="170.0" y="237" width="56" height="20" rx="10" fill="rgba(6,40,20,.88)"/><text x="198" y="251" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">৭৫ ফুট</text></g><g class="p x" style="--t:5.95s;--x:6.9s"><rect x="57.0" y="150" width="56" height="20" rx="10" fill="rgba(6,40,20,.88)"/><text x="85" y="164" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">৬০ ফুট</text></g><g class="a x" style="--t:5.7s;--x:6.9s"><rect x="132" y="124" width="116" height="54" rx="10" fill="rgba(6,40,20,.9)"/><text x="190" y="144" text-anchor="middle" font-size="11" fill="#cfe8d6">ক্ষেত্রফল</text><text id="ar" x="190" y="167" text-anchor="middle" font-size="18" font-weight="700" fill="#ffd54a">০.০০ একর</text></g><path class="a" d="M110 90 L250 80 L270 210 L120 225 Z" fill="url(#prc)" style="--t:6.9s"/><path class="d" pathLength="1" d="M110 90 L250 80 L270 210 L120 225 Z" fill="none" stroke="rgba(6,40,20,.4)" stroke-width="9" stroke-linejoin="round" style="--t:6.8s;--du:1.2s"/><path class="d" pathLength="1" d="M110 90 L250 80 L270 210 L120 225 Z" fill="none" stroke="#fff" stroke-width="4.5" stroke-linejoin="round" style="--t:6.8s;--du:1.2s"/><path class="sp" pathLength="1" d="M110 90 L250 80 L270 210 L120 225 Z" fill="none" stroke="#ffe58a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path class="d" pathLength="1" d="M110 90 L30 95 L25 230 L120 225" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2.2" stroke-linejoin="round" style="--t:7.6s;--du:.6s"/><path class="d" pathLength="1" d="M250 80 L360 85 L350 215 L270 210" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2.2" stroke-linejoin="round" style="--t:7.8s;--du:.6s"/><path class="d" pathLength="1" d="M110 90 L115 28 L245 22 L250 80" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2.2" stroke-linejoin="round" style="--t:8.0s;--du:.6s"/><path class="d" pathLength="1" d="M120 225 L125 290 L275 285 L270 210" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2.2" stroke-linejoin="round" style="--t:8.2s;--du:.6s"/><g class="p" style="--t:8.2s"><rect x="42.0" y="148" width="56" height="20" rx="10" fill="rgba(6,40,20,.85)"/><text x="70" y="162" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">দাগ ৪৫৫</text></g><g class="p" style="--t:8.4s"><rect x="284.0" y="136" width="56" height="20" rx="10" fill="rgba(6,40,20,.85)"/><text x="312" y="150" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">দাগ ৪৫৭</text></g><g class="p" style="--t:8.6s"><rect x="152.0" y="46" width="56" height="20" rx="10" fill="rgba(6,40,20,.85)"/><text x="180" y="60" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">দাগ ৪৫৩</text></g><g class="p" style="--t:8.8s"><rect x="170.0" y="244" width="56" height="20" rx="10" fill="rgba(6,40,20,.85)"/><text x="198" y="258" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">দাগ ৪৫৮</text></g><g class="pil" style="--t:7.3s"><ellipse cx="110" cy="97" rx="8" ry="3.2" fill="rgba(0,40,10,.35)"/><rect x="105" y="77" width="10" height="20" rx="2" fill="url(#pgp)" stroke="#0d7a4e" stroke-width="1.8"/><ellipse cx="110" cy="77" rx="5" ry="2.2" fill="#fff" stroke="#0d7a4e" stroke-width="1.4"/></g><g class="pil" style="--t:7.45s"><ellipse cx="250" cy="87" rx="8" ry="3.2" fill="rgba(0,40,10,.35)"/><rect x="245" y="67" width="10" height="20" rx="2" fill="url(#pgp)" stroke="#0d7a4e" stroke-width="1.8"/><ellipse cx="250" cy="67" rx="5" ry="2.2" fill="#fff" stroke="#0d7a4e" stroke-width="1.4"/></g><g class="pil" style="--t:7.6s"><ellipse cx="270" cy="217" rx="8" ry="3.2" fill="rgba(0,40,10,.35)"/><rect x="265" y="197" width="10" height="20" rx="2" fill="url(#pgp)" stroke="#0d7a4e" stroke-width="1.8"/><ellipse cx="270" cy="197" rx="5" ry="2.2" fill="#fff" stroke="#0d7a4e" stroke-width="1.4"/></g><g class="pil" style="--t:7.75s"><ellipse cx="120" cy="232" rx="8" ry="3.2" fill="rgba(0,40,10,.35)"/><rect x="115" y="212" width="10" height="20" rx="2" fill="url(#pgp)" stroke="#0d7a4e" stroke-width="1.8"/><ellipse cx="120" cy="212" rx="5" ry="2.2" fill="#fff" stroke="#0d7a4e" stroke-width="1.4"/></g><circle class="pulse" cx="190" cy="155" r="30" fill="none" stroke="#ffc933" stroke-width="3"/><g class="p" style="--t:8.1s"><rect x="130" y="139" width="120" height="34" rx="10" fill="#ffc933" stroke="#fff" stroke-width="2.2"/><text x="190" y="162" text-anchor="middle" font-size="17" font-weight="700" fill="#1a1200">দাগ ৪৫৬</text></g><g class="p" style="--t:8.6s"><g transform="rotate(-7 292 268)"><rect x="232" y="251" width="122" height="34" rx="9" fill="rgba(255,255,255,.95)" stroke="#0d7a4e" stroke-width="3"/><text x="293" y="273" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0d7a4e">✔ সীমানা নির্ধারিত</text></g></g><g class="a" style="--t:7s"><path d="M372 56 L372 28 M372 28 l-6 9 M372 28 l6 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="372" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">উ</text></g></svg><div class="pt"><svg class="pfg" viewBox="0 0 36 24"><rect width="36" height="24" rx="3" fill="#006a4e"/><circle cx="16" cy="12" r="7" fill="#f42a41"/></svg><b>ভূমি সহায়ক</b><span>আপনার জমির তথ্য, সহজ বাংলায়</span></div></div></div><div class="pre-c"><span>লোড হচ্ছে</span><b id="pc">০</b></div><div class="pre-l" id="pl"></div></div>
+<div class="cur" id="cur" aria-hidden="true"><i></i></div>
+<div class="prog" id="pg"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="i-rule" viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a3 3 0 0 0-5 1.5c0 3 5 1.5 5 4.5a3 3 0 0 1-5 1.5M12 6v1.5M12 16.5V18"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+</defs></svg>
+
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="#"><span class="logo"><svg viewBox="0 0 24 24"><path d="M3 18 9 6l5 9 3-5 4 8z"/></svg></span>ভূমি সহায়ক</a>
+  <button class="burger" id="bg" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="mn"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="menu" id="mn" aria-label="প্রধান মেনু">
+    <a href="#tool">টুল</a><a href="#kaj">ধাপে ধাপে</a><a href="#guide">গাইড</a><a href="#info">তথ্য কেন্দ্র</a><a href="#jela">জেলা</a><a href="#trust">নির্ভরযোগ্যতা</a>
+    <a class="cta" href="khatian-pro.html">খতিয়ান প্রো</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="hero"><svg class="geo" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="hg" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern></defs><rect width="1200" height="600" fill="url(#hg)"/><rect class="s s1" x="90" y="70" width="120" height="120"/><polygon class="s s2" points="1020,60 1120,230 920,230"/><polygon class="s s3" points="640,480 700,445 760,480 760,545 700,580 640,545"/><circle class="s s4" cx="1010" cy="470" r="64" stroke-dasharray="4 8"/><path class="s s3" d="M150 430h60l30 52-30 52h-60l-30-52z"/></svg><canvas class="net" id="net" aria-hidden="true"></canvas><div class="wrap">
+  <div>
+    <h1 class="rise">জমির কাগজ আর হিসাব, সহজ বাংলায়</h1>
+    <p class="lead rise d2">নামজারি, খতিয়ান, খাজনা ও ওয়ারিশ ভাগের ধাপ এবং হিসাবের টুল এক জায়গায়। লগইন লাগে না, কোনো টাকা লাগে না।</p>
+    <form class="search rise d2" id="sf" role="search">
+      <input id="q" type="search" placeholder="যেমন: নামজারি, খাজনা, ওয়ারিশ" aria-label="খুঁজুন" autocomplete="off">
+      <button type="submit">খুঁজুন</button>
+    </form>
+    <div class="chips" role="group" aria-label="সাধারণ সমস্যা">
+      <button type="button" data-q="নামজারি">নামজারি</button><button type="button" data-q="কেনা">জমি কেনা</button>
+      <button type="button" data-q="ওয়ারিশ">ওয়ারিশ ভাগ</button><button type="button" data-q="খাজনা">খাজনা</button><button type="button" data-q="বিরোধ">দখল ও বিরোধ</button>
+    </div>
+    <div id="results" aria-live="polite"></div>
+  </div>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 420 320">
+      <defs><clipPath id="cp"><rect width="420" height="320" rx="12"/></clipPath>
+      <pattern id="gr" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" stroke-opacity=".07"/></pattern>
+      <linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+      <g clip-path="url(#cp)">
+        <rect width="420" height="320" fill="#0c2240"/><rect width="420" height="320" fill="url(#gr)"/>
+        <g class="rot"><circle cx="210" cy="160" r="150" fill="none" stroke="#e8c068" stroke-opacity=".4" stroke-dasharray="2 9"/><circle cx="210" cy="160" r="118" fill="none" stroke="#fff" stroke-opacity=".12"/><path d="M210 4v26M210 290v26M54 160h26M340 160h26" stroke="#e8c068" stroke-width="2"/></g>
+        <g class="dm" fill="none" stroke="#e8c068" stroke-width="1.5" stroke-linecap="round"><path pathLength="1" d="M24 16H396M24 10v12M396 10v12"/><path pathLength="1" d="M10 28V212M4 28h12M4 212h12"/></g>
+        <g stroke="#e8c068" stroke-width="2" stroke-linejoin="round">
+          <path class="pl" style="--i:0" pathLength="1" d="M24 30h140l-8 96H30z" fill="#3fc48c" fill-opacity=".28"/>
+          <path class="pl" style="--i:1" pathLength="1" d="M164 30h112l10 88-130 8z" fill="#9ad66b" fill-opacity=".25"/>
+          <path class="pl" style="--i:2" pathLength="1" d="M276 30h120v92l-110-4z" fill="#e8c068" fill-opacity=".3"/>
+          <path class="pl" style="--i:3" pathLength="1" d="M30 128h126l-6 82H40z" fill="#6fa8e8" fill-opacity=".25"/>
+          <path class="pl" style="--i:4" pathLength="1" d="M156 128l130-8 14 90-150-4z" fill="#3fc48c" fill-opacity=".38"/>
+          <path class="pl" style="--i:5" pathLength="1" d="M286 120l110 4-8 88-88 2z" fill="#e8a068" fill-opacity=".28"/></g>
+        <g fill="#fff"><path class="gl" style="--i:0" d="M24 30h140l-8 96H30z"/><path class="gl" style="--i:1" d="M164 30h112l10 88-130 8z"/><path class="gl" style="--i:2" d="M276 30h120v92l-110-4z"/><path class="gl" style="--i:5" d="M286 120l110 4-8 88-88 2z"/><path class="gl" style="--i:4" d="M156 128l130-8 14 90-150-4z"/><path class="gl" style="--i:3" d="M30 128h126l-6 82H40z"/></g>
+        <g font-size="15" font-weight="700" fill="#fff" text-anchor="middle">
+          <text class="lb" style="--i:0" x="94" y="84">দাগ ২২৭</text><text class="lb" style="--i:1" x="222" y="82">দাগ ২২৮</text><text class="lb" style="--i:2" x="338" y="82">দাগ ২২৯</text>
+          <text class="lb" style="--i:3" x="92" y="174">দাগ ২৩০</text><text class="lb" style="--i:4" x="222" y="176">দাগ ২৩১</text><text class="lb" style="--i:5" x="342" y="172">দাগ ২৩২</text></g>
+        <g class="pin"><circle class="ring" cx="274" cy="198" r="6" fill="none" stroke="#ff8a7a" stroke-width="2"/>
+          <path d="M274 198c-9-11-14-17-14-24a14 14 0 0 1 28 0c0 7-5 13-14 24z" fill="#e0483b" stroke="#fff" stroke-width="2"/><circle cx="274" cy="174" r="5" fill="#fff"/></g>
+        <g class="bd"><rect x="272" y="254" width="134" height="46" rx="12" fill="#0a1828" stroke="#e8c068" stroke-width="1.5"/><circle cx="296" cy="277" r="10" fill="#0d7a4e"/>
+          <path class="ck" pathLength="1" d="m291 277 4 4 7-8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="312" y="283" font-size="15" font-weight="700" fill="#fff">খতিয়ান ১</text></g>
+        <rect class="sw" x="-130" y="0" width="130" height="320" fill="url(#sw)"/>
+      </g>
+    </svg>
+  </div>
+</div></div>
+
+<div class="wrap stats"><div class="grid" id="st">
+  <div class="stat"><b data-n="64">০</b><span>জেলার পেজ পরিকল্পিত</span></div>
+  <div class="stat"><b data-n="8">০</b><span>বিভাগ</span></div>
+  <div class="stat"><b>০ টাকা</b><span>ব্যবহারের খরচ</span></div>
+  <div class="stat"><b>লগইন নেই</b><span>তথ্য থাকে আপনার ফোনে</span></div>
+</div></div>
+
+<div class="tick" aria-hidden="true"><div class="tk"><span>শতাংশ</span><span>কাঠা</span><span>বিঘা</span><span>একর</span><span>আনা</span><span>গন্ডা</span><span>কড়া</span><span>ক্রান্তি</span><span>দাগ</span><span>খতিয়ান</span><span>মৌজা</span><span>পর্চা</span><span>শতাংশ</span><span>কাঠা</span><span>বিঘা</span><span>একর</span><span>আনা</span><span>গন্ডা</span><span>কড়া</span><span>ক্রান্তি</span><span>দাগ</span><span>খতিয়ান</span><span>মৌজা</span><span>পর্চা</span></div></div>
+
+<section id="tool"><div class="wrap">
+  <div class="sh rv"><div><h2>হিসাবের টুল</h2><p>ফোন বা কম্পিউটারে সরাসরি চলে</p></div></div>
+  <div class="cards">
+    <a class="card live rv" href="khatian-pro.html"><div class="ic"><svg class="i"><use href="#i-users"/></svg></div><span class="badge">চালু</span><h3>খতিয়ান প্রো</h3><p>ওয়ারিশ ভাগ, বিক্রয়, ক্রয় ও সমন্বয়ের হিসাব। ভুল থাকলে সেই ঘর দেখিয়ে দেয়।</p><span class="more">টুলটি খুলুন</span></a>
+    <a class="card live rv" href="land-unit-converter.html"><div class="ic"><svg class="i"><use href="#i-rule"/></svg></div><span class="badge">চালু</span><h3>জমির একক কনভার্টার</h3><p>শতাংশ, কাঠা, বিঘা, একর ও আনা-গন্ডার রূপান্তর।</p><span class="more">টুলটি খুলুন</span></a>
+    <a class="card live rv" href="bhumi-khajna.html"><div class="ic"><svg class="i"><use href="#i-coin"/></svg></div><span class="badge">চালু</span><h3>খাজনা হিসাব</h3><p>বর্তমান হারে খাজনা ও বকেয়ার হিসাব, সূত্রসহ।</p><span class="more">টুলটি খুলুন</span></a>
+    <div class="card rv"><div class="ic"><svg class="i"><use href="#i-check"/></svg></div><span class="badge soon">আসছে</span><h3>কাগজপত্র চেকলিস্ট</h3><p>নামজারি, বিক্রয়, হেবা ও বণ্টনের কাগজের তালিকা।</p></div>
+    <div class="card rv"><div class="ic"><svg class="i"><use href="#i-doc"/></svg></div><span class="badge soon">আসছে</span><h3>ওয়ারিশ শেয়ার</h3><p>ধর্মভেদে উত্তরাধিকার অংশের হিসাব।</p></div>
+    <div class="card rv"><div class="ic"><svg class="i"><use href="#i-compass"/></svg></div><span class="badge soon">আসছে</span><h3>সমস্যা বাছাই</h3><p>কয়েকটি প্রশ্নের উত্তরে সঠিক গাইডে পৌঁছান।</p></div>
+  </div>
+</div></section>
+
+<section id="kaj"><div class="wrap">
+  <div class="sh rv"><div><h2>আপনার কাজ বাছুন</h2><p>সাধারণ ধাপগুলো এক নজরে</p></div></div>
+  <div class="tabs rv">
+    <div class="tl" role="tablist" id="tl">
+      <button role="tab" aria-selected="true" data-t="0">নামজারি</button><button role="tab" aria-selected="false" data-t="1">জমি কেনা</button>
+      <button role="tab" aria-selected="false" data-t="2">ওয়ারিশ ভাগ</button><button role="tab" aria-selected="false" data-t="3">দখল ও বিরোধ</button>
+    </div>
+    <div class="tp" role="tabpanel"><h3>নামজারি করানোর সাধারণ ধাপ</h3><ol class="steps"><li>দলিল, খতিয়ান ও খাজনার রশিদসহ কাগজ গুছিয়ে নিন</li><li>সরকারি অনলাইন পোর্টালে বা ভূমি অফিসে আবেদন করুন</li><li>নোটিশ ও শুনানির তারিখে হাজির থাকুন</li><li>অনুমোদনের পর নতুন খতিয়ান সংগ্রহ করুন</li></ol><p class="note">ফি ও সময় বদলাতে পারে। আবেদনের আগে সরকারি সূত্রে মিলিয়ে নিন।</p></div>
+    <div class="tp" role="tabpanel" hidden><h3>জমি কেনার আগে যাচাই</h3><ol class="steps"><li>বিক্রেতা আসল মালিক কি না খতিয়ান ও দলিলের ধারায় মেলান</li><li>জমি বন্ধক বা মামলায় আছে কি না খোঁজ নিন</li><li>খাজনা ও দখলের অবস্থা সরেজমিনে দেখুন</li><li>নিবন্ধনের পর নামজারি করাতে ভুলবেন না</li></ol><p class="note">বড় লেনদেনে আইনজীবীকে দিয়ে কাগজ দেখিয়ে নিন।</p></div>
+    <div class="tp" role="tabpanel" hidden><h3>ওয়ারিশ ভাগ বোঝার ধাপ</h3><ol class="steps"><li>মৃত ব্যক্তির সব ওয়ারিশের তালিকা করুন</li><li>ধর্ম অনুযায়ী উত্তরাধিকার আইন দেখুন</li><li>খতিয়ান প্রো-তে অংশ বসিয়ে হিসাব মেলান</li><li>প্রয়োজনে ওয়ারিশ সনদ ও বণ্টননামা করুন</li></ol><p class="note">টুলের ফলাফল আনুমানিক। চূড়ান্ত ভাগের আগে বিশেষজ্ঞের পরামর্শ নিন।</p></div>
+    <div class="tp" role="tabpanel" hidden><h3>দখল বা বিরোধ হলে প্রথম করণীয়</h3><ol class="steps"><li>সব দলিল ও খতিয়ানের কপি একসাথে রাখুন</li><li>ঘটনার তারিখসহ লিখিত নোট করুন</li><li>স্থানীয় ভূমি অফিস বা ইউনিয়ন পরিষদে জানান</li><li>জরুরি হলে আইনজীবী বা সরকারি লিগ্যাল এইডে যান</li></ol><p class="note">নিজে আইন হাতে নেবেন না।</p></div>
+  </div>
+</div></section>
+
+<section id="guide"><div class="wrap">
+  <div class="sh rv"><div><h2>গাইড</h2><p>বিস্তারিত গাইড লেখা হচ্ছে</p></div></div>
+  <div class="glist">
+    <div class="g rv"><div><b>অনলাইনে নামজারি</b><span class="d">আবেদন থেকে খতিয়ান পাওয়া পর্যন্ত</span></div><span class="badge soon">আসছে</span></div>
+    <div class="g rv"><div><b>পর্চা বা খতিয়ান তোলা</b><span class="d">অনলাইনে ও অফিসে</span></div><span class="badge soon">আসছে</span></div>
+    <div class="g rv"><div><b>জমি কেনার আগে যাচাই</b><span class="d">মালিকানা, দলিল, খাজনা, দখল</span></div><span class="badge soon">আসছে</span></div>
+    <div class="g rv"><div><b>ওয়ারিশ সনদ ও উত্তরাধিকার</b><span class="d">কে কতটুকু পায়</span></div><span class="badge soon">আসছে</span></div>
+  </div>
+</div></section>
+
+<section id="jela"><div class="wrap">
+  <div class="sh rv"><div><h2>আপনার জেলা</h2><p>বিভাগ ও জেলা বাছুন</p></div></div>
+  <div class="jbox rv">
+    <div class="jf">
+      <div><label for="bv">বিভাগ</label><select id="bv"></select></div>
+      <div><label for="jl">জেলা</label><select id="jl"></select></div>
+      <button type="button" id="go">জেলার তথ্য দেখুন</button>
+    </div>
+    <div class="jr" id="jr"><h3>৬৪ জেলার পেজ আসছে</h3><p>প্রতিটি জেলায় ডিসি, এসি (ল্যান্ড) ও নিবন্ধন অফিসের যোগাযোগ এবং সেই জেলার বিশেষ ভূমি-সমস্যা থাকবে। শুধু যাচাই করা সরকারি তথ্য বসানো হবে।</p></div>
+  </div>
+</div></section>
+
+<section id="info"><div class="wrap">
+  <div class="sh rv"><div><h2>ভূমি তথ্য কেন্দ্র</h2><p>জমি-সংক্রান্ত সব জরুরি তথ্য এক জায়গায়</p></div></div>
+  <div class="hub rv">
+    <div class="hub-t" role="tablist" id="hubT">
+      <button role="tab" aria-selected="true" data-p="0">🗺️ জরিপের ধারা</button>
+      <button role="tab" aria-selected="false" data-p="1">✅ কেনার আগে চেকলিস্ট</button>
+      <button role="tab" aria-selected="false" data-p="2">🏛️ সরকারি সেবা</button>
+      <button role="tab" aria-selected="false" data-p="3">💡 জানেন কি?</button>
+    </div>
+    <div class="hub-p" data-i="0">
+      <h3>খতিয়ান কোন জরিপের?</h3>
+      <p class="sub">নিচের ধাপে ট্যাপ করে প্রতিটি জরিপের পরিচয় দেখুন</p>
+      <div class="sv-tl" role="tablist" id="svT">
+        <button role="tab" aria-selected="true">সিএস</button><button role="tab" aria-selected="false">এসএ</button><button role="tab" aria-selected="false">আরএস</button><button role="tab" aria-selected="false">বিএস</button><button role="tab" aria-selected="false">সিটি জরিপ</button>
+      </div>
+      <div class="sv-card" id="svC"></div>
+      <div class="hub-note">জরিপের সময় অঞ্চলভেদে আলাদা। আপনার এলাকার কোন জরিপের পর্চা চলছে, তা স্থানীয় ভূমি অফিস থেকে নিশ্চিত হয়ে নিন।</div>
+    </div>
+    <div class="hub-p" data-i="1" hidden>
+      <h3>জমি কেনার আগে ৮টি যাচাই</h3>
+      <p class="sub">প্রতিটি কাজ শেষ হলে টিক দিন। আপনার ফোনে সংরক্ষিত থাকবে।</p>
+      <div class="ck-w">
+        <div class="ck-ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="ckF" cx="60" cy="60" r="52"/></svg><b id="ckN">০/৮</b></div>
+        <div><div class="ck-l" id="ckL"></div><div class="ck-ok" id="ckOk">🎉 সব যাচাই শেষ! এবার আইনজীবীর সঙ্গে একবার দলিল দেখিয়ে নিন।</div><button class="ck-rs" id="ckR" type="button">আবার শুরু করুন</button></div>
+      </div>
+      <div class="hub-note">এটি সাধারণ গাইড, আইনি পরামর্শ নয়। বড় লেনদেনে অভিজ্ঞ আইনজীবীর পরামর্শ নিন।</div>
+    </div>
+    <div class="hub-p" data-i="2" hidden>
+      <h3>সব ভূমি সেবা এক পোর্টালে</h3>
+      <p class="sub">ভূমি মন্ত্রণালয়ের একীভূত পোর্টালে একবার নিবন্ধন করলেই সব সেবা পাওয়া যায়।</p>
+      <div class="sv-gr">
+        <a class="sv-it" href="https://mutation.land.gov.bd/" target="_blank" rel="noopener"><i>📝</i><div><b>ই-নামজারি</b><span>নামজারির আবেদন ও অবস্থা দেখা</span></div><u aria-hidden="true">↗</u></a>
+        <a class="sv-it" href="https://ldtax.gov.bd/" target="_blank" rel="noopener"><i>💰</i><div><b>ভূমি উন্নয়ন কর</b><span>অনলাইনে খাজনা দেওয়া ও দাখিলা</span></div><u aria-hidden="true">↗</u></a>
+        <a class="sv-it" href="https://dlrms.land.gov.bd/" target="_blank" rel="noopener"><i>📜</i><div><b>খতিয়ান / পর্চা</b><span>খতিয়ান অনুসন্ধান ও কপি</span></div><u aria-hidden="true">↗</u></a>
+        <a class="sv-it" href="https://free.mouzamap.tech/" target="_blank" rel="noopener"><i>🗺️</i><div><b>মৌজা ম্যাপ <small class="sv-bd">বেসরকারি</small></b><span>দাগ ও সীমানার মানচিত্র</span></div><u aria-hidden="true">↗</u></a>
+      </div>
+      <a class="hub-btn" href="https://land.gov.bd" target="_blank" rel="noopener">land.gov.bd খুলুন ↗</a><span class="hub-hl">সহায়তা: ১৬১২২</span>
+      <div class="hub-note">সরকারি সাইটের ঠিকানা সময়ের সাথে বদলাতে পারে, তাই সবসময় .gov.bd ঠিকানা দেখে নিন। মৌজা ম্যাপের লিংকটি সরকারি নয়, শুধু দেখার সুবিধার জন্য। আবেদন বা পেমেন্ট শুধু .gov.bd সাইটে করবেন।</div>
+    </div>
+    <div class="hub-p" data-i="3" hidden>
+      <h3>জমির হিসাব, সহজ কথায়</h3>
+      <p class="sub">একটি তথ্য পড়ুন, তারপর নিজেই রূপান্তর করে দেখুন</p>
+      <div class="fx">
+        <div class="fx-c"><small id="fxN">তথ্য ১/৬</small><p id="fxT"></p><button type="button" id="fxB">পরের তথ্য ›</button></div>
+        <div class="cv"><h4>দ্রুত রূপান্তর</h4>
+          <div class="rw"><input id="cvV" type="number" inputmode="decimal" min="0" step="any" value="1" aria-label="পরিমাণ"><select id="cvU" aria-label="একক"><option value="43560">একর</option><option value="435.6">শতক</option><option value="1">বর্গফুট</option><option value="10.7639">বর্গমিটার</option></select></div>
+          <ul id="cvO"></ul>
+          <a class="hub-btn" href="land-unit-converter.html" style="margin-top:12px;padding:9px 14px;font-size:14.5px">কাঠা, বিঘাসহ পূর্ণ টুল →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+<section id="trust"><div class="wrap">
+  <div class="sh rv"><div><h2>কেন ভরসা করবেন</h2></div></div>
+  <div class="trust">
+    <div class="card rv"><h3>সূত্রসহ তথ্য</h3><p>প্রতিটি তথ্যের পাশে সরকারি উৎসের লিংক ও হালনাগাদের তারিখ থাকবে।</p></div>
+    <div class="card rv"><h3>আপনার তথ্য আপনার কাছে</h3><p>নাম ও জমির পরিমাণ শুধু আপনার ব্রাউজারে থাকে, কোনো সার্ভারে যায় না।</p></div>
+    <div class="card rv"><h3>বিজ্ঞাপনহীন ও বিনামূল্যে</h3><p>কোনো বিজ্ঞাপন নেই, কোনো টাকা লাগে না।</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <div><h4>ভূমি সহায়ক</h4><p>বাংলাদেশের জমি-সংক্রান্ত তথ্য ও টুল, সহজ বাংলায়।</p></div>
+    <div><h4>টুল</h4><a href="khatian-pro.html">খতিয়ান প্রো</a><a href="#tool">সব টুল</a></div>
+    <div><h4>শিখুন</h4><a href="#kaj">ধাপে ধাপে</a><a href="#guide">গাইড</a><a href="#jela">জেলা</a></div>
+    <div><h4>সাইট</h4><a href="#trust">উৎস নীতি</a><a href="#trust">গোপনীয়তা</a><a href="#trust">ভুল জানান</a></div>
+  </div>
+  <div class="cta-band"><h3>আপনার হিসাব এখনই শুরু করুন</h3><a class="mag" href="khatian-pro.html">খতিয়ান প্রো খুলুন</a></div>
+  <p class="disc">এই সাইটের তথ্য আইনি পরামর্শ নয়। জটিল ক্ষেত্রে আইনজীবী বা এসি (ল্যান্ড) অফিসে যোগাযোগ করুন।</p>
+  <div class="big" id="bigword" aria-hidden="true">ভূমি সহায়ক</div>
+</div></footer>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var bg=$('#bg'),mn=$('#mn');
+bg.addEventListener('click',function(){var o=mn.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+mn.addEventListener('click',function(e){if(e.target.tagName==='A'){mn.classList.remove('open');bg.setAttribute('aria-expanded','false')}});
+
+var items=[
+{t:'খতিয়ান প্রো',k:'ওয়ারিশ ভাগ বিক্রয় কেনা সমন্বয় হিসাব খতিয়ান',y:'টুল',u:'khatian-pro.html'},
+{t:'জমির একক কনভার্টার',k:'শতাংশ কাঠা বিঘা একর আনা গন্ডা',y:'টুল',u:'land-unit-converter.html'},
+{t:'খাজনা হিসাব',k:'খাজনা ভূমি উন্নয়ন কর বকেয়া',y:'টুল'},
+{t:'কাগজপত্র চেকলিস্ট',k:'নামজারি বিক্রয় হেবা বণ্টন কাগজ',y:'টুল'},
+{t:'অনলাইনে নামজারি',k:'নামজারি মিউটেশন খতিয়ান',y:'গাইড'},
+{t:'পর্চা বা খতিয়ান তোলা',k:'পর্চা খতিয়ান কপি',y:'গাইড'},
+{t:'জমি কেনার আগে যাচাই',k:'কেনা কিনতে দলিল মালিকানা',y:'গাইড'},
+{t:'ওয়ারিশ সনদ ও উত্তরাধিকার',k:'ওয়ারিশ উত্তরাধিকার সনদ ভাগ',y:'গাইড'},
+{t:'দখল ও বিরোধ',k:'বিরোধ দখল জবরদখল সীমানা',y:'গাইড'}];
+var q=$('#q'),res=$('#results');
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function run(v){v=v.trim();if(!v){res.innerHTML='';return}
+  var h=items.filter(function(i){return (i.t+' '+i.k).indexOf(v)>-1});
+  if(!h.length){res.innerHTML='<div class="empty">“'+esc(v)+'” নিয়ে কিছু পাওয়া যায়নি। যেমন নামজারি বা খাজনা লিখে দেখুন।</div>';return}
+  res.innerHTML='<ul>'+h.map(function(i){return i.u?'<li><a href="'+i.u+'"><span>'+esc(i.t)+'</span><span class="tg">'+i.y+' · চালু</span></a></li>':'<li><div class="s"><span>'+esc(i.t)+'</span><span class="tg">'+i.y+' · আসছে</span></div></li>'}).join('')+'</ul>'}
+$('#sf').addEventListener('submit',function(e){e.preventDefault();run(q.value)});
+q.addEventListener('input',function(){run(q.value)});
+[].forEach.call(document.querySelectorAll('.chips button'),function(b){b.addEventListener('click',function(){q.value=b.getAttribute('data-q');run(q.value)})});
+
+var tabs=[].slice.call(document.querySelectorAll('#tl button')),panels=[].slice.call(document.querySelectorAll('.tp'));
+tabs.forEach(function(b,i){b.addEventListener('click',function(){tabs.forEach(function(x,j){x.setAttribute('aria-selected',i===j);panels[j].hidden=i!==j})})});
+
+var D={'ঢাকা':'ঢাকা,গাজীপুর,নারায়ণগঞ্জ,নরসিংদী,মানিকগঞ্জ,মুন্সীগঞ্জ,টাঙ্গাইল,কিশোরগঞ্জ,ফরিদপুর,গোপালগঞ্জ,মাদারীপুর,রাজবাড়ী,শরীয়তপুর',
+'চট্টগ্রাম':'চট্টগ্রাম,কক্সবাজার,কুমিল্লা,ফেনী,ব্রাহ্মণবাড়িয়া,চাঁদপুর,লক্ষ্মীপুর,নোয়াখালী,রাঙামাটি,খাগড়াছড়ি,বান্দরবান',
+'রাজশাহী':'রাজশাহী,নাটোর,নওগাঁ,চাঁপাইনবাবগঞ্জ,পাবনা,সিরাজগঞ্জ,বগুড়া,জয়পুরহাট',
+'খুলনা':'খুলনা,বাগেরহাট,সাতক্ষীরা,যশোর,নড়াইল,মাগুরা,ঝিনাইদহ,কুষ্টিয়া,চুয়াডাঙ্গা,মেহেরপুর',
+'বরিশাল':'বরিশাল,ভোলা,পটুয়াখালী,পিরোজপুর,বরগুনা,ঝালকাঠি','সিলেট':'সিলেট,মৌলভীবাজার,হবিগঞ্জ,সুনামগঞ্জ',
+'রংপুর':'রংপুর,দিনাজপুর,গাইবান্ধা,কুড়িগ্রাম,লালমনিরহাট,নীলফামারী,পঞ্চগড়,ঠাকুরগাঁও','ময়মনসিংহ':'ময়মনসিংহ,জামালপুর,শেরপুর,নেত্রকোনা'};
+var bv=$('#bv'),jl=$('#jl'),jr=$('#jr');
+Object.keys(D).forEach(function(k){var o=document.createElement('option');o.textContent=k;bv.appendChild(o)});
+function fill(){jl.innerHTML='';D[bv.value].split(',').forEach(function(n){var o=document.createElement('option');o.textContent=n;jl.appendChild(o)})}
+bv.addEventListener('change',fill);fill();
+$('#go').addEventListener('click',function(){jr.innerHTML='<h3>'+jl.value+' জেলা, '+bv.value+' বিভাগ</h3><p>এই জেলার পেজ তৈরি হচ্ছে। যাচাই করা সরকারি তথ্য পাওয়া গেলেই ভূমি অফিসের যোগাযোগ এখানে যোগ হবে।</p>'});
+
+var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var bn='০১২৩৪৫৬৭৮৯';function toBn(n){return String(n).replace(/\d/g,function(d){return bn[d]})}
+[].forEach.call(document.querySelectorAll('[data-n]'),function(el){
+  var n=+el.getAttribute('data-n');if(rm){el.textContent=toBn(n);return}
+  var s=null;function f(t){if(!s)s=t;var p=Math.min((t-s)/1200,1);el.textContent=toBn(Math.round(n*p));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)});
+var rv=[].slice.call(document.querySelectorAll('.rv'));
+if('IntersectionObserver' in window&&!rm){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(function(){t.style.transitionDelay='0s'},1500)}})},{threshold:0,rootMargin:'0px 0px -8% 0px'});rv.forEach(function(e){io.observe(e)})}
+else rv.forEach(function(e){e.classList.add('in')});
+var pgb=$('#pg');function pr(){var h=document.documentElement.scrollHeight-innerHeight;pgb.style.transform='scaleX('+(h>0?Math.min(scrollY/h,1):0)+')'}
+addEventListener('scroll',pr,{passive:true});pr();
+[].forEach.call(document.querySelectorAll('.card,.g'),function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+if(!rm){rv.forEach(function(e){var k=[].indexOf.call(e.parentNode.children,e);e.style.transitionDelay=(k%6*90)+'ms'});
+ if(matchMedia('(hover:hover)').matches){var hero=$('.hero'),sv=$('.art svg');
+  hero.addEventListener('pointermove',function(e){var r=sv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;sv.style.transform='perspective(800px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg)'});
+  hero.addEventListener('pointerleave',function(){sv.style.transform=''})}}
+/* cinematic */
+var root=document.documentElement,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+function go(){root.classList.add('go')}
+var pre=$('#pre'),pc=$('#pc'),pl=$('#pl');
+if(!pre||rm){if(pre)pre.remove();go()}
+else{(function(){var D=10000,t0=performance.now(),done=false,cur=-1,ar=$('#ar'),ph=$('#ph'),PH=[[0,'১. জমির তথ্য নথিভুক্ত হচ্ছে'],[3300,'২. জমি মাপা হচ্ছে'],[6700,'৩. দাগ ও সীমানা নির্ধারণ']];
+ function bnS(s){return String(s).replace(/[0-9]/g,function(d){return '০১২৩৪৫৬৭৮৯'.charAt(d)})}
+ function fin(){if(done)return;done=true;pre.classList.add('out');setTimeout(go,450);setTimeout(function(){pre.remove()},1600)}
+ var sk=$('#psk');if(sk)sk.addEventListener('click',fin);
+ pre.classList.add('run');
+ (function tick(t){if(done)return;var e=Math.max(t-t0,0),p=Math.min(e/D,1),i=0;
+  for(var k=0;k<PH.length;k++)if(e>=PH[k][0])i=k;
+  if(i!==cur){cur=i;ph.textContent=PH[i][1];ph.style.animation='none';void ph.offsetWidth;ph.style.animation=''}
+  if(e>=9000)pre.classList.add('end');
+  if(ar)ar.textContent=bnS((0.33*Math.min(Math.max((e-5700)/1000,0),1)).toFixed(2))+' একর';
+  pc.textContent=bnS(Math.round(p*100));pl.style.width=(p*100)+'%';
+  if(p<1)requestAnimationFrame(tick);else fin()})(t0)})()}
+
+[].forEach.call(mn.querySelectorAll('a'),function(a,i){a.style.setProperty('--k',i)});
+var h1=$('.hero h1');if(h1&&!rm){var ttl=h1.textContent.trim();h1.setAttribute('aria-label',ttl);h1.innerHTML=ttl.split(/\s+/).map(function(w,i){return '<span class="w" aria-hidden="true"><span style="--k:'+i+'">'+w+'</span></span>'}).join(' ')}
+var hero=$('.hero'),cv=$('#net'),c2=cv.getContext('2d'),mx=-999,my=-999,pts=[],W=0,H=0,vis=true;
+function size(){var r=hero.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;c2.setTransform(d,0,0,d,0,0);
+ var n=Math.min(Math.round(W*H/15000),70);pts=[];for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4})}
+function net(){c2.clearRect(0,0,W,H);
+ for(var i=0;i<pts.length;i++){var a=pts[i];if(!rm){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1}
+  for(var j=i+1;j<pts.length;j++){var b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy);if(d<125){c2.strokeStyle='rgba(232,192,104,'+((1-d/125)*.34)+')';c2.lineWidth=1;c2.beginPath();c2.moveTo(a.x,a.y);c2.lineTo(b.x,b.y);c2.stroke()}}
+  var mdx=a.x-mx,mdy=a.y-my,md=Math.sqrt(mdx*mdx+mdy*mdy);if(md<170){c2.strokeStyle='rgba(255,255,255,'+((1-md/170)*.55)+')';c2.beginPath();c2.moveTo(a.x,a.y);c2.lineTo(mx,my);c2.stroke()}
+  c2.fillStyle='rgba(232,192,104,.85)';c2.beginPath();c2.arc(a.x,a.y,1.8,0,6.283);c2.fill()}}
+size();addEventListener('resize',size);
+hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+hero.addEventListener('pointerleave',function(){mx=my=-999});
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(hero);
+if(fine&&!rm){var cur=$('#cur'),cx=0,cy2=0,tx=0,ty=0;
+ addEventListener('pointermove',function(e){if(!e.clientX&&!e.clientY)return;tx=e.clientX;ty=e.clientY;cur.classList.add('on')});
+ document.addEventListener('pointerover',function(e){cur.classList.toggle('big',!!(e.target.closest&&e.target.closest('a,button,.card,.g,select,input')))});
+ (function cl(){cx+=(tx-cx)*.18;cy2+=(ty-cy2)*.18;cur.style.transform='translate3d('+cx+'px,'+cy2+'px,0)';requestAnimationFrame(cl)})();
+ [].forEach.call(document.querySelectorAll('.cta,.search button,.mag,.chips button'),function(m){m.addEventListener('pointermove',function(e){var r=m.getBoundingClientRect();m.style.transform='translate('+((e.clientX-r.left-r.width/2)*.28)+'px,'+((e.clientY-r.top-r.height/2)*.4)+'px)'});m.addEventListener('pointerleave',function(){m.style.transform=''})})}
+var sec=$('#tool'),track=sec.querySelector('.cards'),hzp=document.createElement('div'),hzMax=0,hzOn=false;hzp.className='hzp';hzp.innerHTML='<i></i>';track.parentNode.appendChild(hzp);
+function hzSet(){var on=!rm&&matchMedia('(min-width:900px) and (hover:hover)').matches;
+ if(on){sec.classList.add('hz');track.style.transform='';var left=track.getBoundingClientRect().left;hzMax=Math.max(0,track.scrollWidth-(innerWidth-left)+20);
+  if(hzMax>0){sec.style.height=(innerHeight-64+hzMax)+'px';hzOn=true;return}}
+ sec.classList.remove('hz');sec.style.height='';track.style.transform='';hzOn=false}
+hzSet();addEventListener('resize',hzSet);addEventListener('load',hzSet);setTimeout(hzSet,1500);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(hzSet);
+var tick2=$('.tick'),tk=$('.tk'),mq=0,cs=scrollY,bw=$('#bigword'),tp=$('.hero .wrap>div'),geo=$('.geo'),hp=hzp.firstChild;
+if(!rm)tick2.classList.add('jsm');
+function loop(){requestAnimationFrame(loop);if(document.hidden)return;
+ if(vis)net();
+ if(rm)return;
+ var v=scrollY-cs;cs+=v*.09;v=scrollY-cs;
+ mq+=.6+Math.abs(v)*.06;var half=tk.scrollWidth/2;tk.style.transform='translateX('+(-(mq%half))+'px) skewX('+Math.max(-12,Math.min(12,-v*.12))+'deg)';
+ if(cs<innerHeight*1.3){tp.style.transform='translate3d(0,'+(cs*.06)+'px,0)';geo.style.transform='translate3d(0,'+(cs*.22)+'px,0)'}
+ if(hzOn){var r=sec.getBoundingClientRect(),p=Math.max(0,Math.min(1,(64-r.top)/hzMax));track.style.transform='translate3d('+(-p*hzMax)+'px,0,0)';hp.style.transform='scaleX('+p+')'}
+ var br=bw.getBoundingClientRect(),q=Math.max(0,Math.min(1,(innerHeight-br.top)/(innerHeight*.6)));bw.style.transform='translate3d(0,'+((1-q)*70)+'px,0)'}
+loop();
+})();
+</script>
+<script>
+(function(){
+ var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+ function bn(n){return String(n).replace(/[0-9]/g,function(d){return '০১২৩৪৫৬৭৮৯'.charAt(d)})}
+ var ht=$$('#hubT button'),hp=$$('.hub-p');
+ ht.forEach(function(b,i){b.addEventListener('click',function(){ht.forEach(function(x,j){x.setAttribute('aria-selected',i===j);hp[j].hidden=i!==j})})});
+ var SV=[['সিএস (ক্যাডাস্ট্রাল সার্ভে)','প্রায় ১৮৮৮ – ১৯৪০','ব্রিটিশ আমলের প্রথম পূর্ণাঙ্গ জরিপ। এখনো মালিকানার মূল ধারা বুঝতে সবচেয়ে পুরনো ভিত্তি হিসেবে দেখা হয়।'],
+ ['এসএ (স্টেট অ্যাকুইজিশন জরিপ)','প্রায় ১৯৫৬ – ১৯৬২','১৯৫০ সালের রাষ্ট্রীয় অধিগ্রহণ ও প্রজাস্বত্ব আইনের পর হওয়া জরিপ। জমিদারি ব্যবস্থা শেষ হওয়ার পর প্রজাদের নামে রেকর্ড হয়।'],
+ ['আরএস (রিভিশনাল সার্ভে)','অঞ্চলভেদে ভিন্ন','আগের জরিপের পর হালনাগাদ করা রেকর্ড। কিছু এলাকায় এসএ-এর পর আরএস পর্চা চলে।'],
+ ['বিএস (বাংলাদেশ সার্ভে)','স্বাধীনতার পর','নতুন করে হওয়া জরিপ। যেসব এলাকায় সম্পন্ন হয়েছে, সেখানে বিএস পর্চাই এখন সর্বশেষ রেকর্ড।'],
+ ['সিটি জরিপ','শহর এলাকা','ঢাকা, চট্টগ্রামের মতো শহর এলাকার জন্য আলাদা জরিপ। শহরের জমির রেকর্ড এই জরিপের পর্চায় মেলে।']];
+ var st=$$('#svT button'),sc=$('#svC');
+ function showSv(i){st.forEach(function(b,j){b.setAttribute('aria-selected',i===j)});var d=SV[i];sc.style.animation='none';void sc.offsetWidth;sc.style.animation='';sc.innerHTML='<b></b><em></em><p></p>';sc.children[0].textContent=d[0];sc.children[1].textContent=d[1];sc.children[2].textContent=d[2]}
+ st.forEach(function(b,i){b.addEventListener('click',function(){showSv(i)})});showSv(0);
+ var CK=['বিক্রেতার পরিচয় ও মালিকানা যাচাই (এনআইডি, ওয়ারিশ হলে ওয়ারিশ সনদ)','বিক্রেতা কীভাবে মালিক হলেন, সেই পূর্ববর্তী দলিলের ধারা দেখা','খতিয়ান বা পর্চা দাগ ধরে মিলিয়ে দেখা','নামজারি (মিউটেশন) হয়েছে কিনা দেখা','ভূমি উন্নয়ন কর (খাজনা) হালনাগাদ কিনা দেখা','মৌজা ম্যাপ ধরে সরেজমিনে সীমানা ও দখল দেখা','বন্ধক, মামলা বা অধিগ্রহণ আছে কিনা খোঁজ নেওয়া','সঠিক মূল্যে রেজিস্ট্রি ও সব খরচের হিসাব করা'];
+ var KEY='bhumi-ck-v1',ck=[];try{ck=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+ var cl=$('#ckL');
+ CK.forEach(function(t,i){var l=document.createElement('label'),c=document.createElement('input'),s=document.createElement('span');c.type='checkbox';c.checked=!!ck[i];s.textContent=t;l.appendChild(c);l.appendChild(s);cl.appendChild(l);c.addEventListener('change',function(){ck[i]=c.checked;try{localStorage.setItem(KEY,JSON.stringify(ck))}catch(e){}upd()})});
+ function upd(){var n=ck.filter(Boolean).length;$('#ckN').textContent=bn(n)+'/'+bn(CK.length);$('#ckF').style.strokeDashoffset=326.7*(1-n/CK.length);$('#ckOk').classList.toggle('on',n===CK.length)}
+ $('#ckR').addEventListener('click',function(){ck=[];try{localStorage.removeItem(KEY)}catch(e){}$$('input',cl).forEach(function(c){c.checked=false});upd()});upd();
+ var FX=['১ একর = ১০০ শতক = ৪৩,৫৬০ বর্গফুট।','১ শতক = ৪৩৫.৬ বর্গফুট, অর্থাৎ প্রায় ৪০.৪৭ বর্গমিটার।','দাগ হলো জরিপে প্রতিটি জমিখণ্ডকে দেওয়া নম্বর। একই খতিয়ানে অনেক দাগ থাকতে পারে।','খতিয়ান হলো মালিকের নামসহ তাঁর জমির দাগ ও পরিমাণের তালিকা।','মৌজা হলো জরিপ ও রেকর্ডের এলাকাভিত্তিক একক। এক মৌজার আলাদা জেএল নম্বর থাকে।','কাঠা ও বিঘার মাপ অঞ্চলভেদে আলাদা হয়, তাই দলিলের মাপ সবসময় বর্গফুট বা শতকে মিলিয়ে নিন।'];
+ var fi=0,fT=$('#fxT'),fN=$('#fxN');
+ function fx(){fN.textContent='তথ্য '+bn(fi+1)+'/'+bn(FX.length);fT.style.animation='none';void fT.offsetWidth;fT.style.animation='';fT.textContent=FX[fi]}
+ $('#fxB').addEventListener('click',function(){fi=(fi+1)%FX.length;fx()});fx();
+ var cv=$('#cvV'),cu=$('#cvU'),co=$('#cvO');
+ function fmt(n){var r=n>=1000?Math.round(n):Math.round(n*100)/100;return bn(r.toLocaleString('en-US'))}
+ function conv(){var v=parseFloat(cv.value)||0,sq=v*parseFloat(cu.value);co.innerHTML='';[['একর',43560],['শতক',435.6],['বর্গফুট',1],['বর্গমিটার',10.7639]].forEach(function(u){var li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('b');a.textContent=u[0];b.textContent=fmt(sq/u[1]);li.appendChild(a);li.appendChild(b);co.appendChild(li)})}
+ cv.addEventListener('input',conv);cu.addEventListener('change',conv);conv();
+})();
+</script>
+</body>
+</html>
