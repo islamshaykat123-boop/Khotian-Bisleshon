@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081225">
+<title>আমার জমির ডিজিটাল ফাইল</title>
+<style>
+:root{--bg:#071225;--panel:#101e37;--line:#233b62;--gold:#e7c45c;--muted:#9aabc5;--text:#edf3ff;--green:#39c58b;--red:#ff7373}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#18315b 0%,#071225 48%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali","Hind Siliguri",sans-serif;min-height:100vh;overflow-x:hidden;position:relative}
+
+/* Background Moving Geometric Canvas */
+#bgGeo{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55}
+
+/* Intro Vault Overlay (2.8s) */
+#vaultIntro{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 50%,#14294f 0%,#050d1c 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:opacity .65s ease,transform .65s ease}
+#vaultIntro.hide{opacity:0;transform:scale(1.06);pointer-events:none}
+.intro-stage{position:relative;width:300px;height:300px;display:grid;place-items:center}
+
+/* Rotating Geometric Vault Rings */
+.v-ring{position:absolute;border-radius:50%;pointer-events:none}
+.v-ring.outer{width:240px;height:240px;border:1.5px dashed rgba(231,196,92,.45);animation:spinR 9s linear infinite}
+.v-ring.mid{width:176px;height:176px;border:2px solid transparent;border-top-color:#e7c45c;border-bottom-color:#c59b39;box-shadow:0 0 28px rgba(231,196,92,.18);animation:spinL 4s linear infinite}
+.v-hex{position:absolute;width:128px;height:128px;border:2px solid rgba(231,196,92,.7);background:linear-gradient(145deg,rgba(19,38,72,.92),rgba(7,18,37,.96));clip-path:polygon(50% 0%,95% 25%,95% 75%,50% 100%,5% 75%,5% 25%);display:grid;place-items:center;box-shadow:0 0 40px rgba(231,196,92,.25);animation:vaultPulse 2.4s ease-in-out forwards}
+.v-core{font-size:38px;color:var(--gold);text-shadow:0 0 18px rgba(231,196,92,.65);animation:coreLock .5s 1.65s ease both}
+
+/* Flying Labeled Cards */
+.v-doc{position:absolute;padding:8px 13px;border-radius:10px;background:linear-gradient(145deg,#18315b,#0d1b33);border:1.5px solid var(--gold);color:#f9e49e;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 16px rgba(231,196,92,.22);white-space:nowrap;z-index:3;opacity:0}
+.v-doc.d1{transform:translate(-165px,-115px) rotate(-14deg);animation:flyIn1 1.15s .2s cubic-bezier(.22,.9,.3,1) forwards}
+.v-doc.d2{transform:translate(165px,-115px) rotate(14deg);animation:flyIn2 1.15s .38s cubic-bezier(.22,.9,.3,1) forwards}
+.v-doc.d3{transform:translate(-165px,115px) rotate(12deg);animation:flyIn3 1.15s .56s cubic-bezier(.22,.9,.3,1) forwards}
+.v-doc.d4{transform:translate(165px,115px) rotate(-12deg);animation:flyIn4 1.15s .74s cubic-bezier(.22,.9,.3,1) forwards}
+
+.intro-title{margin-top:16px;text-align:center;animation:fadeUp .7s .15s ease both}
+.intro-title h2{margin:0;font-size:clamp(20px,4.5vw,26px);color:var(--gold);letter-spacing:.02em}
+.intro-title p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.skip-btn{position:absolute;bottom:24px;right:24px;background:rgba(16,30,55,.8);color:#f5d979;border:1px solid rgba(231,196,92,.45);border-radius:30px;padding:7px 14px;font:inherit;font-size:12px;cursor:pointer}
+.skip-btn:hover{background:#1b3155}
+
+@keyframes spinR{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes spinL{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes vaultPulse{0%{transform:scale(.85);opacity:.3}30%{transform:scale(1);opacity:1}72%{transform:scale(1.06);border-color:#ffe285}100%{transform:scale(1);box-shadow:0 0 55px rgba(231,196,92,.5)}}
+@keyframes coreLock{0%{transform:scale(1)}45%{transform:scale(1.28);color:#fff2bd}100%{transform:scale(1);color:var(--gold)}}
+@keyframes flyIn1{0%{opacity:0;transform:translate(-170px,-120px) rotate(-16deg) scale(1)}25%{opacity:1}80%{opacity:1;transform:translate(-18px,-12px) rotate(-2deg) scale(.75)}100%{opacity:0;transform:translate(0,0) rotate(0deg) scale(.18)}}
+@keyframes flyIn2{0%{opacity:0;transform:translate(170px,-120px) rotate(16deg) scale(1)}25%{opacity:1}80%{opacity:1;transform:translate(18px,-12px) rotate(2deg) scale(.75)}100%{opacity:0;transform:translate(0,0) rotate(0deg) scale(.18)}}
+@keyframes flyIn3{0%{opacity:0;transform:translate(-170px,120px) rotate(14deg) scale(1)}25%{opacity:1}80%{opacity:1;transform:translate(-18px,12px) rotate(2deg) scale(.75)}100%{opacity:0;transform:translate(0,0) rotate(0deg) scale(.18)}}
+@keyframes flyIn4{0%{opacity:0;transform:translate(170px,120px) rotate(-14deg) scale(1)}25%{opacity:1}80%{opacity:1;transform:translate(18px,12px) rotate(-2deg) scale(.75)}100%{opacity:0;transform:translate(0,0) rotate(0deg) scale(.18)}}
+
+/* Main Layout */
+.wrap{position:relative;z-index:1;max-width:1120px;margin:auto;padding:18px 16px 55px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 19px;border-bottom:1px solid #1b2d4a}.brand{display:flex;align-items:center;gap:11px;font-weight:800}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#f2d779,#b58b2d);display:grid;place-items:center;color:#15213a;font-size:22px}.brand small{display:block;color:var(--muted);font-weight:500;font-size:12px;margin-top:2px}.secure{font-size:11px;color:#8fe2bc;border:1px solid #245a4a;background:#0d2b29;padding:7px 10px;border-radius:30px}
+.hero{padding:26px 0 17px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.08em;font-weight:700}.hero h1{font-size:clamp(25px,5vw,38px);margin:7px 0}.hero p{color:var(--muted);margin:0;line-height:1.7;max-width:720px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 18px}.stat,.panel,.card{background:linear-gradient(145deg,rgba(18,33,60,.9),rgba(13,25,46,.92));backdrop-filter:blur(4px);border:1px solid var(--line);border-radius:15px}.stat{padding:13px}.stat strong{display:block;font-size:23px;color:var(--gold)}.stat span{font-size:11px;color:var(--muted)}
+.tabs{display:flex;gap:7px;overflow:auto;padding:5px 0 13px;margin-bottom:3px}.tab{white-space:nowrap;border:1px solid #2b4268;background:#0c192e;color:#b9c8df;padding:10px 14px;border-radius:10px;font:inherit;font-size:13px;cursor:pointer}.tab.active{background:#3c3420;border-color:#9b7d35;color:#f5d979}.page{display:none}.page.active{display:block}
+.layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.4fr);gap:14px;align-items:start}.panel{padding:17px}.panel h2{font-size:17px;margin:0 0 5px}.sub{font-size:11px;color:var(--muted);margin:0 0 15px}
+label{display:block;font-size:12px;color:#c9d5e8;margin:12px 0 6px}input,select,textarea{width:100%;border:1px solid #2b4268;background:#08152a;color:var(--text);border-radius:9px;padding:11px;font:inherit;font-size:13px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e7c45c20}textarea{min-height:68px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.btn{border:0;border-radius:9px;padding:10px 13px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}.primary{background:linear-gradient(135deg,#f1d77b,#c59b39);color:#172039}.secondary{background:#1a2c4d;color:#dce8fb;border:1px solid #304a72}.danger{background:#3a1d2a;color:#ffb0b0;border:1px solid #6d3041}.full{width:100%;margin-top:14px}.toolbar{display:flex;gap:8px;margin:12px 0}.toolbar input{flex:1;min-width:0}.toolbar select{width:155px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:13px;min-width:0}.card h3{font-size:14px;margin:0 0 6px}.muted{color:var(--muted);font-size:11px;line-height:1.6}.pill{display:inline-block;color:#e9d17e;background:#45391d;padding:3px 7px;border-radius:20px;font-size:10px;margin:3px 3px 0 0}.cardactions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.cardactions .btn{padding:7px 9px;font-size:11px}
+.docs{display:grid;gap:9px}.doc{padding:12px;background:linear-gradient(145deg,#12213c,#0d192e);border:1px solid var(--line);border-radius:13px;display:flex;align-items:center;gap:11px}.fileicon{width:39px;height:42px;border-radius:9px;background:#1b3155;display:grid;place-items:center;color:var(--gold);font-size:15px;flex:none}.docinfo{min-width:0;flex:1}.docinfo strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.meta{font-size:10px;color:var(--muted);margin-top:4px}.actions{display:flex;gap:5px;flex-wrap:wrap}.actions button{font-size:10px;padding:7px 8px}
+.empty{text-align:center;padding:27px 12px;color:var(--muted);border:1px dashed #304665;border-radius:12px;font-size:12px}.empty b{display:block;color:#dce6f7;margin:7px}
+.notice{margin-top:14px;padding:11px 13px;border-radius:11px;background:#102b2a;border:1px solid #245449;color:#a9e7cb;font-size:11px;line-height:1.65}.warn{background:#302719;border-color:#705b2c;color:#f1d994}.rowbetween{display:flex;align-items:center;justify-content:space-between;gap:10px}.timeline{border-left:2px solid #806a35;margin:14px 0 0 7px;padding-left:17px;display:grid;gap:12px}.event{position:relative;background:#0b192e;border:1px solid #263d60;border-radius:10px;padding:11px}.event:before{content:"";position:absolute;left:-24px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--gold);border:2px solid #071225}.event strong{font-size:13px}.amount{font-weight:800;color:#8de0b7}.amount.out{color:#ff9d9d}.hidden{display:none!important}.foot{text-align:center;color:#7588a7;font-size:10px;margin-top:24px}
+@media(max-width:760px){.wrap{padding:12px 12px 38px}.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.panel{padding:14px}.toolbar{flex-direction:column}.toolbar select{width:100%}.doc{align-items:flex-start}.actions{flex-direction:column}.actions button{padding:7px}.secure{max-width:125px;text-align:center}.grid2{grid-template-columns:1fr}}
+@media print{body{background:#fff;color:#111}#bgGeo,#vaultIntro{display:none!important}.wrap{max-width:none;padding:0}.top,.hero,.stats,.tabs,.no-print,.foot{display:none!important}#printReport{display:block!important;color:#111;background:#fff;padding:20px}#printReport h1,#printReport h2{color:#111}#printReport table{width:100%;border-collapse:collapse;margin:10px 0 18px}#printReport td,#printReport th{border:1px solid #aaa;padding:7px;text-align:left;font-size:11px}#printReport .printmuted{color:#555}}
+</style>
+</head>
+<body>
+
+<!-- Main Page Moving Geometric Background -->
+<canvas id="bgGeo" aria-hidden="true"></canvas>
+
+<!-- 2.8s Intro Vault Animation -->
+<div id="vaultIntro" role="dialog" aria-label="ভূমি ভল্ট লোড হচ্ছে">
+  <div class="intro-stage">
+    <div class="v-ring outer"></div>
+    <div class="v-ring mid"></div>
+    <div class="v-hex">
+      <div class="v-core">🔐</div>
+    </div>
+    <div class="v-doc d1">📄 খতিয়ান</div>
+    <div class="v-doc d2">📜 নামজারি</div>
+    <div class="v-doc d3">🗂️ দলিল</div>
+    <div class="v-doc d4">🧾 খাজনা</div>
+  </div>
+  <div class="intro-title">
+    <h2>আমার জমির ডিজিটাল ফাইল</h2>
+    <p>সব কাগজপত্র নিরাপদ ভল্টে সংরক্ষিত হচ্ছে...</p>
+  </div>
+  <button class="skip-btn" type="button" id="skipIntro">এড়িয়ে যান →</button>
+</div>
+
+<div class="wrap">
+<a class="btn secondary no-print" href="index.html" style="display:inline-block;margin:8px 0;text-decoration:none">← ভূমি সহায়ক হোম</a><header class="top"><button class="btn secondary no-print" type="button" id="pinBtn">🔒 PIN লক</button><div class="brand"><div class="logo">⌂</div><div>ভূমি সহায়ক<small>আমার জমির ডিজিটাল ফাইল</small></div></div><div class="secure">🔒 এই ডিভাইসে সংরক্ষিত</div></header>
+<section class="hero"><div class="eyebrow">PERSONAL LAND MANAGEMENT VAULT</div><h1>আমার জমির ডিজিটাল ফাইল</h1><p>জমির প্রোফাইল, দলিল, মালিকানার ইতিহাস, শরিক, আয়-ব্যয় ও প্রয়োজনীয় কাগজপত্র এক জায়গায় গুছিয়ে রাখুন।</p></section>
+<section class="stats">
+ <div class="stat"><strong id="landCount">০</strong><span>জমির প্রোফাইল</span></div><div class="stat"><strong id="docCount">০</strong><span>সংরক্ষিত ডকুমেন্ট</span></div><div class="stat"><strong id="peopleCount">০</strong><span>শরিক / উত্তরাধিকারী</span></div><div class="stat"><strong id="netAmount">৳০</strong><span>নথিভুক্ত নিট খরচ</span></div>
+</section>
+<nav class="tabs no-print">
+ <button class="tab active" data-page="lands">জমির প্রোফাইল</button><button class="tab" data-page="documents">ডকুমেন্ট</button><button class="tab" data-page="timeline">মালিকানার ইতিহাস</button><button class="tab" data-page="people">শরিক ও উত্তরাধিকারী</button><button class="tab" data-page="finance">আয়-ব্যয়</button><button class="tab" data-page="backup">Backup & Restore</button>
+</nav>
+
+<section id="page-lands" class="page active">
+ <div class="layout no-print">
+  <section class="panel"><h2>＋ নতুন জমির প্রোফাইল</h2><p class="sub">প্রতিটি জমির জন্য আলাদা রেকর্ড তৈরি করুন</p>
+   <form id="landForm">
+    <label>জমির পরিচিতি / নাম *</label><input id="landName" required maxlength="100" placeholder="যেমন: পৈতৃক ভিটা">
+    <div class="grid2"><div><label>জেলা</label><input id="district" placeholder="জেলা"></div><div><label>উপজেলা</label><input id="upazila" placeholder="উপজেলা"></div></div>
+    <div class="grid2"><div><label>মৌজা</label><input id="mouza" placeholder="মৌজার নাম"></div><div><label>JL নম্বর</label><input id="jl" placeholder="JL নম্বর"></div></div>
+    <div class="grid2"><div><label>দাগ নম্বর</label><input id="dag" placeholder="দাগ নম্বর"></div><div><label>খতিয়ান নম্বর</label><input id="khatian" placeholder="খতিয়ান নম্বর"></div></div>
+    <div class="grid2"><div><label>জরিপের ধরন</label><select id="survey"><option value="">নির্বাচন করুন</option><option>CS</option><option>SA</option><option>RS</option><option>BS / BRS</option><option>অন্যান্য</option></select></div><div><label>জমির পরিমাণ</label><input id="area" placeholder="যেমন: ১২.৫০ শতাংশ"></div></div>
+    <div class="grid2"><div><label>জমির শ্রেণি</label><input id="landClass" placeholder="ভিটা / নাল / ডোবা"></div><div><label>নিজের মালিকানার অংশ</label><input id="ownership" placeholder="যেমন: ১/২ বা ৫০%"></div></div>
+    <label>খাজনা কোন বাংলা সন পর্যন্ত দেওয়া</label><input id="paidYear" inputmode="numeric" maxlength="4" placeholder="যেমন: ১৪৩২"><label>সীমানা / চৌহদ্দি</label><textarea id="boundary" placeholder="উত্তর, দক্ষিণ, পূর্ব, পশ্চিম..."></textarea>
+    <label>অতিরিক্ত নোট</label><textarea id="landNote" placeholder="প্রয়োজনীয় তথ্য"></textarea>
+    <button class="btn primary full" type="submit">জমির প্রোফাইল সংরক্ষণ</button>
+   </form>
+  </section>
+  <section class="panel"><div class="rowbetween"><div><h2>আমার জমিসমূহ</h2><p class="sub">প্রোফাইল নির্বাচন করে বিস্তারিত দেখুন</p></div><span class="pill" id="activeLabel">কোনো জমি নির্বাচন নেই</span></div><div id="landCards" class="cards"></div></section>
+ </div>
+ <section id="selectedLandPanel" class="panel no-print hidden" style="margin-top:14px"><div class="rowbetween"><div><h2 id="selectedLandTitle">জমির বিবরণ</h2><p class="sub">নির্বাচিত জমির সংক্ষিপ্ত তথ্য</p></div><button class="btn secondary" id="pdfBtn">PDF Land Profile</button></div><div id="selectedLandDetails"></div><div class="cardactions"><button class="btn secondary" id="editLandBtn">তথ্য সম্পাদনা</button><button class="btn danger" id="deleteLandBtn">প্রোফাইল মুছুন</button></div></section>
+</section>
+
+<section id="page-documents" class="page">
+ <div class="layout no-print">
+  <section class="panel"><h2>＋ নতুন কাগজ যোগ করুন</h2><p class="sub">ডকুমেন্ট নির্দিষ্ট জমির সঙ্গে যুক্ত করতে পারেন</p>
+   <form id="uploadForm">
+    <label>ফাইলের নাম *</label><input id="title" required maxlength="90" placeholder="যেমন: CS খতিয়ান — ১২৩ নম্বর">
+    <label>কাগজের ধরন *</label><select id="category" required><option value="">ধরন নির্বাচন করুন</option><option>দলিল</option><option>খতিয়ান</option><option>নামজারি</option><option>ভূমি উন্নয়ন কর / দাখিলা</option><option>মৌজা ম্যাপ</option><option>ওয়ারিশ সনদ</option><option>আদালতের কাগজ</option><option>অন্যান্য</option></select>
+    <label>কোন জমির কাগজ? (ঐচ্ছিক)</label><select id="docLand"><option value="">সাধারণ / কোনো জমি নির্দিষ্ট নয়</option></select>
+    <label>ডকুমেন্ট নির্বাচন *</label><input id="file" type="file" multiple required accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx">
+    <div class="muted">PDF, JPG, PNG, WEBP, DOC বা DOCX · সর্বোচ্চ ১৫ MB</div>
+    <label>নোট</label><textarea id="note" maxlength="500" placeholder="প্রয়োজনীয় তথ্য"></textarea>
+    <button class="btn primary full" type="submit">নিরাপদে সংরক্ষণ করুন</button>
+   </form>
+  </section>
+  <section class="panel"><h2>সংরক্ষিত কাগজপত্র</h2><p class="sub">নাম, ধরন বা জমির নাম দিয়ে খুঁজুন</p><div class="toolbar"><input id="search" placeholder="🔎 ফাইল খুঁজুন..."><select id="filter"><option value="">সব ধরনের কাগজ</option><option>দলিল</option><option>খতিয়ান</option><option>নামজারি</option><option>ভূমি উন্নয়ন কর / দাখিলা</option><option>মৌজা ম্যাপ</option><option>ওয়ারিশ সনদ</option><option>আদালতের কাগজ</option><option>অন্যান্য</option></select></div><div id="docs" class="docs"></div></section>
+ </div>
+</section>
+
+<section id="page-timeline" class="page">
+ <div class="layout no-print">
+  <section class="panel"><h2>＋ ইতিহাস যোগ করুন</h2><p class="sub">ক্রয়, উত্তরাধিকার, নামজারি বা অন্য পরিবর্তন লিখুন</p>
+   <form id="eventForm"><label>জমি নির্বাচন *</label><select id="eventLand" required></select><label>ঘটনার নাম *</label><input id="eventTitle" required placeholder="যেমন: জমি ক্রয় / নামজারি সম্পন্ন"><div class="grid2"><div><label>তারিখ</label><input id="eventDate" type="date"></div><div><label>ধরন</label><select id="eventType"><option>ক্রয়</option><option>উত্তরাধিকার</option><option>নামজারি</option><option>বিক্রয়</option><option>বণ্টন</option><option>আদালত / মামলা</option><option>অন্যান্য</option></select></div></div><label>বিস্তারিত</label><textarea id="eventNote" placeholder="ঘটনার বিবরণ, রেফারেন্স বা নোট"></textarea><button class="btn primary full">ইতিহাস সংরক্ষণ</button></form>
+  </section>
+  <section class="panel"><h2>মালিকানার ইতিহাস</h2><p class="sub">তারিখ অনুযায়ী জমির ঘটনাগুলো সাজানো</p><select id="timelineFilter"><option value="">সব জমির ইতিহাস</option></select><div id="timelineList" class="timeline"></div></section>
+ </div>
+</section>
+
+<section id="page-people" class="page">
+ <div class="layout no-print">
+  <section class="panel"><h2>＋ শরিক / উত্তরাধিকারী যোগ</h2><p class="sub">ব্যক্তি ও তার অংশের তথ্য সংরক্ষণ করুন</p>
+   <form id="personForm"><label>জমি নির্বাচন *</label><select id="personLand" required></select><label>নাম *</label><input id="personName" required placeholder="পূর্ণ নাম"><div class="grid2"><div><label>সম্পর্ক</label><input id="relation" placeholder="যেমন: ভাই, বোন, পিতা"></div><div><label>অংশ / হিস্যা</label><input id="share" placeholder="যেমন: ১/৪ বা ২৫%"></div></div><div class="grid2"><div><label>মোবাইল (ঐচ্ছিক)</label><input id="personPhone" inputmode="tel" placeholder="মোবাইল নম্বর"></div><div><label>অবস্থা</label><select id="personStatus"><option>বর্তমান শরিক</option><option>উত্তরাধিকারী</option><option>পূর্ববর্তী মালিক</option><option>অন্যান্য</option></select></div></div><label>নোট</label><textarea id="personNote" placeholder="অতিরিক্ত তথ্য"></textarea><button class="btn primary full">ব্যক্তির তথ্য সংরক্ষণ</button></form>
+  </section>
+  <section class="panel"><h2>শরিক ও উত্তরাধিকারী</h2><p class="sub">জমি অনুযায়ী সংশ্লিষ্ট ব্যক্তিদের তালিকা</p><select id="peopleFilter"><option value="">সব জমি</option></select><div id="peopleList" class="cards" style="margin-top:12px"></div></section>
+ </div>
+</section>
+
+<section id="page-finance" class="page">
+ <div class="layout no-print">
+  <section class="panel"><h2>＋ আয় / ব্যয় যোগ করুন</h2><p class="sub">জমি-সম্পর্কিত আর্থিক লেনদেন লিখে রাখুন</p>
+   <form id="financeForm"><label>জমি নির্বাচন *</label><select id="financeLand" required></select><div class="grid2"><div><label>লেনদেনের ধরন</label><select id="moneyType"><option value="expense">ব্যয়</option><option value="income">আয়</option></select></div><div><label>পরিমাণ (টাকা) *</label><input id="moneyAmount" type="number" min="0.01" step="0.01" required placeholder="যেমন: ৫০০০"></div></div><label>খাত *</label><input id="moneyTitle" required placeholder="যেমন: ভূমি উন্নয়ন কর"><label>তারিখ</label><input id="moneyDate" type="date"><label>নোট / রসিদ নম্বর</label><textarea id="moneyNote" placeholder="লেনদেনের বিবরণ"></textarea><button class="btn primary full">লেনদেন সংরক্ষণ</button></form>
+  </section>
+  <section class="panel"><h2>আয়-ব্যয়ের খাতা</h2><p class="sub">আপনার যোগ করা লেনদেনের সারাংশ</p><div class="stats" style="grid-template-columns:repeat(2,1fr)"><div class="stat"><strong id="incomeTotal">৳০</strong><span>মোট আয়</span></div><div class="stat"><strong id="expenseTotal">৳০</strong><span>মোট ব্যয়</span></div></div><select id="financeFilter"><option value="">সব জমি</option></select><div id="financeList" class="docs" style="margin-top:12px"></div></section>
+ </div>
+</section>
+
+<section id="page-backup" class="page">
+ <div class="layout no-print">
+  <section class="panel"><h2>⬇ Backup তৈরি করুন</h2><p class="sub">আপনার জমির প্রোফাইল, ডকুমেন্ট, ইতিহাস, শরিক ও আয়-ব্যয়ের তথ্য একটি JSON ফাইলে নিন।</p><div class="notice">ব্যাকআপ ফাইলে সংরক্ষিত ডকুমেন্টগুলোর আসল ফাইলও অন্তর্ভুক্ত থাকবে। ফাইলটি ব্যক্তিগত ও গোপনীয় স্থানে রাখুন।</div><button id="backupBtn" class="btn primary full">সম্পূর্ণ Backup ডাউনলোড</button></section>
+  <section class="panel"><h2>⬆ Backup Restore করুন</h2><p class="sub">আগে তৈরি করা JSON ব্যাকআপ থেকে তথ্য ফিরিয়ে আনুন।</p><label>Backup JSON ফাইল নির্বাচন</label><input id="restoreFile" type="file" accept=".json,application/json"><div class="notice warn">Restore করলে ব্যাকআপের রেকর্ডগুলো বর্তমান তথ্যের সঙ্গে যোগ হবে। একই রেকর্ড একাধিকবার Restore করলে ডুপ্লিকেট তৈরি হতে পারে। বর্তমান ডেটা মুছে ফেলা হবে না।</div><button id="restoreBtn" class="btn secondary full">Backup Restore</button></section>
+ </div>
+</section>
+<section id="printReport" class="hidden"></section>
+<div class="notice no-print">🔐 গোপনীয়তা: এই সংস্করণে তথ্য ও ফাইল আপনার ব্রাউজারের IndexedDB-তে থাকে; কোনো সার্ভার বা Paid API-তে আপলোড হয় না। ব্রাউজারের ডেটা মুছে গেলে বা ডিভাইস নষ্ট হলে তথ্য হারাতে পারে। নিয়মিত Backup ডাউনলোড করে নিরাপদে রাখুন। এটি সরকারি রেকর্ড যাচাই বা মালিকানার আইনগত নিশ্চয়তা দেয় না।</div>
+<footer class="foot">ভূমি সহায়ক · ব্যক্তিগত জমি ব্যবস্থাপনা · স্থানীয় ডিভাইস স্টোরেজ</footer>
+</div>
+
+<script>
+/* --- Intro Vault Controller (2.8s) --- */
+(() => {
+  const intro = document.getElementById('vaultIntro');
+  const skip = document.getElementById('skipIntro');
+  let closed = false;
+  const closeIntro = () => {
+    if (closed) return;
+    closed = true;
+    intro.classList.add('hide');
+    setTimeout(() => intro.remove(), 700);
+  };
+  skip.onclick = closeIntro;
+  setTimeout(closeIntro, 2800);
+})();
+
+/* --- Continuous Geometric Moving Background (Navy & Gold) --- */
+(() => {
+  const canvas = document.getElementById('bgGeo');
+  const ctx = canvas.getContext('2d');
+  let w, h, shapes = [];
+  const resize = () => {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  };
+  window.addEventListener('resize', resize);
+  resize();
+
+  const count = Math.min(36, Math.max(18, Math.floor(window.innerWidth / 42)));
+  for (let i = 0; i < count; i++) {
+    shapes.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      r: 3 + Math.random() * 8,
+      sides: [4, 6, 3][Math.floor(Math.random() * 3)],
+      rot: Math.random() * Math.PI * 2,
+      vr: (Math.random() - 0.5) * 0.012
+    });
+  }
+
+  function drawPoly(x, y, r, sides, rot) {
+    ctx.beginPath();
+    for (let i = 0; i < sides; i++) {
+      const a = rot + (i * Math.PI * 2) / sides;
+      const px = x + Math.cos(a) * r;
+      const py = y + Math.sin(a) * r;
+      i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, w, h);
+    for (let i = 0; i < shapes.length; i++) {
+      const p = shapes[i];
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      if (p.x < -30) p.x = w + 30;
+      if (p.x > w + 30) p.x = -30;
+      if (p.y < -30) p.y = h + 30;
+      if (p.y > h + 30) p.y = -30;
+
+      for (let j = i + 1; j < shapes.length; j++) {
+        const q = shapes[j];
+        const d = Math.hypot(p.x - q.x, p.y - q.y);
+        if (d < 135) {
+          ctx.strokeStyle = `rgba(231,196,92,${(1 - d / 135) * 0.16})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.stroke();
+        }
+      }
+
+      drawPoly(p.x, p.y, p.r, p.sides, p.rot);
+      ctx.strokeStyle = 'rgba(231,196,92,0.34)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+/* --- Original App Logic --- */
+function box(msg,input){return new Promise(res=>{const d=document.createElement('dialog');d.style.cssText='width:min(340px,90vw);border:0;border-radius:16px;padding:18px;background:#fff;color:#081225';
+const p=document.createElement('p');p.textContent=msg;d.append(p);let i;if(input){i=document.createElement('input');i.type='password';i.inputMode='numeric';i.style.cssText='width:100%;box-sizing:border-box;padding:10px;font-size:18px;background:#fff;color:#081225;border:1px solid #888;border-radius:8px';d.append(i)}
+const done=ok=>{d.close();d.remove();res(input?(ok?i.value:null):ok)};
+for(const [t,v] of [['ঠিক আছে',true],['বাতিল',false]]){const b=document.createElement('button');b.type='button';b.textContent=t;b.style.cssText='margin:12px 8px 0 0;padding:10px 18px;border-radius:8px;border:1px solid #888;background:'+(v?'#081225;color:#fff':'#eee;color:#081225');b.onclick=()=>done(v);d.append(b)}
+d.oncancel=e=>{e.preventDefault();done(false)};document.body.append(d);d.showModal()})}
+const ask=m=>box(m,false),askText=m=>box(m,true);
+
+const DB_NAME='BhumiDigitalFileDB', DB_VERSION=2;
+const STORES=['documents','lands','events','people','transactions']; let db, activeLandId=null;
+const $=id=>document.getElementById(id), bn=n=>new Intl.NumberFormat('bn-BD').format(n);
+function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB_NAME,DB_VERSION);r.onupgradeneeded=()=>{const d=r.result;for(const s of STORES)if(!d.objectStoreNames.contains(s))d.createObjectStore(s,{keyPath:'id',autoIncrement:true})};r.onsuccess=()=>{db=r.result;resolve(db)};r.onerror=()=>reject(r.error)})}
+function store(name,mode='readonly'){return db.transaction(name,mode).objectStore(name)}
+function getAll(name){return new Promise((res,rej)=>{const r=store(name).getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function getOne(name,id){return new Promise((res,rej)=>{const r=store(name).get(Number(id));r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function add(name,item){return new Promise((res,rej)=>{const r=store(name,'readwrite').add(item);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function put(name,item){return new Promise((res,rej)=>{const r=store(name,'readwrite').put(item);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function remove(name,id){return new Promise((res,rej)=>{const r=store(name,'readwrite').delete(Number(id));r.onsuccess=res;r.onerror=()=>rej(r.error)})}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function money(n){return '৳'+bn(Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2}))}
+function dateFmt(v){if(!v)return 'তারিখ উল্লেখ নেই';try{return new Date(v+'T00:00:00').toLocaleDateString('bn-BD')}catch{return v}}
+function fileSize(n){return n<1048576?(n/1024).toFixed(0)+' KB':(n/1048576).toFixed(1)+' MB'}
+function downloadBlob(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+function tab(page){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page))}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.page)));
+async function refresh(){
+ const [lands,docs,people,txs]=await Promise.all(['lands','documents','people','transactions'].map(n=>getAll(n)));
+ $('landCount').textContent=bn(lands.length);$('docCount').textContent=bn(docs.length);$('peopleCount').textContent=bn(people.length);
+ const inc=txs.filter(x=>x.type==='income').reduce((s,x)=>s+Number(x.amount),0),out=txs.filter(x=>x.type==='expense').reduce((s,x)=>s+Number(x.amount),0);
+ $('netAmount').textContent=money(out-inc);
+ fillLandSelects(lands);renderLands(lands);renderDocs(docs,lands);renderTimeline(await getAll('events'),lands);renderPeople(people,lands);renderFinance(txs,lands,inc,out);
+ if(activeLandId && !lands.some(l=>l.id===activeLandId)){activeLandId=null;$('selectedLandPanel').classList.add('hidden')}
+ if(activeLandId)selectLand(activeLandId);
+}
+function fillSelect(id,lands,includeAll=false){const el=$(id),old=el.value;el.innerHTML=(includeAll?'<option value="">সব জমি</option>':'<option value="">জমি নির্বাচন করুন</option>')+lands.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('');if([...el.options].some(o=>o.value===old))el.value=old}
+function fillLandSelects(lands){['docLand','eventLand','timelineFilter','personLand','peopleFilter','financeLand','financeFilter'].forEach(id=>fillSelect(id,lands,['timelineFilter','peopleFilter','financeFilter'].includes(id)));if(activeLandId){['docLand','eventLand','personLand','financeLand'].forEach(id=>$(id).value=String(activeLandId))}}
+function renderLands(lands){$('landCards').innerHTML=lands.length?lands.map(l=>`<article class="card"><h3>${esc(l.name)}</h3><div class="muted">${esc([l.mouza,l.upazila,l.district].filter(Boolean).join(' · ')||'অবস্থান যোগ করা হয়নি')}</div><div class="muted">দাগ: ${esc(l.dag||'—')} · খতিয়ান: ${esc(l.khatian||'—')}</div><span class="pill">${esc(l.area||'পরিমাণ দেওয়া হয়নি')}</span>${due(l)}<div class="cardactions"><button class="btn secondary" onclick="selectLand(${l.id})">বিস্তারিত</button><button class="btn secondary" onclick="makePDF(${l.id})">PDF</button></div></article>`).join(''):'<div class="empty" style="grid-column:1/-1">🏡<b>এখনো কোনো জমির প্রোফাইল নেই</b>বাম পাশের ফর্ম থেকে প্রথম জমিটি যোগ করুন।</div>'}
+async function selectLand(id){activeLandId=Number(id);const l=await getOne('lands',id);if(!l)return;$('selectedLandPanel').classList.remove('hidden');$('activeLabel').textContent=l.name;$('selectedLandTitle').textContent=l.name;$('selectedLandDetails').innerHTML=`<div class="grid2"><div class="muted">অবস্থান<br><b>${esc([l.mouza,l.upazila,l.district].filter(Boolean).join(', ')||'—')}</b></div><div class="muted">জরিপ / JL<br><b>${esc(l.survey||'—')} / ${esc(l.jl||'—')}</b></div><div class="muted">দাগ / খতিয়ান<br><b>${esc(l.dag||'—')} / ${esc(l.khatian||'—')}</b></div><div class="muted">পরিমাণ / শ্রেণি<br><b>${esc(l.area||'—')} / ${esc(l.landClass||'—')}</b></div><div class="muted">নিজের অংশ<br><b>${esc(l.ownership||'—')}</b></div><div class="muted">চৌহদ্দি<br><b>${esc(l.boundary||'—')}</b></div></div><p class="muted">${esc(l.note||'')}</p>`;$('docLand').value=String(id);$('eventLand').value=String(id);$('personLand').value=String(id);$('financeLand').value=String(id)}
+$('editLandBtn').onclick=async()=>{const l=await getOne('lands',activeLandId);if(!l)return;const name=await askText('জমির নাম',l.name);if(name===null)return;if(!name.trim())return alert('নাম খালি রাখা যাবে না।');l.name=name.trim();l.note=await askText('অতিরিক্ত নোট',l.note||'')??l.note;await put('lands',l);refresh()};
+$('deleteLandBtn').onclick=async()=>{if(!await ask('প্রোফাইলটি মুছবেন? সংযুক্ত ডকুমেন্ট ও অন্যান্য রেকর্ড অক্ষত থাকবে, তবে জমির প্রোফাইল লিংক থাকবে না।'))return;await remove('lands',activeLandId);activeLandId=null;$('selectedLandPanel').classList.add('hidden');refresh()};
+$('pdfBtn').onclick=()=>makePDF(activeLandId);
+async function makePDF(id){const l=await getOne('lands',id);if(!l)return;const [docs,events,people,txs]=await Promise.all(['documents','events','people','transactions'].map(getAll));const relatedDocs=docs.filter(d=>d.landId===id),ev=events.filter(x=>x.landId===id),pp=people.filter(x=>x.landId===id),tt=txs.filter(x=>x.landId===id);const rows=(arr,cols)=>arr.length?arr.map(x=>'<tr>'+cols.map(c=>'<td>'+esc(c(x))+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="'+cols.length+'">কোনো তথ্য যোগ করা হয়নি</td></tr>';
+ $('printReport').innerHTML=`<h1>জমির ডিজিটাল প্রোফাইল</h1><p class="printmuted">তৈরির তারিখ: ${new Date().toLocaleDateString('bn-BD')}</p><h2>${esc(l.name)}</h2><table>${[['জেলা',l.district],['উপজেলা',l.upazila],['মৌজা',l.mouza],['JL নম্বর',l.jl],['দাগ নম্বর',l.dag],['খতিয়ান নম্বর',l.khatian],['জরিপ',l.survey],['জমির পরিমাণ',l.area],['জমির শ্রেণি',l.landClass],['নিজের অংশ',l.ownership],['চৌহদ্দি',l.boundary],['নোট',l.note]].map(a=>`<tr><th>${esc(a[0])}</th><td>${esc(a[1]||'—')}</td></tr>`).join('')}</table><h2>ডকুমেন্ট তালিকা</h2><table><tr><th>নাম</th><th>ধরন</th><th>ফাইল</th></tr>${rows(relatedDocs,[x=>x.title,x=>x.category,x=>x.fileName])}</table><h2>মালিকানার ইতিহাস</h2><table><tr><th>তারিখ</th><th>ঘটনা</th><th>বিস্তারিত</th></tr>${rows(ev,[x=>dateFmt(x.date),x=>x.title,x=>x.note])}</table><h2>শরিক / উত্তরাধিকারী</h2><table><tr><th>নাম</th><th>সম্পর্ক</th><th>অংশ</th><th>অবস্থা</th></tr>${rows(pp,[x=>x.name,x=>x.relation,x=>x.share,x=>x.status])}</table><h2>আয়-ব্যয়ের সারাংশ</h2><table><tr><th>ধরন</th><th>খাত</th><th>পরিমাণ</th><th>তারিখ</th></tr>${rows(tt,[x=>x.type==='income'?'আয়':'ব্যয়',x=>x.title,x=>money(x.amount),x=>dateFmt(x.date)])}</table><p class="printmuted">এই প্রতিবেদন ব্যবহারকারীর সংরক্ষিত তথ্যের ভিত্তিতে তৈরি; এটি সরকারি রেকর্ড বা আইনগত যাচাই নয়।</p>`;
+ $('printReport').classList.remove('hidden');window.print();setTimeout(()=>$('printReport').classList.add('hidden'),1000)}
+function renderDocs(docs,lands){const q=$('search').value.toLowerCase(),f=$('filter').value,shown=docs.filter(d=>(!f||d.category===f)&&(!q||[d.title,d.category,d.note,d.fileName,lands.find(l=>l.id===d.landId)?.name||''].join(' ').toLowerCase().includes(q)));$('docs').innerHTML=shown.length?shown.sort((a,b)=>b.created-a.created).map(d=>`<article class="doc"><div class="fileicon">${d.fileName.toLowerCase().endsWith('.pdf')?'PDF':'▤'}</div><div class="docinfo"><strong>${esc(d.title)}</strong><div class="meta">${esc(d.fileName)} · ${fileSize(d.size)} · ${new Date(d.created).toLocaleDateString('bn-BD')}</div><span class="pill">${esc(d.category)}</span><div class="meta">${esc(lands.find(l=>l.id===d.landId)?.name||'সাধারণ ফাইল')}</div>${d.note?`<div class="meta">📝 ${esc(d.note)}</div>`:''}${(d.more||[]).map((m,i)=>`<button class="btn secondary" onclick="viewDoc(${d.id},${i})">${esc(m.fileName)}</button>`).join(' ')}</div><div class="actions"><button class="btn secondary" onclick="viewDoc(${d.id})">দেখুন</button><button class="btn secondary" onclick="downloadDoc(${d.id})">ডাউনলোড</button><button class="btn secondary" onclick="editRec('uploadForm',${d.id})">সম্পাদনা</button><button class="btn danger" onclick="deleteDoc(${d.id})">মুছুন</button></div></article>`).join(''):'<div class="empty">📁<b>কোনো ফাইল পাওয়া যায়নি</b>সার্চ বা ফিল্টার পরিবর্তন করুন।</div>'}
+$('search').oninput=refresh;$('filter').onchange=refresh;
+async function downloadDoc(id){const d=await getOne('documents',id);if(d)downloadBlob(d.blob,d.fileName)}
+async function deleteDoc(id){if(!await ask('এই ডকুমেন্টটি মুছবেন?'))return;await remove('documents',id);refresh()}
+$('eventForm').onsubmit=async e=>{e.preventDefault();await add('events',{landId:Number($('eventLand').value),title:$('eventTitle').value.trim(),date:$('eventDate').value,type:$('eventType').value,note:$('eventNote').value,created:Date.now()});e.target.reset();refresh();alert('ইতিহাস যোগ হয়েছে।')};
+async function renderTimeline(events,lands){const filter=$('timelineFilter').value,arr=events.filter(x=>!filter||x.landId===Number(filter)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));$('timelineList').innerHTML=arr.length?arr.map(x=>`<div class="event"><div class="rowbetween"><strong>${esc(x.title)}</strong><button class="btn secondary" onclick="editRec('eventForm',${x.id})">সম্পাদনা</button><button class="btn danger" onclick="delRecord('events',${x.id})">মুছুন</button></div><div class="muted">${esc(lands.find(l=>l.id===x.landId)?.name||'অজানা জমি')} · ${dateFmt(x.date)} · ${esc(x.type)}</div><div class="muted">${esc(x.note||'')}</div></div>`).join(''):'<div class="empty">🕰️<b>এখনো ইতিহাস যোগ করা হয়নি</b>বাম পাশের ফর্ম থেকে ঘটনা যোগ করুন।</div>'}
+$('timelineFilter').onchange=refresh;
+$('personForm').onsubmit=async e=>{e.preventDefault();await add('people',{landId:Number($('personLand').value),name:$('personName').value.trim(),relation:$('relation').value,share:$('share').value,phone:$('personPhone').value,status:$('personStatus').value,note:$('personNote').value,created:Date.now()});e.target.reset();refresh();alert('ব্যক্তির তথ্য সংরক্ষণ হয়েছে।')};
+async function renderPeople(people,lands){const f=$('peopleFilter').value,arr=people.filter(x=>!f||x.landId===Number(f));$('peopleList').innerHTML=shareNote(people,lands.filter(l=>!f||l.id===Number(f)))+(arr.length?arr.map(x=>`<article class="card"><h3>${esc(x.name)}</h3><div class="muted">${esc(lands.find(l=>l.id===x.landId)?.name||'অজানা জমি')}</div><span class="pill">${esc(x.status)}</span><div class="muted">সম্পর্ক: ${esc(x.relation||'—')} · অংশ: ${esc(x.share||'—')}</div><div class="muted">${esc(x.phone||'')}</div><div class="cardactions"><button class="btn secondary" onclick="editRec('personForm',${x.id})">সম্পাদনা</button><button class="btn danger" onclick="delRecord('people',${x.id})">মুছুন</button></div></article>`).join(''):'<div class="empty" style="grid-column:1/-1">👥<b>কোনো শরিক বা উত্তরাধিকারী যোগ করা হয়নি</b></div>')}
+$('peopleFilter').onchange=refresh;
+$('financeForm').onsubmit=async e=>{e.preventDefault();await add('transactions',{landId:Number($('financeLand').value),type:$('moneyType').value,amount:Number($('moneyAmount').value),title:$('moneyTitle').value.trim(),date:$('moneyDate').value,note:$('moneyNote').value,created:Date.now()});e.target.reset();refresh();alert('লেনদেন সংরক্ষণ হয়েছে।')};
+async function renderFinance(txs,lands,inc,out){$('incomeTotal').textContent=money(inc);$('expenseTotal').textContent=money(out);const f=$('financeFilter').value,arr=txs.filter(x=>!f||x.landId===Number(f)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));$('financeList').innerHTML=arr.length?arr.map(x=>`<article class="doc"><div class="fileicon">${x.type==='income'?'＋':'−'}</div><div class="docinfo"><strong>${esc(x.title)}</strong><div class="meta">${esc(lands.find(l=>l.id===x.landId)?.name||'অজানা জমি')} · ${dateFmt(x.date)}</div><div class="meta">${esc(x.note||'')}</div></div><strong class="amount ${x.type==='expense'?'out':''}">${x.type==='income'?'+':'−'}${money(x.amount)}</strong><button class="btn secondary" onclick="editRec('financeForm',${x.id})">সম্পাদনা</button><button class="btn danger" onclick="delRecord('transactions',${x.id})">মুছুন</button></article>`).join(''):'<div class="empty">৳<b>কোনো লেনদেন যোগ করা হয়নি</b></div>'}
+$('financeFilter').onchange=refresh;
+async function delRecord(s,id){if(!await ask('রেকর্ডটি মুছবেন?'))return;await remove(s,id);refresh()}
+function blobToData(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(blob)})}
+function dataToBlob(data,type){const b=atob(data.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:type||'application/octet-stream'})}
+const CFG={landForm:['lands',{name:'landName',district:'district',upazila:'upazila',mouza:'mouza',jl:'jl',dag:'dag',khatian:'khatian',survey:'survey',area:'area',landClass:'landClass',ownership:'ownership',boundary:'boundary',note:'landNote',paid:'paidYear'}],
+uploadForm:['documents',{title:'title',category:'category',landId:'docLand',note:'note'}],
+eventForm:['events',{landId:'eventLand',title:'eventTitle',date:'eventDate',type:'eventType',note:'eventNote'}],
+personForm:['people',{landId:'personLand',name:'personName',relation:'relation',share:'share',phone:'personPhone',status:'personStatus',note:'personNote'}],
+financeForm:['transactions',{landId:'financeLand',type:'moneyType',amount:'moneyAmount',title:'moneyTitle',date:'moneyDate',note:'moneyNote'}]};
+const editing={};
+function stopEdit(fid){delete editing[fid];$(fid).reset();$(fid).querySelector('.cancel').hidden=true;if(fid==='uploadForm')$('file').required=true}
+async function editRec(fid,id){const [s,map]=CFG[fid],d=await getOne(s,id);if(!d)return;stopEdit(fid);editing[fid]=Number(id);for(const k in map)$(map[k]).value=d[k]??'';if(fid==='uploadForm')$('file').required=false;$(fid).querySelector('.cancel').hidden=false;$(fid).scrollIntoView()}
+for(const fid in CFG){const form=$(fid),[s,map]=CFG[fid],c=document.createElement('button');c.type='button';c.className='btn secondary full cancel';c.textContent='সম্পাদনা বাতিল';c.hidden=true;c.onclick=()=>stopEdit(fid);form.appendChild(c);
+ form.onsubmit=async e=>{e.preventDefault();try{const id=editing[fid],item=id?await getOne(s,id):{created:Date.now()};
+  for(const k in map){const v=$(map[k]).value.trim();item[k]=k==='landId'?(v?Number(v):null):k==='amount'?Number(v):v}
+  if(s==='documents'){const fs=[...$('file').files];if(fs.some(f=>f.size>15*1048576))return alert('প্রতিটি ফাইল ১৫ MB-এর কম হতে হবে।');
+   if(fs.length){const [a,...more]=fs.map(f=>({fileName:f.name,size:f.size,type:f.type,blob:f}));Object.assign(item,a,{more})}}
+  const nid=id?(await put(s,item),id):await add(s,item);if(s==='lands')activeLandId=nid;stopEdit(fid);await refresh();alert('সংরক্ষণ হয়েছে।')}catch(x){alert("সংরক্ষণ করা যায়নি।")}}}
+$('editLandBtn').onclick=()=>editRec('landForm',activeLandId);
+async function viewDoc(id,i=-1){const d=await getOne('documents',id),f=i<0?d:d.more[i];if(!/^(application\/pdf|image\/(jpeg|png|webp))$/.test(f.blob.type))return downloadBlob(f.blob,f.fileName);const u=URL.createObjectURL(f.blob);if(!window.open(u,'_blank'))downloadBlob(f.blob,f.fileName);setTimeout(()=>URL.revokeObjectURL(u),60000)}
+$('backupBtn').onclick=async()=>{try{const data={app:'BhumiDigitalFile',version:2,documents:[]};for(const s of ['lands','events','people','transactions'])data[s]=await getAll(s);
+ for(const d of await getAll('documents')){const {blob,more=[],...m}=d,extra=[];for(const {blob:b,...x} of more)extra.push({...x,blobData:await blobToData(b)});data.documents.push({...m,blobData:await blobToData(blob),more:extra})}
+ downloadBlob(new Blob([JSON.stringify(data)],{type:'application/json'}),'amar-jomir-backup-'+new Date().toISOString().slice(0,10)+'.json')}catch(e){alert('Backup তৈরি করা যায়নি।')}};
+$('restoreBtn').onclick=async()=>{const f=$('restoreFile').files[0];if(!f)return alert('প্রথমে ব্যাকআপ ফাইল নির্বাচন করুন।');try{const data=JSON.parse(await f.text());if(data.app!=='BhumiDigitalFile')throw 0;const ids=new Map();
+ for(const s of ['lands','events','people','transactions','documents']){const have=new Map((await getAll(s)).map(x=>[x.created,x.id]));
+  for(const x of data[s]||[]){const {id,blobData,more,...item}=x;if(have.has(item.created)){if(s==='lands')ids.set(id,have.get(item.created));continue}
+   if(s!=='lands'&&item.landId!=null)item.landId=ids.get(item.landId)??null;
+   if(s==='documents'){item.blob=dataToBlob(blobData,item.type);item.more=(more||[]).map(({blobData:b,...m})=>({...m,blob:dataToBlob(b,m.type)}))}
+   const nid=await add(s,item);if(s==='lands')ids.set(id,nid)}}
+ await refresh();$('restoreFile').value='';alert('Restore সম্পন্ন হয়েছে।')}catch(e){alert('Restore করা যায়নি। ফাইলটি যাচাই করুন।')}};
+const enNum=s=>String(s||'').replace(/[০-৯]/g,c=>'০১২৩৪৫৬৭৮৯'.indexOf(c));
+const banglaYear=()=>{const n=new Date();return n.getFullYear()-(n>=new Date(n.getFullYear(),3,14)?593:594)};
+const due=l=>{const y=parseInt(enNum(l.paid),10);return y&&y<banglaYear()?`<div class="notice warn">⚠️ খাজনা ${esc(l.paid)} সন পর্যন্ত লেখা। পরের সনের দাখিলা যাচাই করুন।</div>`:''};
+function pct(s){const t=enNum(s).replace(/\s/g,''),m=t.match(/^([\d.]+)\/([\d.]+)$/);return m?m[1]/m[2]*100:/^[\d.]+%$/.test(t)?parseFloat(t):NaN}
+function shareNote(people,lands){return lands.map(l=>{const p=people.filter(x=>x.landId===l.id&&x.status!=='পূর্ববর্তী মালিক');if(!p.length)return'';const v=p.map(x=>pct(x.share)),sum=v.reduce((a,b)=>a+(b||0),0);
+ if(v.some(isNaN))return `<div class="notice warn">${esc(l.name)}: কিছু অংশ খালি বা পড়া যাচ্ছে না (১/৪ বা ২৫% লিখুন)।</div>`;
+ return Math.abs(sum-100)>0.1?`<div class="notice warn">${esc(l.name)}: তালিকার অংশের যোগফল ${bn(+sum.toFixed(2))}%, ১০০% নয়। নিজেকেও তালিকায় রাখুন।</div>`:''}).join('')}
+const KEY='bhumiPin',hash=async v=>{const t='bhumi:'+enNum(v);if(window.crypto&&crypto.subtle)return [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].join();let h=5381;for(const c of t)h=(h*33^c.charCodeAt(0))>>>0;return 'x'+h};
+$('pinBtn').onclick=async()=>{try{if(localStorage.getItem(KEY)){if(await ask('PIN লক বন্ধ করবেন?')){localStorage.removeItem(KEY);alert('PIN লক বন্ধ হয়েছে।')}return}
+ const v=await askText('৪–৮ সংখ্যার নতুন PIN দিন। আগে ব্যাকআপ রাখুন।');if(v===null)return;if(!/^\d{4,8}$/.test(enNum(v)))return alert('৪–৮টি সংখ্যা দিন।');
+ const w=await askText('PIN আবার লিখুন');if(w===null||enNum(w)!==enNum(v))return alert('PIN মেলেনি।');localStorage.setItem(KEY,await hash(v));alert('PIN চালু হয়েছে। পেজ আবার খুললে PIN চাইবে।')}catch(e){alert('এখানে PIN রাখা যাচ্ছে না। Chrome-এ খুলুন।')}};
+function fixDoc(d){if(d&&d.files){const [a,...more]=d.files.map(f=>({fileName:f.name,size:f.size,type:f.type,blob:f.blob}));Object.assign(d,a,{more});delete d.files}return d}
+const rawAll=getAll,rawOne=getOne;
+getAll=async n=>{const r=await rawAll(n);return n==='documents'?r.map(fixDoc):r};
+getOne=async(n,id)=>{const r=await rawOne(n,id);return n==='documents'?fixDoc(r):r};
+window.alert=m=>{const t=document.createElement('div');t.textContent=m;t.style.cssText='position:fixed;left:16px;right:16px;bottom:24px;z-index:99;padding:14px;border-radius:12px;background:#fff;color:#081225;text-align:center';document.body.append(t);setTimeout(()=>t.remove(),3500)};
+for(const id in CFG){const f=$(id),b=f.querySelector('button:not(.cancel)');b.onclick=e=>{e.preventDefault();if(f.reportValidity())f.onsubmit({preventDefault(){}})}}
+(async()=>{const w=document.querySelector('.wrap'),h=localStorage.getItem(KEY);if(h){w.hidden=true;for(;;){const p=await askText('PIN দিন');if(p===null){document.body.append('লক করা আছে। খুলতে পেজটি আবার লোড করুন।');return}if(await hash(p)===h)break}w.hidden=false}
+ openDB().then(refresh).catch(()=>alert('লোকাল ডেটাবেস চালু করা যায়নি।'))})();
+</script>
+</body>
+</html>
