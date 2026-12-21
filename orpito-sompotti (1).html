@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="অর্পিত সম্পত্তি কী, জমি তালিকায় আছে কি না কীভাবে দেখবেন, ট্রাইব্যুনালে ফেরতের ধাপ ও সময়সীমা, সহজ বাংলায়।">
+<meta name="theme-color" content="#0b1b32">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>অর্পিত সম্পত্তি: জমি তালিকায় আছে কি না, কী করবেন — ভূমি সহায়ক</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f4f6fa;--surface:#fff;--ink:#102136;--muted:#53657d;--line:#d8e1ed;
+  --navy:#0b1b32;--navy2:#142f56;--navy-deep:#071222;
+  --gold:#c99a1e;--gold-light:#f2cf66;--gold-soft:#fbf3dc;
+  --green:#0d7a4e;--green-soft:#e2f4ec;--blue-soft:#e7eef8;
+  --shadow:0 2px 6px rgba(11,27,50,.06),0 10px 28px rgba(11,27,50,.10);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#08101c;--surface:#101c2f;--ink:#e8eef7;--muted:#9db0c9;--line:#22344f;
+    --navy:#071222;--navy2:#132c52;--gold:#e6bd4f;--gold-light:#f7dc84;--gold-soft:#261f0e;
+    --green:#3fc48c;--green-soft:#12301f;--blue-soft:#14253f;--shadow:0 10px 28px rgba(0,0,0,.45);color-scheme:dark
+  }
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;font-size:17px;line-height:1.7;-webkit-text-size-adjust:100%;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px;position:relative;z-index:2}
+h1,h2,h3{margin:0;line-height:1.35;font-weight:700}
+
+/* ===== INTRO SPLASH SCREEN (2.5 Seconds) ===== */
+#intro-screen{
+  position:fixed;inset:0;z-index:9999;
+  background:radial-gradient(circle at center,#142f56 0%,#0b1b32 60%,#050d18 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#fff;text-align:center;padding:24px;
+  transition:opacity .7s ease,visibility .7s ease;
+  overflow:hidden;
+}
+#intro-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-bg-grid{
+  position:absolute;inset:-40px;
+  background-image:
+    linear-gradient(to right, rgba(242,207,102,.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242,207,102,.08) 1px, transparent 1px);
+  background-size:48px 48px;
+  animation:panGrid 6s linear infinite;
+}
+.intro-geo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.intro-svg{width:100%;height:100%;overflow:visible}
+.plot-outline{
+  fill:rgba(201,154,30,.12);
+  stroke:var(--gold-light);
+  stroke-width:2.5;
+  stroke-dasharray:600;
+  stroke-dashoffset:600;
+  animation:drawPlot 1.6s cubic-bezier(.22,1,.36,1) forwards;
+}
+.plot-inner{
+  stroke:rgba(242,207,102,.65);
+  stroke-width:1.4;
+  stroke-dasharray:200;
+  stroke-dashoffset:200;
+  animation:drawPlot 1.4s .3s ease forwards;
+}
+.plot-ring{
+  fill:none;
+  stroke:rgba(242,207,102,.28);
+  stroke-width:1.2;
+  stroke-dasharray:8 6;
+  transform-origin:100px 100px;
+  animation:spinSlow 14s linear infinite;
+}
+.plot-diamond{
+  fill:none;
+  stroke:var(--gold-light);
+  stroke-width:1.8;
+  transform-origin:100px 100px;
+  animation:pulseScale 2s ease-in-out infinite;
+}
+.intro-badge{
+  display:inline-block;
+  border:1px solid rgba(242,207,102,.55);
+  background:rgba(201,154,30,.14);
+  color:var(--gold-light);
+  padding:4px 14px;border-radius:999px;
+  font-size:14px;font-weight:600;letter-spacing:.3px;
+  margin-bottom:10px;
+  opacity:0;transform:translateY(12px);
+  animation:fadeUp .6s .4s ease forwards;
+}
+.intro-title{
+  font-size:clamp(24px,5vw,34px);
+  color:#fff;
+  margin:0;
+  opacity:0;transform:translateY(14px);
+  animation:fadeUp .7s .65s ease forwards;
+}
+.intro-sub{
+  color:#d9c896;font-size:16px;margin:8px 0 0;
+  opacity:0;transform:translateY(14px);
+  animation:fadeUp .7s .9s ease forwards;
+}
+.intro-bar{
+  width:200px;height:3px;border-radius:99px;
+  background:rgba(255,255,255,.15);
+  margin-top:24px;overflow:hidden;
+}
+.intro-bar span{
+  display:block;height:100%;width:0%;
+  background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  animation:loadBar 2.6s linear forwards;
+}
+.skip-btn{
+  position:absolute;bottom:24px;right:24px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(242,207,102,.4);
+  color:var(--gold-light);
+  padding:6px 14px;border-radius:8px;
+  font:inherit;font-size:14px;cursor:pointer;
+}
+.skip-btn:hover{background:rgba(242,207,102,.2)}
+
+/* ===== MAIN PAGE MOVING GEOMETRY ===== */
+.top{position:sticky;top:0;z-index:20;background:rgba(11,27,50,.96);backdrop-filter:blur(6px);color:#fff;border-bottom:1px solid rgba(242,207,102,.28);padding-top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:21}
+.bar{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
+.bar a{padding:8px 12px;border-radius:8px;font-size:16px;color:var(--gold-light)}
+.bar a:hover{background:rgba(242,207,102,.12)}
+.bar b{font-size:18px;letter-spacing:.2px}
+
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#071222 0%,#0b1b32 45%,#173866 100%);
+  color:#fff;padding:42px 0 74px;
+  border-bottom:2px solid rgba(242,207,102,.35);
+}
+.hero-geo-layer{
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;
+}
+.hero-grid{
+  position:absolute;inset:-60px;
+  background-image:
+    linear-gradient(to right, rgba(242,207,102,.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242,207,102,.07) 1px, transparent 1px);
+  background-size:44px 44px;
+  animation:panGrid 18s linear infinite;
+}
+.geo-shape{
+  position:absolute;
+  border:1.5px solid rgba(242,207,102,.35);
+  background:rgba(201,154,30,.05);
+}
+.geo-shape.s1{width:170px;height:170px;top:-40px;right:6%;transform:rotate(25deg);animation:floatRotate 16s ease-in-out infinite}
+.geo-shape.s2{width:95px;height:95px;bottom:14px;left:4%;border-radius:50%;border-style:dashed;animation:spinSlow 22s linear infinite}
+.geo-shape.s3{width:64px;height:64px;top:36%;right:22%;clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);background:rgba(242,207,102,.12);animation:driftY 7s ease-in-out infinite}
+.geo-shape.s4{width:120px;height:120px;bottom:-30px;right:14%;clip-path:polygon(50% 0%,0% 100%,100% 100%);background:rgba(242,207,102,.08);animation:floatRotate 19s reverse ease-in-out infinite}
+.geo-shape.s5{width:46px;height:46px;top:22px;left:18%;transform:rotate(45deg);border-color:rgba(242,207,102,.5);animation:driftY 9s reverse ease-in-out infinite}
+
+.hero h1{font-size:clamp(26px,5.4vw,40px);text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.hero .eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:14px;font-weight:600;color:var(--gold-light);
+  border:1px solid rgba(242,207,102,.4);background:rgba(201,154,30,.12);
+  padding:3px 12px;border-radius:999px;margin-bottom:12px;
+}
+.hero .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold-light);animation:pulseScale 1.6s infinite}
+.hero p{margin:10px 0 0;opacity:.92;max-width:36em}
+
+/* Subtle moving geometric accent strip behind main content */
+.main-wrap{position:relative;overflow-x:clip}
+.ambient-geo{
+  position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.45;
+}
+.ambient-geo span{
+  position:absolute;border:1px solid rgba(201,154,30,.18);
+  animation:spinSlow 36s linear infinite;
+}
+.ambient-geo .a1{width:240px;height:240px;top:28%;left:-110px;border-radius:24px}
+.ambient-geo .a2{width:190px;height:190px;bottom:10%;right:-80px;border-radius:50%;border-style:dashed;animation-direction:reverse}
+
+.sum{position:relative;z-index:3;margin-top:-42px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:18px;box-shadow:var(--shadow);padding:20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;text-align:center}
+.sum div{border-radius:12px;padding:12px 6px;background:var(--blue-soft)}
+.sum small{display:block;color:var(--muted);font-size:14px;line-height:1.4}
+.sum strong{display:block;font-size:26px;line-height:1.3;color:var(--navy2)}
+@media (prefers-color-scheme:dark){.sum strong{color:var(--gold-light)}}
+.sum .tot{background:var(--gold-soft);color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
+.sum .tot strong{color:var(--gold)}
+
+h2{font-size:24px;margin:38px 0 6px}
+h2::after{content:"";display:block;width:62px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--gold-light));margin-top:8px}
+.sub{color:var(--muted);margin:8px 0 18px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{position:relative;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--navy2);border-radius:14px;padding:14px 16px 14px 62px;margin-bottom:12px;counter-increment:s;box-shadow:0 2px 10px rgba(11,27,50,.04)}
+.steps li::before{content:counter(s,bengali);position:absolute;left:14px;top:14px;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy2));border:2px solid var(--gold-light);color:#fff;display:grid;place-items:center;font-weight:700}
+.steps b{display:block}
+.steps span.t{color:var(--muted);font-size:16px}
+.fee{display:inline-block;margin-top:6px;font-size:14px;font-weight:600;padding:0 10px;border-radius:999px;background:var(--gold-soft);color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.note{background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-left:5px solid var(--gold);border-radius:12px;padding:12px 16px;margin:12px 0}
+.note b{display:block;color:var(--navy)}
+@media (prefers-color-scheme:dark){.note b{color:var(--gold-light)}}
+.cmpg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cc{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.cc h3{font-size:17px}.cc p{margin:6px 0 0;font-size:16px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0}
+.cta a{padding:12px 22px;border-radius:10px;font-weight:600;background:linear-gradient(135deg,var(--navy),var(--navy2));color:var(--gold-light);border:1px solid rgba(242,207,102,.4);transition:transform .2s,filter .2s}
+.cta a.alt{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.cta a:hover{filter:brightness(1.12);transform:translateY(-1px)}
+footer{margin-top:30px;padding:20px 0 34px;color:var(--muted);font-size:15px;border-top:1px solid var(--line);position:relative;z-index:2}
+
+/* ===== KEYFRAMES ===== */
+@keyframes drawPlot{to{stroke-dashoffset:0}}
+@keyframes spinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes panGrid{from{transform:translate(0,0)}to{transform:translate(48px,48px)}}
+@keyframes floatRotate{
+  0%,100%{transform:translateY(0) rotate(25deg)}
+  50%{transform:translateY(-16px) rotate(42deg)}
+}
+@keyframes driftY{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+@keyframes pulseScale{
+  0%,100%{transform:scale(1);opacity:.9}
+  50%{transform:scale(1.08);opacity:1}
+}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+@keyframes loadBar{to{width:100%}}
+
+@counter-style bengali{system:numeric;symbols:"০" "১" "২" "৩" "৪" "৫" "৬" "৭" "৮" "৯"}
+@media (max-width:700px){.cmpg{grid-template-columns:1fr}}
+@media (max-width:600px){.sum{grid-template-columns:1fr}.sum strong{font-size:24px}}
+@media (prefers-reduced-motion:reduce){
+  .intro-bg-grid,.hero-grid,.geo-shape,.ambient-geo span,.plot-ring,.plot-diamond{animation:none!important}
+}
+@media print{#intro-screen,.hero-geo-layer,.ambient-geo,.top,body::before,.cta{display:none}}
+</style>
+</head>
+<body>
+
+<!-- ===== 2.5 SECOND GEOMETRIC INTRO ===== -->
+<div id="intro-screen" aria-label="ভূমি সহায়ক ভূমিকা">
+  <div class="intro-bg-grid"></div>
+  <div class="intro-geo-wrap">
+    <svg class="intro-svg" viewBox="0 0 200 200" aria-hidden="true">
+      <circle class="plot-ring" cx="100" cy="100" r="88"/>
+      <polygon class="plot-diamond" points="100,18 182,100 100,182 18,100"/>
+      <!-- Land plot map geometry -->
+      <polygon class="plot-outline" points="42,66 112,44 162,88 144,152 62,158"/>
+      <line class="plot-inner" x1="112" y1="44" x2="100" y2="155"/>
+      <line class="plot-inner" x1="52" y1="112" x2="153" y2="120"/>
+    </svg>
+  </div>
+  <div class="intro-badge">সরকারি ‘খ’ তালিকাভুক্ত / প্রত্যর্পণযোগ্য জমি</div>
+  <h1 class="intro-title">অর্পিত সম্পত্তি তথ্য সহায়িকা</h1>
+  <p class="intro-sub">জমি যাচাই, ট্রাইব্যুনাল ও ফেরতের আইনি ধাপ</p>
+  <div class="intro-bar"><span></span></div>
+  <button class="skip-btn" type="button" id="skip-intro">স্কিপ করুন →</button>
+</div>
+
+<!-- Subtle Ambient Geometry on Main Page -->
+<div class="ambient-geo" aria-hidden="true">
+  <span class="a1"></span>
+  <span class="a2"></span>
+</div>
+
+<header class="top"><div class="wrap bar"><a href="index.html">← ভূমি সহায়ক</a><b>অর্পিত সম্পত্তি</b></div></header>
+
+<section class="hero">
+  <div class="hero-geo-layer" aria-hidden="true">
+    <div class="hero-grid"></div>
+    <div class="geo-shape s1"></div>
+    <div class="geo-shape s2"></div>
+    <div class="geo-shape s3"></div>
+    <div class="geo-shape s4"></div>
+    <div class="geo-shape s5"></div>
+  </div>
+  <div class="wrap">
+    <span class="eyebrow">সরকারি ‘খ’ তালিকা / অর্পিত সম্পত্তি</span>
+    <h1>অর্পিত সম্পত্তি: জমি তালিকায় আছে কি না, কী করবেন</h1>
+    <p>কেনার আগে কীভাবে যাচাই করবেন, আর তালিকাভুক্ত জমি ফেরতের জন্য আইন কোন ধাপ বলেছে, সহজ ভাষায়।</p>
+  </div>
+</section>
+
+<main class="wrap main-wrap">
+  <div class="sum" role="group" aria-label="এক নজরে">
+    <div><small>ফেরতের আবেদন কোথায়</small><strong>জেলার ট্রাইব্যুনাল</strong></div>
+    <div><small>ট্রাইব্যুনালের রায়ের পর আপিল</small><strong>৪৫ দিনের মধ্যে</strong></div>
+    <div class="tot"><small>আবেদনের শেষ তারিখ<br>(আইনের বর্তমান পাঠ)</small><strong>৩১ ডিসেম্বর ২০১৩</strong></div>
+  </div>
+
+  <h2 id="ki">অর্পিত সম্পত্তি কী</h2>
+  <p class="sub">১৯৬৫ সালের পাকিস্তান প্রতিরক্ষা অধ্যাদেশ এবং পরে শত্রু সম্পত্তি আইনের অধীনে যে সম্পত্তি সরকারের হাতে নেওয়া হয়েছিল, তা পরে অর্পিত সম্পত্তি নামে পরিচিত হয়। অর্পিত সম্পত্তি প্রত্যর্পণ আইন, ২০০১ (২০০১ সনের ১৬ নং আইন) অনুযায়ী তালিকাভুক্ত কিছু সম্পত্তি মূল মালিক বা তাঁর উত্তরাধিকারীকে ফেরত দেওয়ার ব্যবস্থা আছে। আইনটি ২০১১, ২০১২ ও ২০১৩ সালে সংশোধিত হয়েছে। ২০১৩-র দ্বিতীয় সংশোধনীতে আইনের বহু জায়গায় “অর্পিত”-এর বদলে “প্রত্যর্পণযোগ্য” শব্দ বসেছে, তাই তালিকার নামও এখন প্রত্যর্পণযোগ্য সম্পত্তির তালিকা।</p>
+
+  <h2 id="kena">কেনার আগে কেন যাচাই জরুরি</h2>
+  <div class="note"><b>আইনের ধারা ৮ কী বলে</b>অবমুক্তি বা প্রত্যর্পণ সম্পন্ন হওয়ার আগে প্রত্যর্পণযোগ্য সম্পত্তি কেউ বিক্রি, দান বা অন্যভাবে হস্তান্তর করতে বা বন্ধক রাখতে পারেন না। করলে সেই বিক্রি, দান, হস্তান্তর বা বন্ধক বাতিল ও ফলবিহীন হবে। অর্থাৎ তালিকাভুক্ত জমি কিনলে আপনার টাকা ও দলিল দুটোই ঝুঁকিতে পড়তে পারে।</div>
+
+  <h2 id="dekhun">জমি তালিকায় আছে কি না দেখার ধাপ</h2>
+  <p class="sub">তালিকায় মৌজাভিত্তিক বিবরণ থাকে: সম্পত্তির প্রকৃতি, সাবেক ও হাল খতিয়ান নম্বর, সাবেক ও হাল দাগ নম্বর ও পরিমাণ (ধারা ৯)।</p>
+  <ol class="steps">
+    <li><b>সাবেক ও হাল খতিয়ান-দাগ নম্বর জোগাড় করুন</b><span class="t">বিক্রেতার দলিল, পর্চা ও নামজারি খতিয়ান থেকে দুই ধরনের নম্বরই টুকে নিন। পর্চা কীভাবে তুলবেন, তা <a href="porcha-tola.html" style="text-decoration:underline">পর্চা তোলার গাইডে</a> আছে।</span></li>
+    <li><b>জেলা প্রশাসকের কার্যালয়ে তালিকা দেখুন</b><span class="t">আইন অনুযায়ী তালিকা সরকারি গেজেটে প্রকাশ হয় এবং প্রতিটি জেলা প্রশাসকের কার্যালয়ে তার কপি রাখার কথা, যাতে আগ্রহী যে কেউ নির্ধারিত মূল্যে সংগ্রহ করতে পারেন (ধারা ৯(৫))। আপনার জেলার ডিসি অফিস <a href="index.html#jela" style="text-decoration:underline">জেলা বাছাই</a> থেকে খুঁজে নিন।</span></li>
+    <li><b>মৌজা, নম্বর ও পরিমাণ মেলান</b><span class="t">আপনার জমির মৌজা, খতিয়ান ও দাগ নম্বর তালিকার সঙ্গে মেলান। সাবেক বা হাল, যেকোনো নম্বরে মিললে লিখে রাখুন।</span></li>
+    <li><b>এসি (ল্যান্ড) অফিসে জানতে চান</b><span class="t">জমিটি অর্পিত বা প্রত্যর্পণযোগ্য তালিকায় আছে বা ছিল কি না, লিখিতভাবে জানতে চান এবং রসিদ বা প্রাপ্তিস্বীকার রাখুন।</span></li>
+    <li><b>সন্দেহ থাকলে কিনবেন না, আইনজীবী ধরুন</b><span class="t">তালিকার সঙ্গে কোনো মিল পেলে বা অফিস পরিষ্কার না বললে লেনদেন থামিয়ে আইনজীবীর পরামর্শ নিন।</span></li>
+  </ol>
+  <div class="note"><b>তালিকায় না থাকলে</b>আইনের ধারা ৯(৬) অনুযায়ী ‘ক’ তফসিলে গেজেটে প্রকাশিত তালিকায় অন্তর্ভুক্ত নয়, এমন সম্পত্তি অর্পিত সম্পত্তি বলে গণ্য হয় না, আর তাতে অর্পিত সম্পত্তি হিসেবে সরকারের কোনো স্বত্ব থাকে না। তবে অন্য কারণে (যেমন খাস বা পরিত্যক্ত) সরকারি জমি হতে পারে, তাই বাকি কাগজও যাচাই করুন।</div>
+
+  <h2 id="faira">তালিকাভুক্ত জমি ফেরতের ধাপ (আইন যেভাবে বলেছে)</h2>
+  <p class="sub">আবেদন করতে পারেন মালিক, অর্থাৎ মূল মালিক, তাঁর উত্তরাধিকারী বা স্বার্থাধিকারী (কিছু ক্ষেত্রে দখলে থাকা সহ-অংশীদার), যিনি বাংলাদেশের নাগরিক ও স্থায়ী বাসিন্দা (ধারা ২(ড))। নিচের ধাপ আইনের বিবরণ, সময় ও নিয়ম আদালতের নির্দেশে বদলাতে পারে।</p>
+  <ol class="steps">
+    <li><b>কাগজ গুছিয়ে নিন</b><span class="t">দাবির সমর্থনে সব কাগজ আবেদনের সঙ্গে জমা দিতে হয়, তাই দলিল, খতিয়ান, খাজনার রসিদ ও ওয়ারিশ সনদ একসঙ্গে রাখুন।</span></li>
+    <li><b>জেলার ট্রাইব্যুনালে আবেদন</b><span class="t">প্রতি জেলায় একটি অর্পিত সম্পত্তি প্রত্যর্পণ ট্রাইব্যুনাল থাকে। যুগ্ম জেলা জজ বা সিনিয়র সহকারী জজ পর্যায়ের বিচারক এটি চালান (ধারা ১৬)। একটি জেলায় একাধিক হলে প্রজ্ঞাপনে কোনটিতে আবেদন হবে তা বলা থাকে।</span></li>
+    <li><b>গ্রহণযোগ্যতা যাচাই</b><span class="t">ট্রাইব্যুনাল আবেদনটি আইন অনুযায়ী গ্রহণযোগ্য কি না এবং কাগজ আপাতদৃষ্টে যথেষ্ট কি না ঠিক করে। গ্রহণযোগ্য হলে সরকারের পক্ষে জেলা প্রশাসককে নোটিশ দেয়।</span><br><span class="fee">অনধিক ৩০ দিন</span></li>
+    <li><b>শুনানি</b><span class="t">দুই পক্ষকে শোনা হয়, দরকার হলে অনুসন্ধানও হয়। শুনানি প্রকাশ্যে হয় (ধারা ২২)। আবেদনকারী শুনানির দিন হাজির না থাকলে এবং অন্য কেউ আগ্রহী না হলে আবেদন খারিজ হতে পারে, তাই তারিখ মিস করবেন না (ধারা ২৩)।</span></li>
+    <li><b>রায় ও ডিক্রি</b><span class="t">আবেদন পাওয়ার ৩০০ দিনের মধ্যে রায় দেওয়ার কথা। কারণ লিখে আরও ৬০ দিন এবং শেষে আরও ৩০ দিন বাড়ানো যায়। রায়ের ভিত্তিতে ৭ দিনের মধ্যে ডিক্রি তৈরি হয়। রায় ও ডিক্রির অনুলিপির জন্য রায়ের ৩০ দিনের মধ্যে আবেদন করতে হয়।</span><br><span class="fee">রায়: ৩০০ দিন</span></li>
+    <li><b>জেলা প্রশাসকের মাধ্যমে দখল বুঝে নেওয়া</b><span class="t">ডিক্রি তৈরির ৪৫ দিন পর ট্রাইব্যুনাল রায় ও ডিক্রির কপি জেলা প্রশাসকের কাছে পাঠায়। জমি সরকারের সরাসরি দখলে থাকলে ডিসি দখল সঙ্গে সঙ্গে ডিক্রিপ্রাপককে দেন। অন্যের দখলে থাকলে ৩০ দিনের নোটিশে ছাড়তে বলেন, না ছাড়লে পুলিশের সহায়তায় পরবর্তী ৩০ দিনের মধ্যে উচ্ছেদ করে দখল বুঝিয়ে দেন (ধারা ১১)। ডিক্রির বিরুদ্ধে আপিল শুনানির জন্য গৃহীত হলে বাস্তবায়ন স্থগিত থাকে।</span></li>
+    <li><b>রেকর্ডে নাম ওঠা</b><span class="t">দখল বুঝিয়ে দেওয়ার পর ডিসি ৩০ দিনের মধ্যে রেকর্ড অব রাইটস সংশোধন করে ডিক্রিপ্রাপকের নাম বসান এবং সংশোধিত রেকর্ডের কপি তাঁকে দেন। এরপর ফল নিশ্চিত করতে নামজারি খতিয়ান তুলে দেখুন (<a href="porcha-tola.html" style="text-decoration:underline">পর্চা তোলা</a>)।</span><br><span class="fee">অনধিক ৩০ দিন</span></li>
+    <li><b>রায়ে অসন্তুষ্ট হলে আপিল</b><span class="t">রায় বা সিদ্ধান্তের ৪৫ দিনের মধ্যে আপীল ট্রাইব্যুনালে আপিল করতে হয়, যার বিচারক জেলা জজ (ধারা ১৮, ১৯)। এই সময় বাড়ানোর জন্য লিমিটেশন অ্যাক্টের ধারা ৫ প্রযোজ্য নয়, অর্থাৎ দেরি করলে সময় বাড়ানোর সুযোগ নেই। আপিল ৩০০ দিনের মধ্যে নিষ্পত্তির নিয়ম আছে।</span><br><span class="fee">আপিল: ৪৫ দিন</span></li>
+  </ol>
+
+  <h2 id="somoy">সময়সীমা: ২০১৩-র পরে কী</h2>
+  <div class="note"><b>আবেদনের শেষ তারিখ</b>আইনের বর্তমান পাঠে ট্রাইব্যুনালে ফেরতের আবেদন দাখিলের শেষ সময় ছিল ৩১ ডিসেম্বর ২০১৩ (ধারা ১০(১ক))। ধারা ২৬ বলছে, নির্ধারিত সময়ে আবেদন বা আপিল না হলে, বা আপিলে দাবি প্রমাণিত না হলে, সংশ্লিষ্ট অর্পিত সম্পত্তি সরকারি সম্পত্তি গণ্য হয়। তাই সময় পেরিয়ে যাওয়া জমির ক্ষেত্রে নতুন আবেদন করা যাবে কি না, বা অন্য কোনো আইনি পথ আছে কি না, আইনজীবীর কাছ থেকে জেনে নিন। ডিসেম্বর ২০২৬ পর্যন্ত আমরা এই আইনে আর কোনো সংশোধনী খুঁজে পাইনি, তবে নতুন সংশোধনী এলে এই তথ্য বদলে যাবে।</div>
+  <div class="note"><b>‘খ’ তফসিল বাতিল</b>২০১৩ সালের দ্বিতীয় সংশোধনীতে ‘খ’ তফসিল বাতিল হয়েছে, এবং এমনভাবে, যেন ওই তফসিলের সম্পত্তি কখনো অর্পিত সম্পত্তির তালিকায় ছিলই না। তবে ওই সম্পত্তিতে সরকার বা অন্য কারও স্বত্ব নিয়ে প্রচলিত আইনে প্রতিকার পেতে আইনি বাধা নেই (ধারা ২৮ক)।</div>
+
+  <h2 id="ahito">অন্য কয়েকটি বিষয়</h2>
+  <div class="cmpg">
+    <div class="cc"><h3>জনহিতকর সম্পত্তি</h3><p><b>কী:</b> দেবোত্তর সম্পত্তি, মঠ, শ্মশান, সমাধিক্ষেত্র, ধর্মীয় বা দাতব্য প্রতিষ্ঠানের সম্পত্তি</p><p><b>কোথায় আবেদন:</b> ট্রাইব্যুনালে নয়, জেলা প্রশাসকের কাছে। সেবায়েত, মোহন্ত, কমিটির সদস্য বা ট্রাস্টি, না থাকলে স্থানীয় সম্প্রদায়ের নাগরিক আবেদন করতে পারেন (ধারা ১৫)</p></div>
+    <div class="cc"><h3>অধিগ্রহণ হয়ে গেলে</h3><p><b>কী:</b> জনস্বার্থে অধিগ্রহণ করা অর্পিত সম্পত্তি</p><p><b>কী পাবেন:</b> ক্ষতিপূরণের টাকা জমা থাকলে মালিক তা পান, তবে জমা অর্থের সুদ চাওয়া যায় না (ধারা ৫, ১০)</p></div>
+    <div class="cc"><h3>সরকারি হয়ে যাওয়া জমি কেনা</h3><p><b>কী:</b> ধারা ২৬ অনুযায়ী সরকারি গণ্য ‘ক’ তফসিলের সম্পত্তি বিক্রি বা স্থায়ী ইজারা</p><p><b>অগ্রাধিকার:</b> আগে ওই খতিয়ানের উত্তরাধিকারসূত্রে সহ-অংশীদার, না থাকলে বিক্রির আগে ইজারাসূত্রে দখলকারী (ধারা ২৭)</p></div>
+  </div>
+
+  <h2 id="jal">জাল কাগজ দিলে</h2>
+  <div class="note"><b>ধারা ৩২</b>ট্রাইব্যুনালে ইচ্ছাকৃত মিথ্যা আবেদন বা আপিল, মিথ্যা সাক্ষ্য, অন্যের পরিচয়ে আবেদন, জাল বা মিথ্যা দলিল দেওয়া, কিংবা ডিক্রি বাস্তবায়নে ডিসির নির্দেশ লঙ্ঘন করলে অনধিক ৭ বছর কারাদণ্ড বা অনধিক ১ লাখ টাকা অর্থদণ্ড বা দুটোই হতে পারে। জমি “ফেরত করে দেওয়ার” নামে টাকা চাওয়া দালালের কথায় ভরসা করবেন না, আর কোনো কাগজ নিজে বানাবেন না।</div>
+
+  <h2 id="porityakto">পরিত্যক্ত সম্পত্তি আলাদা</h2>
+  <div class="note"><b>দুটো এক নয়</b>পরিত্যক্ত সম্পত্তি বা পরিত্যক্ত বাড়ি আলাদা আইনে চলে, অর্পিত সম্পত্তি প্রত্যর্পণ আইনে নয়। দুই ধরনের সম্পত্তির তালিকা ও আবেদনের পথও আলাদা। ছোট ব্যাখ্যা <a href="index.html#info" style="text-decoration:underline">শব্দকোষে</a> আছে। কোনটার আওতায় জমি পড়ে, সেটি নিশ্চিত হতে ডিসি অফিস বা আইনজীবীকে জিজ্ঞাসা করুন।</div>
+
+  <div class="cta">
+    <a href="https://bdlaws.minlaw.gov.bd/act-details-856.html?lang=bn" rel="noopener">আইনের পূর্ণ পাঠ (bdlaws)</a>
+    <a class="alt" href="kagojpotro-checklist.html">কাগজপত্র চেকলিস্ট</a>
+    <a class="alt" href="porcha-tola.html">পর্চা তোলা</a>
+    <a class="alt" href="index.html#jela">আমার জেলা</a>
+  </div>
+
+  <footer>তথ্যসূত্র: অর্পিত সম্পত্তি প্রত্যর্পণ আইন, ২০০১ (২০০১ সনের ১৬ নং আইন), ২০১১, ২০১২ ও ২০১৩ সালের সংশোধনীসহ, bdlaws.minlaw.gov.bd। ধারার নম্বরগুলো এই আইনের। শেষ মেলানো: ২০ ডিসেম্বর ২০২৬। এই পেজ সাধারণ তথ্যের জন্য, আইনি পরামর্শ নয়। কোনো জমি নিয়ে সিদ্ধান্ত নেওয়ার আগে আইনজীবীর পরামর্শ নিন।</footer>
+</main>
+
+<script>
+(function(){
+  var intro = document.getElementById('intro-screen');
+  var skipBtn = document.getElementById('skip-intro');
+  function closeIntro(){
+    if(!intro || intro.classList.contains('hide')) return;
+    intro.classList.add('hide');
+    setTimeout(function(){ intro.remove(); }, 750);
+  }
+  var timer = setTimeout(closeIntro, 2600);
+  if(skipBtn){
+    skipBtn.addEventListener('click', function(){
+      clearTimeout(timer);
+      closeIntro();
+    });
+  }
+})();
+</script>
+</body>
+</html>

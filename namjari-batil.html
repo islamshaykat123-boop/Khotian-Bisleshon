@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="নামজারি আবেদন নামঞ্জুর হলে প্রথমে কী দেখবেন, ঘাটতি পূরণ করে রিভিউয়ের মাধ্যমে আবার চালু করার ধাপ, দেরি বা হয়রানির অভিযোগ কোথায়।">
+<meta name="theme-color" content="#0b1b32">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>নামজারি আবেদন বাতিল হলে কী করবেন — ভূমি সহায়ক</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f4f6fa;--surface:#fff;--ink:#102136;--muted:#53657d;--line:#d8e1ed;
+  --navy:#0b1b32;--navy2:#142f56;--navy-deep:#071222;
+  --gold:#c99a1e;--gold-light:#f2cf66;--gold-soft:#fbf3dc;
+  --green:#0d7a4e;--green-soft:#e2f4ec;--blue-soft:#e7eef8;
+  --shadow:0 2px 6px rgba(11,27,50,.06),0 10px 28px rgba(11,27,50,.10);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#08101c;--surface:#101c2f;--ink:#e8eef7;--muted:#9db0c9;--line:#22344f;
+    --navy:#071222;--navy2:#132c52;--gold:#e6bd4f;--gold-light:#f7dc84;--gold-soft:#261f0e;
+    --green:#3fc48c;--green-soft:#12301f;--blue-soft:#14253f;--shadow:0 10px 28px rgba(0,0,0,.45);color-scheme:dark
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#08101c;--surface:#101c2f;--ink:#e8eef7;--muted:#9db0c9;--line:#22344f;
+  --navy:#071222;--navy2:#132c52;--gold:#e6bd4f;--gold-light:#f7dc84;--gold-soft:#261f0e;
+  --green:#3fc48c;--green-soft:#12301f;--blue-soft:#14253f;--shadow:0 10px 28px rgba(0,0,0,.45);color-scheme:dark
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;font-size:17px;line-height:1.7;-webkit-text-size-adjust:100%;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px;position:relative;z-index:2}
+h1,h2,h3{margin:0;line-height:1.35;font-weight:700}
+
+/* ===== INTRO SPLASH SCREEN (2.6 Seconds) ===== */
+#intro-screen{
+  position:fixed;inset:0;z-index:9999;
+  background:radial-gradient(circle at center,#142f56 0%,#0b1b32 60%,#050d18 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#fff;text-align:center;padding:24px;
+  transition:opacity .7s ease,visibility .7s ease;
+  overflow:hidden;
+}
+#intro-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-bg-grid{
+  position:absolute;inset:-48px;
+  background-image:
+    linear-gradient(to right, rgba(242,207,102,.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242,207,102,.08) 1px, transparent 1px);
+  background-size:48px 48px;
+  animation:panGrid 7s linear infinite;
+}
+.intro-geo-wrap{position:relative;width:210px;height:210px;margin-bottom:20px}
+.intro-svg{width:100%;height:100%;overflow:visible}
+.doc-ring{
+  fill:none;
+  stroke:rgba(242,207,102,.28);
+  stroke-width:1.3;
+  stroke-dasharray:8 6;
+  transform-origin:100px 100px;
+  animation:spinSlow 16s linear infinite;
+}
+.doc-diamond{
+  fill:none;
+  stroke:rgba(242,207,102,.42);
+  stroke-width:1.4;
+  transform-origin:100px 100px;
+  animation:pulseScale 2.2s ease-in-out infinite;
+}
+.doc-outline{
+  fill:rgba(201,154,30,.10);
+  stroke:var(--gold-light);
+  stroke-width:2.4;
+  stroke-linejoin:round;
+  stroke-dasharray:520;
+  stroke-dashoffset:520;
+  animation:drawShape 1.2s cubic-bezier(.22,1,.36,1) forwards;
+}
+.doc-lines{
+  fill:none;
+  stroke:rgba(242,207,102,.65);
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-dasharray:180;
+  stroke-dashoffset:180;
+  animation:drawShape 1.1s .35s ease forwards;
+}
+/* Animated Rejection Seal Stamp */
+.seal-group{
+  transform-origin:108px 116px;
+  opacity:0;
+  transform:scale(2.2) rotate(-18deg);
+  animation:stampSeal .45s cubic-bezier(.2,.9,.3,1.2) 1.05s forwards;
+}
+.seal-circle{
+  fill:rgba(201,154,30,.18);
+  stroke:var(--gold-light);
+  stroke-width:2.5;
+}
+.seal-inner-ring{
+  fill:none;
+  stroke:var(--gold-light);
+  stroke-width:1;
+  stroke-dasharray:4 3;
+}
+.seal-text{
+  fill:var(--gold-light);
+  font-family:"Hind Siliguri",sans-serif;
+  font-size:13px;
+  font-weight:700;
+  text-anchor:middle;
+}
+.intro-badge{
+  display:inline-block;
+  border:1px solid rgba(242,207,102,.55);
+  background:rgba(201,154,30,.16);
+  color:var(--gold-light);
+  padding:4px 14px;border-radius:999px;
+  font-size:14px;font-weight:600;letter-spacing:.3px;
+  margin-bottom:10px;
+  opacity:0;transform:translateY(12px);
+  animation:fadeUp .6s .4s ease forwards;
+}
+.intro-title{
+  font-size:clamp(24px,5vw,34px);
+  color:#fff;margin:0;
+  opacity:0;transform:translateY(14px);
+  animation:fadeUp .7s .7s ease forwards;
+}
+.intro-sub{
+  color:#d9c896;font-size:16px;margin:8px 0 0;
+  opacity:0;transform:translateY(14px);
+  animation:fadeUp .7s .95s ease forwards;
+}
+.intro-bar{
+  width:210px;height:3px;border-radius:99px;
+  background:rgba(255,255,255,.15);
+  margin-top:24px;overflow:hidden;
+}
+.intro-bar span{
+  display:block;height:100%;width:0%;
+  background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  animation:loadBar 2.6s linear forwards;
+}
+.skip-btn{
+  position:absolute;bottom:24px;right:24px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(242,207,102,.4);
+  color:var(--gold-light);
+  padding:6px 14px;border-radius:8px;
+  font:inherit;font-size:14px;cursor:pointer;
+}
+.skip-btn:hover{background:rgba(242,207,102,.2)}
+
+/* ===== MAIN PAGE MOVING GEOMETRY ===== */
+.top{position:sticky;top:0;z-index:20;background:rgba(11,27,50,.96);backdrop-filter:blur(6px);color:#fff;border-bottom:1px solid rgba(242,207,102,.28);padding-top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:21}
+.bar{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
+.bar a{padding:8px 12px;border-radius:8px;font-size:16px;color:var(--gold-light)}
+.bar a:hover{background:rgba(242,207,102,.12)}
+.bar b{font-size:18px;letter-spacing:.2px}
+
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#071222 0%,#0b1b32 45%,#173866 100%);
+  color:#fff;padding:42px 0 74px;
+  border-bottom:2px solid rgba(242,207,102,.35);
+}
+.hero-geo-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.hero-grid{
+  position:absolute;inset:-60px;
+  background-image:
+    linear-gradient(to right, rgba(242,207,102,.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242,207,102,.07) 1px, transparent 1px);
+  background-size:44px 44px;
+  animation:panGrid 18s linear infinite;
+}
+.geo-shape{
+  position:absolute;
+  border:1.5px solid rgba(242,207,102,.35);
+  background:rgba(201,154,30,.05);
+}
+.geo-shape.s1{width:170px;height:170px;top:-40px;right:6%;transform:rotate(25deg);animation:floatRotate 16s ease-in-out infinite}
+.geo-shape.s2{width:96px;height:96px;bottom:14px;left:4%;border-radius:50%;border-style:dashed;animation:spinSlow 22s linear infinite}
+.geo-shape.s3{width:64px;height:64px;top:36%;right:22%;clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);background:rgba(242,207,102,.12);animation:driftY 7s ease-in-out infinite}
+.geo-shape.s4{width:120px;height:120px;bottom:-30px;right:14%;clip-path:polygon(50% 0%,0% 100%,100% 100%);background:rgba(242,207,102,.08);animation:floatRotate 19s reverse ease-in-out infinite}
+.geo-shape.s5{width:46px;height:46px;top:22px;left:18%;transform:rotate(45deg);border-color:rgba(242,207,102,.5);animation:driftY 9s reverse ease-in-out infinite}
+
+.hero .eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:14px;font-weight:600;color:var(--gold-light);
+  border:1px solid rgba(242,207,102,.4);background:rgba(201,154,30,.12);
+  padding:3px 12px;border-radius:999px;margin-bottom:12px;
+}
+.hero .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold-light);animation:pulseScale 1.6s infinite}
+.hero h1{font-size:clamp(26px,5.4vw,40px);text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.hero p{margin:10px 0 0;opacity:.92;max-width:36em}
+
+/* Subtle moving geometric accents behind main page */
+.main-wrap{position:relative;overflow-x:clip}
+.ambient-geo{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.45}
+.ambient-geo span{position:absolute;border:1px solid rgba(201,154,30,.18);animation:spinSlow 36s linear infinite}
+.ambient-geo .a1{width:240px;height:240px;top:28%;left:-110px;border-radius:24px}
+.ambient-geo .a2{width:190px;height:190px;bottom:10%;right:-80px;border-radius:50%;border-style:dashed;animation-direction:reverse}
+
+.sum{position:relative;z-index:3;margin-top:-42px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:18px;box-shadow:var(--shadow);padding:20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;text-align:center}
+.sum div{border-radius:12px;padding:12px 6px;background:var(--blue-soft)}
+.sum small{display:block;color:var(--muted);font-size:14px;line-height:1.4}
+.sum strong{display:block;font-size:26px;line-height:1.3;color:var(--navy2)}
+@media (prefers-color-scheme:dark){.sum strong{color:var(--gold-light)}}
+.sum .tot{background:var(--gold-soft);color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
+.sum .tot strong{color:var(--gold)}
+
+h2{font-size:24px;margin:38px 0 6px}
+h2::after{content:"";display:block;width:62px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--gold-light));margin-top:8px}
+.sub{color:var(--muted);margin:8px 0 18px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{position:relative;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--navy2);border-radius:14px;padding:14px 16px 14px 62px;margin-bottom:12px;counter-increment:s;box-shadow:0 2px 10px rgba(11,27,50,.04)}
+.steps li::before{content:counter(s,bengali);position:absolute;left:14px;top:14px;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy2));border:2px solid var(--gold-light);color:#fff;display:grid;place-items:center;font-weight:700}
+.steps b{display:block}
+.steps span.t{color:var(--muted);font-size:16px}
+.fee{display:inline-block;margin-top:6px;font-size:14px;font-weight:600;padding:0 10px;border-radius:999px;background:var(--gold-soft);color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.note{background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-left:5px solid var(--gold);border-radius:12px;padding:12px 16px;margin:12px 0}
+.note b{display:block;color:var(--navy)}
+@media (prefers-color-scheme:dark){.note b{color:var(--gold-light)}}
+.cmpg{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.cc{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.cc h3{font-size:17px}.cc p{margin:6px 0 0;font-size:16px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0}
+.cta a{padding:12px 22px;border-radius:10px;font-weight:600;background:linear-gradient(135deg,var(--navy),var(--navy2));color:var(--gold-light);border:1px solid rgba(242,207,102,.4);transition:transform .2s,filter .2s}
+.cta a.alt{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.cta a:hover{filter:brightness(1.12);transform:translateY(-1px)}
+footer{margin-top:30px;padding:20px 0 34px;color:var(--muted);font-size:15px;border-top:1px solid var(--line);position:relative;z-index:2}
+
+/* ===== KEYFRAMES ===== */
+@keyframes drawShape{to{stroke-dashoffset:0}}
+@keyframes stampSeal{
+  0%{opacity:0;transform:scale(2.2) rotate(-25deg)}
+  60%{opacity:1;transform:scale(.92) rotate(-10deg)}
+  100%{opacity:1;transform:scale(1) rotate(-12deg)}
+}
+@keyframes spinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes panGrid{from{transform:translate(0,0)}to{transform:translate(48px,48px)}}
+@keyframes floatRotate{
+  0%,100%{transform:translateY(0) rotate(25deg)}
+  50%{transform:translateY(-16px) rotate(42deg)}
+}
+@keyframes driftY{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+@keyframes pulseScale{
+  0%,100%{transform:scale(1);opacity:.85}
+  50%{transform:scale(1.07);opacity:1}
+}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+@keyframes loadBar{to{width:100%}}
+
+@counter-style bengali{system:numeric;symbols:"০" "১" "২" "৩" "৪" "৫" "৬" "৭" "৮" "৯"}
+@media (max-width:700px){.cmpg{grid-template-columns:1fr}}
+@media (max-width:600px){.sum{grid-template-columns:1fr}.sum strong{font-size:24px}}
+@media (prefers-reduced-motion:reduce){
+  .intro-bg-grid,.hero-grid,.geo-shape,.ambient-geo span,.doc-ring,.doc-diamond{animation:none!important}
+}
+@media print{#intro-screen,.hero-geo-layer,.ambient-geo,.top,body::before,.cta{display:none}}
+</style>
+</head>
+<body>
+
+<!-- ===== 2.6 SECOND GEOMETRIC INTRO ===== -->
+<div id="intro-screen" aria-label="নামজারি বাতিল ভূমিকা">
+  <div class="intro-bg-grid"></div>
+  <div class="intro-geo-wrap">
+    <svg class="intro-svg" viewBox="0 0 200 200" aria-hidden="true">
+      <circle class="doc-ring" cx="100" cy="100" r="88"/>
+      <polygon class="doc-diamond" points="100,16 184,100 100,184 16,100"/>
+      <!-- Geometric Document Paper -->
+      <path class="doc-outline" d="M58,44 L126,44 L144,62 L144,154 L58,154 Z"/>
+      <path class="doc-lines" d="M126,44 L126,62 L144,62 M72,72 L114,72 M72,88 L128,88 M72,104 L106,104 M72,120 L94,120"/>
+      <!-- Official Rejection Seal Stamp -->
+      <g class="seal-group">
+        <circle class="seal-circle" cx="108" cy="116" r="28"/>
+        <circle class="seal-inner-ring" cx="108" cy="116" r="23"/>
+        <text class="seal-text" x="108" y="121">নামঞ্জুর</text>
+      </g>
+    </svg>
+  </div>
+  <div class="intro-badge">এসি (ল্যান্ড) অফিসের সিলমোহর ও আদেশ</div>
+  <h1 class="intro-title">নামজারি আবেদন বাতিল?</h1>
+  <p class="intro-sub">কারণ বুঝুন, ঘাটতি পূরণ করুন ও রিভিউয়ের মাধ্যমে চালু করুন</p>
+  <div class="intro-bar"><span></span></div>
+  <button class="skip-btn" type="button" id="skip-intro">স্কিপ করুন →</button>
+</div>
+
+<!-- Subtle Ambient Geometry on Main Page -->
+<div class="ambient-geo" aria-hidden="true">
+  <span class="a1"></span>
+  <span class="a2"></span>
+</div>
+
+<header class="top"><div class="wrap bar"><a href="index.html">← ভূমি সহায়ক</a><b>নামজারি বাতিল</b></div></header>
+
+<section class="hero">
+  <div class="hero-geo-layer" aria-hidden="true">
+    <div class="hero-grid"></div>
+    <div class="geo-shape s1"></div>
+    <div class="geo-shape s2"></div>
+    <div class="geo-shape s3"></div>
+    <div class="geo-shape s4"></div>
+    <div class="geo-shape s5"></div>
+  </div>
+  <div class="wrap">
+    <span class="eyebrow">এসি (ল্যান্ড) আদেশ ও রিভিউ গাইড</span>
+    <h1>নামজারি আবেদন বাতিল হলে কী করবেন</h1>
+    <p>আদেশের কারণ বুঝুন, ঘাটতি পূরণ করুন, রিভিউয়ের মাধ্যমে আবার চালু করুন।</p>
+  </div>
+</section>
+
+<main class="wrap main-wrap">
+  <div class="sum" role="group" aria-label="এক নজরে">
+    <div><small>আগে দেখুন</small><strong>আদেশে কারণ</strong></div>
+    <div><small>ঘাটতির জন্য সময়</small><strong>সাধারণত ৭ কার্যদিবস</strong></div>
+    <div class="tot"><small>আবার চালু</small><strong>রিভিউয়ের মাধ্যমে</strong></div>
+  </div>
+
+  <h2 id="karon">কেন নামজারি আবেদন নামঞ্জুর হয়</h2>
+  <p class="sub">কাগজের ঘাটতি, তথ্যের অমিল বা মালিকানা যাচাইয়ের সমস্যায় আবেদন নামঞ্জুর হতে পারে। তবে নামঞ্জুর মানেই শেষ নয়। কারণ বুঝে ঘাটতি পূরণ করে আবার চালু করার সুযোগ আছে।</p>
+  <div class="cmpg">
+    <div class="cc">
+      <h3>যেসব কারণে সমস্যা হয়</h3>
+      <p>নিবন্ধিত দলিলের কপি বা কোনো পৃষ্ঠা না দেওয়া</p>
+      <p>দাগ, খতিয়ান, মৌজা বা পরিমাণে ভুল</p>
+      <p>আগের মালিকদের ধারাবাহিক দলিল না থাকা</p>
+      <p>উত্তরাধিকারের জমিতে ওয়ারিশ সনদ না দেওয়া</p>
+      <p>চাওয়া কাগজ সময়মতো জমা না দেওয়া</p>
+    </div>
+    <div class="cc">
+      <h3>শুধু এই কারণে বাতিল করা যায় না</h3>
+      <p>সব ঘাটতি, তবে নির্দিষ্ট কারণ না দেখিয়ে</p>
+      <p>দলিল ও এনআইডির নামের ভিন্নতা, যদি দলিল ও আবেদনে এনআইডি নম্বর একই থাকে</p>
+      <p>জমি নিয়ে মামলা চলছে, কিন্তু আদালত নামজারি বা হস্তান্তরে সুস্পষ্ট নিষেধাজ্ঞা দেননি</p>
+    </div>
+  </div>
+
+  <h2 id="dhap">নামঞ্জুর হলে করণীয়</h2>
+  <ol class="steps">
+    <li><b>আদেশ ও কারণ দেখুন</b><span class="t">ই-নামজারি পোর্টালে আবেদন নম্বর দিয়ে সর্বশেষ অবস্থা ও আদেশ দেখুন। কারণ বোঝা না গেলে সহকারী কমিশনার (ভূমি) কার্যালয় থেকে আদেশের কপি নিন। ভূমি মন্ত্রণালয়ের নাগরিক সনদে আদেশের নকল বা সার্টিফায়েড কপির আবেদনে ২০ টাকার কোর্ট ফি লাগে, আর সাধারণত ৫ থেকে ৭ কার্যদিবসে পাওয়া যায়। কপির পাতা প্রতি খরচ অফিসে জেনে নিন।</span><br><span class="fee">সাধারণত ৫–৭ কার্যদিবস</span></li>
+    <li><b>ঘাটতি পূরণ করুন</b><span class="t">যে দলিল বা তথ্যের অভাবে নামঞ্জুর হয়েছে সেটি জোগাড় বা সংশোধন করুন। দলিলের কপি অসম্পূর্ণ হলে পুরো কপি নিন। উত্তরাধিকারের কাগজে ঘাটতি থাকলে <a href="warish-sonod.html" style="text-decoration:underline">ওয়ারিশ সনদ</a> সংগ্রহ করুন।</span></li>
+    <li><b>রিভিউ বা পুনরায় চালুর আবেদন</b><span class="t">ভূমি মন্ত্রণালয়ের ১৭ জুলাই ২০২২-এর নির্দেশনা অনুযায়ী, শুধু ঘাটতির কারণে নামঞ্জুর হওয়া আবেদন পরে চাওয়া কাগজ পেলে রিভিউয়ের মাধ্যমে আবার চালু করার কথা। পোর্টালের নির্দেশনা দেখুন বা সহকারী কমিশনার (ভূমি) কার্যালয়ে যোগাযোগ করুন। এই ক্ষেত্রে নতুন ফি লাগবে কি না, সেটি পোর্টাল বা অফিস থেকে নিশ্চিত হোন।</span></li>
+    <li><b>এসএমএস ও শুনানি খেয়াল রাখুন</b><span class="t">আবেদন চালু হলে শুনানির নোটিশ বা বাড়তি কাগজের এসএমএস আসতে পারে, তাই মোবাইল নম্বর চালু রাখুন। নির্ধারিত তারিখে শুনানিতে হাজির থাকুন।</span></li>
+    <li><b>অকারণ দেরি বা হয়রানি হলে অভিযোগ</b><span class="t">সহকারী কমিশনার (ভূমি), উপজেলা নির্বাহী অফিসার, জেলা প্রশাসক, অতিরিক্ত জেলা প্রশাসক (রাজস্ব) বা বিভাগীয় কমিশনারের কাছে আবেদন করা যায়। ভূমি সেবার হটলাইন ১৬১২২।</span></li>
+  </ol>
+
+  <div class="note"><b>আদেশে আপত্তি থাকলে</b>আবেদন বাতিলের আদেশে সুনির্দিষ্ট কারণ লেখার নির্দেশনা আছে। আদেশের কারণ যুক্তিসংগত মনে না হলে আদেশের কপি নিয়ে ভূমি আইনে অভিজ্ঞ আইনজীবীর পরামর্শ নিন। আদালতের নির্দিষ্ট নিষেধাজ্ঞা বা মালিকানা নিয়ে প্রকৃত বিরোধ থাকলে বিষয়টি আলাদাভাবে দেখা হয়, তখন আদালতের পথই ঠিক।</div>
+  <div class="note"><b>সরকারি ফির বাইরে টাকা নয়</b>নামজারির নির্ধারিত সরকারি ফির বাইরে কাউকে বাড়তি টাকা দেওয়ার দরকার নেই। চাওয়া হলে অভিযোগ করুন, ওপরের তালিকার কর্তৃপক্ষ বা ১৬১২২-এ।</div>
+
+  <div class="cta">
+    <a href="https://mutation.land.gov.bd/" rel="noopener">নামজারির পোর্টাল</a>
+    <a class="alt" href="namjari-online.html">অনলাইনে নামজারি গাইড</a>
+    <a class="alt" href="warish-sonod.html">ওয়ারিশ সনদ</a>
+    <a class="alt" href="kagojpotro-checklist.html">কাগজপত্র চেকলিস্ট</a>
+  </div>
+
+  <footer>তথ্যসূত্র: ভূমি মন্ত্রণালয়ের নির্দেশনা (১৭ জুলাই ২০২২), যুগান্তরের ৫ ডিসেম্বর ২০২৬-এর প্রতিবেদন অনুযায়ী; ভূমি মন্ত্রণালয়ের নাগরিক সনদ (land.gov.bd); অভিযোগের নিয়ম যুগান্তরের প্রতিবেদন ও ভূমি মন্ত্রণালয়ের হটলাইন ১৬১২২। আপিল বা রিভিশনের নিয়ম ও সময়সীমা আমরা যাচাই করতে পারিনি, তাই তা আইনজীবীর কাছে জেনে নিন। শেষ মেলানো: ২১ ডিসেম্বর ২০২৬। এই পেজ সাধারণ তথ্যের জন্য, আইনি পরামর্শ নয়। কোনো জমি নিয়ে সিদ্ধান্ত নেওয়ার আগে ভূমি অফিস বা আইনজীবীর সঙ্গে মিলিয়ে নিন।</footer>
+</main>
+
+<script>
+(function(){
+  var intro = document.getElementById('intro-screen');
+  var skipBtn = document.getElementById('skip-intro');
+  function closeIntro(){
+    if(!intro || intro.classList.contains('hide')) return;
+    intro.classList.add('hide');
+    setTimeout(function(){ intro.remove(); }, 750);
+  }
+  var timer = setTimeout(closeIntro, 2600);
+  if(skipBtn){
+    skipBtn.addEventListener('click', function(){
+      clearTimeout(timer);
+      closeIntro();
+    });
+  }
+})();
+</script>
+</body>
+</html>

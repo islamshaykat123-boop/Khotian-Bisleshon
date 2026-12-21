@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="ওয়ারিশ সনদ কোথা থেকে, কী কাগজ দিয়ে ও কীভাবে নেবেন, আর সাকসেশন সার্টিফিকেটের সঙ্গে পার্থক্য।">
+<meta name="theme-color" content="#0b1b32">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ওয়ারিশ সনদ কীভাবে নেবেন — ভূমি সহায়ক</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f4f6fa;--surface:#fff;--ink:#102136;--muted:#53657d;--line:#d8e1ed;
+  --navy:#0b1b32;--navy2:#142f56;--navy-deep:#071222;
+  --gold:#c99a1e;--gold-light:#f2cf66;--gold-soft:#fbf3dc;
+  --green:#0d7a4e;--green-soft:#e2f4ec;--blue-soft:#e7eef8;
+  --shadow:0 2px 6px rgba(11,27,50,.06),0 10px 28px rgba(11,27,50,.10);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#08101c;--surface:#101c2f;--ink:#e8eef7;--muted:#9db0c9;--line:#22344f;
+    --navy:#071222;--navy2:#132c52;--gold:#e6bd4f;--gold-light:#f7dc84;--gold-soft:#261f0e;
+    --green:#3fc48c;--green-soft:#12301f;--blue-soft:#14253f;--shadow:0 10px 28px rgba(0,0,0,.45);color-scheme:dark
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#08101c;--surface:#101c2f;--ink:#e8eef7;--muted:#9db0c9;--line:#22344f;
+  --navy:#071222;--navy2:#132c52;--gold:#e6bd4f;--gold-light:#f7dc84;--gold-soft:#261f0e;
+  --green:#3fc48c;--green-soft:#12301f;--blue-soft:#14253f;--shadow:0 10px 28px rgba(0,0,0,.45);color-scheme:dark
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;font-size:17px;line-height:1.7;-webkit-text-size-adjust:100%;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px;position:relative;z-index:2}
+h1,h2,h3{margin:0;line-height:1.35;font-weight:700}
+
+/* ===== INTRO SPLASH SCREEN (2.6 Seconds) ===== */
+#intro-screen{
+  position:fixed;inset:0;z-index:9999;
+  background:radial-gradient(circle at center,#142f56 0%,#0b1b32 60%,#050d18 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#fff;text-align:center;padding:24px;
+  transition:opacity .7s ease,visibility .7s ease;
+  overflow:hidden;
+}
+#intro-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-bg-grid{
+  position:absolute;inset:-48px;
+  background-image:
+    linear-gradient(to right, rgba(242,207,102,.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242,207,102,.08) 1px, transparent 1px);
+  background-size:48px 48px;
+  animation:panGrid 7s linear infinite;
+}
+.intro-geo-wrap{position:relative;width:230px;height:210px;margin-bottom:16px}
+.intro-svg{width:100%;height:100%;overflow:visible}
+.outer-ring{
+  fill:none;
+  stroke:rgba(242,207,102,.28);
+  stroke-width:1.3;
+  stroke-dasharray:8 6;
+  transform-origin:110px 100px;
+  animation:spinSlow 16s linear infinite;
+}
+.outer-diamond{
+  fill:none;
+  stroke:rgba(242,207,102,.38);
+  stroke-width:1.2;
+  transform-origin:110px 100px;
+  animation:pulseScale 2.4s ease-in-out infinite;
+}
+/* Union Bhumi Office Geometric Building */
+.office-outline{
+  fill:rgba(201,154,30,.10);
+  stroke:var(--gold-light);
+  stroke-width:2.2;
+  stroke-linejoin:round;
+  stroke-dasharray:460;
+  stroke-dashoffset:460;
+  animation:drawShape 1.2s cubic-bezier(.22,1,.36,1) forwards;
+}
+.office-door{
+  fill:rgba(11,27,50,.9);
+  stroke:var(--gold-light);
+  stroke-width:1.8;
+}
+.office-flag-line{
+  stroke:var(--gold-light);
+  stroke-width:1.8;
+  stroke-linecap:round;
+}
+/* Person walking out with Certificate (Sonod) */
+.person-group{
+  opacity:0;
+  transform:translate(-18px, 0);
+  animation:walkOut 1.4s .7s cubic-bezier(.22,1,.36,1) forwards;
+}
+.person-head{
+  fill:var(--gold-light);
+}
+.person-body{
+  fill:none;
+  stroke:var(--gold-light);
+  stroke-width:3;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.sonod-card{
+  fill:rgba(242,207,102,.25);
+  stroke:var(--gold-light);
+  stroke-width:1.8;
+}
+.sonod-line{
+  stroke:var(--gold-light);
+  stroke-width:1.4;
+  stroke-linecap:round;
+}
+.intro-badge{
+  display:inline-block;
+  border:1px solid rgba(242,207,102,.55);
+  background:rgba(201,154,30,.16);
+  color:var(--gold-light);
+  padding:4px 14px;border-radius:999px;
+  font-size:14px;font-weight:600;letter-spacing:.3px;
+  margin-bottom:10px;
+  opacity:0;transform:translateY(12px);
+  animation:fadeUp .6s .4s ease forwards;
+}
+.intro-title{
+  font-size:clamp(24px,5vw,34px);
+  color:#fff;margin:0;
+  opacity:0;transform:translateY(14px);
+  animation:fadeUp .7s .7s ease forwards;
+}
+.intro-sub{
+  color:#d9c896;font-size:16px;margin:8px 0 0;
+  opacity:0;transform:translateY(14px);
+  animation:fadeUp .7s .95s ease forwards;
+}
+.intro-bar{
+  width:210px;height:3px;border-radius:99px;
+  background:rgba(255,255,255,.15);
+  margin-top:24px;overflow:hidden;
+}
+.intro-bar span{
+  display:block;height:100%;width:0%;
+  background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  animation:loadBar 2.6s linear forwards;
+}
+.skip-btn{
+  position:absolute;bottom:24px;right:24px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(242,207,102,.4);
+  color:var(--gold-light);
+  padding:6px 14px;border-radius:8px;
+  font:inherit;font-size:14px;cursor:pointer;
+}
+.skip-btn:hover{background:rgba(242,207,102,.2)}
+
+/* ===== MAIN PAGE MOVING GEOMETRY ===== */
+.top{position:sticky;top:0;z-index:20;background:rgba(11,27,50,.96);backdrop-filter:blur(6px);color:#fff;border-bottom:1px solid rgba(242,207,102,.28);padding-top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:21}
+.bar{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
+.bar a{padding:8px 12px;border-radius:8px;font-size:16px;color:var(--gold-light)}
+.bar a:hover{background:rgba(242,207,102,.12)}
+.bar b{font-size:18px;letter-spacing:.2px}
+
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#071222 0%,#0b1b32 45%,#173866 100%);
+  color:#fff;padding:42px 0 74px;
+  border-bottom:2px solid rgba(242,207,102,.35);
+}
+.hero-geo-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.hero-grid{
+  position:absolute;inset:-60px;
+  background-image:
+    linear-gradient(to right, rgba(242,207,102,.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242,207,102,.07) 1px, transparent 1px);
+  background-size:44px 44px;
+  animation:panGrid 18s linear infinite;
+}
+.geo-shape{
+  position:absolute;
+  border:1.5px solid rgba(242,207,102,.35);
+  background:rgba(201,154,30,.05);
+}
+.geo-shape.s1{width:170px;height:170px;top:-40px;right:6%;transform:rotate(25deg);animation:floatRotate 16s ease-in-out infinite}
+.geo-shape.s2{width:96px;height:96px;bottom:14px;left:4%;border-radius:50%;border-style:dashed;animation:spinSlow 22s linear infinite}
+.geo-shape.s3{width:64px;height:64px;top:36%;right:22%;clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);background:rgba(242,207,102,.12);animation:driftY 7s ease-in-out infinite}
+.geo-shape.s4{width:120px;height:120px;bottom:-30px;right:14%;clip-path:polygon(50% 0%,0% 100%,100% 100%);background:rgba(242,207,102,.08);animation:floatRotate 19s reverse ease-in-out infinite}
+.geo-shape.s5{width:46px;height:46px;top:22px;left:18%;transform:rotate(45deg);border-color:rgba(242,207,102,.5);animation:driftY 9s reverse ease-in-out infinite}
+
+.hero .eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:14px;font-weight:600;color:var(--gold-light);
+  border:1px solid rgba(242,207,102,.4);background:rgba(201,154,30,.12);
+  padding:3px 12px;border-radius:999px;margin-bottom:12px;
+}
+.hero .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold-light);animation:pulseScale 1.6s infinite}
+.hero h1{font-size:clamp(26px,5.4vw,40px);text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.hero p{margin:10px 0 0;opacity:.92;max-width:36em}
+
+/* Subtle moving geometric accents behind main page */
+.main-wrap{position:relative;overflow-x:clip}
+.ambient-geo{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.45}
+.ambient-geo span{position:absolute;border:1px solid rgba(201,154,30,.18);animation:spinSlow 36s linear infinite}
+.ambient-geo .a1{width:240px;height:240px;top:28%;left:-110px;border-radius:24px}
+.ambient-geo .a2{width:190px;height:190px;bottom:10%;right:-80px;border-radius:50%;border-style:dashed;animation-direction:reverse}
+
+.sum{position:relative;z-index:3;margin-top:-42px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:18px;box-shadow:var(--shadow);padding:20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;text-align:center}
+.sum div{border-radius:12px;padding:12px 6px;background:var(--blue-soft)}
+.sum small{display:block;color:var(--muted);font-size:14px;line-height:1.4}
+.sum strong{display:block;font-size:26px;line-height:1.3;color:var(--navy2)}
+@media (prefers-color-scheme:dark){.sum strong{color:var(--gold-light)}}
+.sum .tot{background:var(--gold-soft);color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
+.sum .tot strong{color:var(--gold)}
+
+h2{font-size:24px;margin:38px 0 6px}
+h2::after{content:"";display:block;width:62px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--gold-light));margin-top:8px}
+.sub{color:var(--muted);margin:8px 0 18px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{position:relative;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--navy2);border-radius:14px;padding:14px 16px 14px 62px;margin-bottom:12px;counter-increment:s;box-shadow:0 2px 10px rgba(11,27,50,.04)}
+.steps li::before{content:counter(s,bengali);position:absolute;left:14px;top:14px;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy2));border:2px solid var(--gold-light);color:#fff;display:grid;place-items:center;font-weight:700}
+.steps b{display:block}
+.steps span.t{color:var(--muted);font-size:16px}
+.note{background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-left:5px solid var(--gold);border-radius:12px;padding:12px 16px;margin:12px 0}
+.note b{display:block;color:var(--navy)}
+@media (prefers-color-scheme:dark){.note b{color:var(--gold-light)}}
+.cmpg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cc{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.cc h3{font-size:17px}.cc p{margin:6px 0 0;font-size:16px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0}
+.cta a{padding:12px 22px;border-radius:10px;font-weight:600;background:linear-gradient(135deg,var(--navy),var(--navy2));color:var(--gold-light);border:1px solid rgba(242,207,102,.4);transition:transform .2s,filter .2s}
+.cta a.alt{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.cta a:hover{filter:brightness(1.12);transform:translateY(-1px)}
+footer{margin-top:30px;padding:20px 0 34px;color:var(--muted);font-size:15px;border-top:1px solid var(--line);position:relative;z-index:2}
+
+/* ===== KEYFRAMES ===== */
+@keyframes drawShape{to{stroke-dashoffset:0}}
+@keyframes walkOut{
+  0%{opacity:0;transform:translate(-18px,0)}
+  30%{opacity:1}
+  100%{opacity:1;transform:translate(42px,0)}
+}
+@keyframes spinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes panGrid{from{transform:translate(0,0)}to{transform:translate(48px,48px)}}
+@keyframes floatRotate{
+  0%,100%{transform:translateY(0) rotate(25deg)}
+  50%{transform:translateY(-16px) rotate(42deg)}
+}
+@keyframes driftY{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+@keyframes pulseScale{
+  0%,100%{transform:scale(1);opacity:.85}
+  50%{transform:scale(1.07);opacity:1}
+}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+@keyframes loadBar{to{width:100%}}
+
+@counter-style bengali{system:numeric;symbols:"০" "১" "২" "৩" "৪" "৫" "৬" "৭" "৮" "৯"}
+@media (max-width:700px){.cmpg{grid-template-columns:1fr}}
+@media (max-width:600px){.sum{grid-template-columns:1fr}.sum strong{font-size:24px}}
+@media (prefers-reduced-motion:reduce){
+  .intro-bg-grid,.hero-grid,.geo-shape,.ambient-geo span,.outer-ring,.outer-diamond{animation:none!important}
+}
+@media print{#intro-screen,.hero-geo-layer,.ambient-geo,.top,body::before,.cta{display:none}}
+</style>
+</head>
+<body>
+
+<!-- ===== 2.6 SECOND GEOMETRIC INTRO ===== -->
+<div id="intro-screen" aria-label="ওয়ারিশ সনদ ভূমিকা">
+  <div class="intro-bg-grid"></div>
+  <div class="intro-geo-wrap">
+    <svg class="intro-svg" viewBox="0 0 220 200" aria-hidden="true">
+      <circle class="outer-ring" cx="110" cy="100" r="90"/>
+      <polygon class="outer-diamond" points="110,14 196,100 110,186 24,100"/>
+      <!-- Union Bhumi Office Geometric Building -->
+      <path class="office-outline" d="M36,144 L36,78 L78,56 L120,78 L120,144 Z"/>
+      <line class="office-flag-line" x1="78" y1="56" x2="78" y2="38"/>
+      <polygon class="office-flag-line" points="78,38 94,43 78,48" fill="rgba(242,207,102,.35)"/>
+      <rect class="office-door" x="66" y="106" width="24" height="38" rx="2"/>
+      <rect x="46" y="88" width="14" height="14" fill="rgba(242,207,102,.25)" stroke="#f2cf66" stroke-width="1.2"/>
+      <rect x="96" y="88" width="14" height="14" fill="rgba(242,207,102,.25)" stroke="#f2cf66" stroke-width="1.2"/>
+      <!-- Ground line -->
+      <line x1="22" y1="144" x2="198" y2="144" stroke="rgba(242,207,102,.5)" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- Person walking out holding Warish Sonod -->
+      <g class="person-group">
+        <circle class="person-head" cx="102" cy="96" r="7.5"/>
+        <path class="person-body" d="M102,104 L102,126 M102,126 L94,142 M102,126 L110,142 M102,111 L117,113"/>
+        <!-- Sonod (Certificate) in hand -->
+        <rect class="sonod-card" x="116" y="100" width="24" height="30" rx="2.5"/>
+        <line class="sonod-line" x1="121" y1="108" x2="135" y2="108"/>
+        <line class="sonod-line" x1="121" y1="115" x2="135" y2="115"/>
+        <circle cx="128" cy="123" r="3" fill="#f2cf66"/>
+      </g>
+    </svg>
+  </div>
+  <div class="intro-badge">ইউনিয়ন পরিষদ / ভূমি অফিস থেকে সংগ্রহ</div>
+  <h1 class="intro-title">ওয়ারিশ সনদ গাইড</h1>
+  <p class="intro-sub">সঠিক কাগজপত্র ও ধাপে ধাপে উত্তরাধিকার সনদ নেওয়ার নিয়ম</p>
+  <div class="intro-bar"><span></span></div>
+  <button class="skip-btn" type="button" id="skip-intro">স্কিপ করুন →</button>
+</div>
+
+<!-- Subtle Ambient Geometry on Main Page -->
+<div class="ambient-geo" aria-hidden="true">
+  <span class="a1"></span>
+  <span class="a2"></span>
+</div>
+
+<header class="top"><div class="wrap bar"><a href="index.html">← ভূমি সহায়ক</a><b>ওয়ারিশ সনদ</b></div></header>
+
+<section class="hero">
+  <div class="hero-geo-layer" aria-hidden="true">
+    <div class="hero-grid"></div>
+    <div class="geo-shape s1"></div>
+    <div class="geo-shape s2"></div>
+    <div class="geo-shape s3"></div>
+    <div class="geo-shape s4"></div>
+    <div class="geo-shape s5"></div>
+  </div>
+  <div class="wrap">
+    <span class="eyebrow">ইউনিয়ন, পৌরসভা ও সিটি করপোরেশন</span>
+    <h1>ওয়ারিশ সনদ কীভাবে নেবেন</h1>
+    <p>কোথা থেকে, কী কাগজ দিয়ে, ধাপে ধাপে।</p>
+  </div>
+</section>
+
+<main class="wrap main-wrap">
+  <div class="sum" role="group" aria-label="এক নজরে">
+    <div><small>কোথা থেকে</small><strong>ইউনিয়ন পরিষদ, পৌরসভা, সিটি</strong></div>
+    <div><small>কে বের করবেন</small><strong>মৃত ব্যক্তির ওয়ারিশ</strong></div>
+    <div class="tot"><small>সনদে যা থাকে না</small><strong>কে কতটুকু পাবেন</strong></div>
+  </div>
+
+  <h2 id="ki">ওয়ারিশ সনদ কী</h2>
+  <p class="sub">মৃত ব্যক্তির বৈধ উত্তরাধিকারীদের নাম, পরিচয় ও সম্পর্ক লিখে স্থানীয় সরকার প্রতিষ্ঠান থেকে দেওয়া প্রত্যয়নপত্র। উত্তরাধিকারে পাওয়া জমি নামজারি, সম্পত্তি বণ্টন ও নানা সরকারি-বেসরকারি কাজে এটি লাগে। সনদে শুধু কারা ওয়ারিশ তা লেখা থাকে, কে কতটুকু পাবেন তা থাকে না। সেই হিসাব উত্তরাধিকার আইন অনুযায়ী আলাদা করে করতে হয়। এর জন্য আমাদের <a href="warish-share-v5.html" style="text-decoration:underline">ওয়ারিশ শেয়ার টুল</a> আছে।</p>
+
+  <h2 id="kothay">কোথায় আবেদন করবেন</h2>
+  <div class="cmpg">
+    <div class="cc"><h3>গ্রামে</h3><p><b>কোথায়:</b> মৃত ব্যক্তির স্থায়ী ঠিকানার ইউনিয়ন পরিষদের কার্যালয়</p></div>
+    <div class="cc"><h3>পৌর এলাকায়</h3><p><b>কোথায়:</b> সংশ্লিষ্ট পৌরসভা</p></div>
+    <div class="cc"><h3>সিটি করপোরেশনে</h3><p><b>কোথায়:</b> সংশ্লিষ্ট ওয়ার্ড বা দায়িত্বপ্রাপ্ত আঞ্চলিক কার্যালয়। সনদ দেওয়ার দায়িত্ব ও প্রক্রিয়া কিছু সিটিতে আলাদা হতে পারে, তাই আগে অফিসে জেনে নিন।</p></div>
+  </div>
+
+  <h2 id="kagoj">যা যা লাগবে (সাধারণত)</h2>
+  <div class="note"><b>কাগজের তালিকা</b>মৃত্যু নিবন্ধন সনদ। মৃত ব্যক্তির জাতীয় পরিচয়পত্রের কপি (না থাকলে জন্মনিবন্ধন বা অন্য পরিচয়ের তথ্য)। প্রতিটি প্রাপ্তবয়স্ক ওয়ারিশের এনআইডি ও জন্মনিবন্ধনের কপি; অপ্রাপ্তবয়স্কদের জন্য জন্মনিবন্ধন। সব বৈধ ওয়ারিশের নাম, বয়স, ঠিকানা ও সম্পর্কের তালিকা। দরকার হলে ঠিকানার প্রমাণ (নাগরিকত্ব সনদ বা হোল্ডিং ট্যাক্সের রসিদ)। কোনো কোনো এলাকায় ওয়ার্ড সদস্য, কাউন্সিলর বা সাক্ষীর তথ্যও লাগে।</div>
+
+  <h2 id="dhap">আবেদনের ধাপ</h2>
+  <ol class="steps">
+    <li><b>আবেদন ফরম নিন</b><span class="t">কার্যালয় থেকে ফরম নিন। কোথাও সাদা কাগজেও আবেদন নেওয়া হয়।</span></li>
+    <li><b>তথ্য ঠিকমতো পূরণ করুন</b><span class="t">মৃত ব্যক্তির নাম, ঠিকানা, মৃত্যুর তারিখ ও মৃত্যু নিবন্ধন নম্বর, আর প্রত্যেক ওয়ারিশের নাম, বয়স, এনআইডি বা জন্মনিবন্ধন নম্বর ও সম্পর্ক লিখুন। কোনো বৈধ ওয়ারিশের নাম যেন বাদ না পড়ে।</span></li>
+    <li><b>কাগজ জমা দিন</b><span class="t">প্রয়োজনীয় কাগজের ফটোকপি জমা দিন। দরকার হলে ওয়ার্ড সদস্য বা কাউন্সিলরের মাধ্যমে তথ্য যাচাই করিয়ে নিন।</span></li>
+    <li><b>যাচাই ও সনদ সংগ্রহ</b><span class="t">কর্মকর্তা বা জনপ্রতিনিধি তথ্য যাচাই করেন। ঠিক থাকলে নির্ধারিত ফি দিয়ে সনদ নিন। ফি কত, তা কার্যালয়ে জেনে নিন।</span></li>
+    <li><b>হাতে পেয়ে মিলিয়ে দেখুন</b><span class="t">মৃত ব্যক্তির নাম, মৃত্যুর তথ্য আর সব ওয়ারিশের নাম ও পরিচয় সনদের সঙ্গে মিলিয়ে নিন। ভুল থাকলে সঙ্গে সঙ্গে ঠিক করিয়ে নিন।</span></li>
+  </ol>
+
+  <div class="note"><b>ওয়ারিশ সনদ আর সাকসেশন সার্টিফিকেট এক নয়</b>ওয়ারিশ সনদ দেয় স্থানীয় সরকার প্রতিষ্ঠান। সাকসেশন সার্টিফিকেট বা উত্তরাধিকার সনদ দেয় দেওয়ানি আদালত। ব্যাংক আমানত, শেয়ার বা নির্দিষ্ট আর্থিক সম্পদ দাবির ক্ষেত্রে প্রতিষ্ঠান সাকসেশন সার্টিফিকেট চাইতে পারে, তাই আগে তাদের কাছে জেনে নিন।</div>
+  <div class="note"><b>কাউকে বাদ দিলে সমস্যা</b>সনদে কোনো বৈধ ওয়ারিশের নাম বাদ গেলে পরে নামজারি, সম্পত্তি বণ্টন ও মালিকানা নিয়ে আইনি জটিলতা হতে পারে। ভূমি মন্ত্রণালয়ের নির্দেশনা অনুযায়ী মৃতের সব ওয়ারিশ একসঙ্গে নামজারির আবেদন করতে পারেন, আর তখন ওয়ারিশ সনদ জমা দিতে হয়।</div>
+
+  <div class="cta">
+    <a href="warish-share-v5.html">ওয়ারিশ শেয়ার টুল</a>
+    <a class="alt" href="namjari-online.html">অনলাইনে নামজারি</a>
+    <a class="alt" href="kagojpotro-checklist.html">কাগজপত্র চেকলিস্ট</a>
+    <a class="alt" href="index.html#jela">আমার জেলা</a>
+  </div>
+
+  <footer>তথ্যসূত্র: যুগান্তরের ২৭ নভেম্বর ২০২৬-এর প্রতিবেদন “ওয়ারিশ সনদ তুলবেন যেভাবে” এবং ভূমি মন্ত্রণালয়ের নির্দেশনা সম্পর্কিত যুগান্তরের প্রতিবেদন (ওয়ারিশ সনদসহ নামজারি)। সনদের সরকারি ফি আমরা নিশ্চিত করতে পারিনি। শেষ মেলানো: ২১ ডিসেম্বর ২০২৬। এই পেজ সাধারণ তথ্যের জন্য, আইনি পরামর্শ নয়। কোনো জমি নিয়ে সিদ্ধান্ত নেওয়ার আগে ভূমি অফিস বা আইনজীবীর সঙ্গে মিলিয়ে নিন।</footer>
+</main>
+
+<script>
+(function(){
+  var intro = document.getElementById('intro-screen');
+  var skipBtn = document.getElementById('skip-intro');
+  function closeIntro(){
+    if(!intro || intro.classList.contains('hide')) return;
+    intro.classList.add('hide');
+    setTimeout(function(){ intro.remove(); }, 750);
+  }
+  var timer = setTimeout(closeIntro, 2600);
+  if(skipBtn){
+    skipBtn.addEventListener('click', function(){
+      clearTimeout(timer);
+      closeIntro();
+    });
+  }
+})();
+</script>
+</body>
+</html>
