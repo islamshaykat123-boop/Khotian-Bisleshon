@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="চূড়ান্ত প্রকাশিত জরিপ রেকর্ডে ভুল থাকলে ল্যান্ড সার্ভে ট্রাইব্যুনালে মামলা করা যায়।">
+<meta name="theme-color" content="#0b1d36">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>রেকর্ড সংশোধনের মামলা — ভূমি সহায়ক</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>:root{
+  --bg:#f4f7fb;
+  --surface:#ffffff;
+  --ink:#10223b;
+  --muted:#4e627b;
+  --line:#d5dfec;
+  --navy:#0b1d36;
+  --navy2:#13325b;
+  --navy-accent:#1c477e;
+  --green:#0d7a4e;
+  --green-soft:#e4f5ee;
+  --blue-soft:#ebf2fa;
+  --gold:#c98a00;
+  --gold-soft:#fff6df;
+  --gold-bright:#f2c14e;
+  --gold-light:#ffd670;
+  --shadow:0 2px 6px rgba(11,29,54,.05), 0 10px 26px rgba(11,29,54,.07);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#081221;
+    --surface:#0f1f36;
+    --ink:#edf3fb;
+    --muted:#9fb4ce;
+    --line:#203654;
+    --navy:#06101e;
+    --navy2:#122c4f;
+    --navy-accent:#1a3f70;
+    --green:#41c992;
+    --green-soft:#0e2e21;
+    --blue-soft:#142842;
+    --gold:#f2b632;
+    --gold-soft:#261f0f;
+    --gold-bright:#ffd166;
+    --gold-light:#ffe094;
+    --shadow:0 8px 28px rgba(0,0,0,.45);
+    color-scheme:dark
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#081221;
+  --surface:#0f1f36;
+  --ink:#edf3fb;
+  --muted:#9fb4ce;
+  --line:#203654;
+  --navy:#06101e;
+  --navy2:#122c4f;
+  --navy-accent:#1a3f70;
+  --green:#41c992;
+  --green-soft:#0e2e21;
+  --blue-soft:#142842;
+  --gold:#f2b632;
+  --gold-soft:#261f0f;
+  --gold-bright:#ffd166;
+  --gold-light:#ffe094;
+  --shadow:0 8px 28px rgba(0,0,0,.45);
+  color-scheme:dark
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;font-size:17px;line-height:1.7;-webkit-text-size-adjust:100%;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px;position:relative;z-index:2}
+h1,h2,h3{margin:0;line-height:1.35;font-weight:700}
+@keyframes gridMove{
+  from{transform:perspective(500px) rotateX(60deg) translateY(0)}
+  to{transform:perspective(500px) rotateX(60deg) translateY(44px)}
+}
+.geo-ring{
+  position:absolute;
+  left:50%;
+  top:50%;
+  border-radius:50%;
+  border:1.5px dashed rgba(242,193,78,.45);
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.geo-ring.r1{width:300px;height:300px;animation:spinCW 12s linear infinite}
+.geo-ring.r2{width:360px;height:360px;border-style:solid;border-color:rgba(242,193,78,.18);animation:spinCCW 18s linear infinite}
+@keyframes spinCW{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes spinCCW{to{transform:translate(-50%,-50%) rotate(-360deg)}}
+.bldg-svg{width:100%;height:auto;filter:drop-shadow(0 16px 32px rgba(0,0,0,.45))}
+.draw-line{stroke-dasharray:600;stroke-dashoffset:600;animation:drawIn 1.1s cubic-bezier(.22,.61,.36,1) forwards}
+.pop-in{opacity:0;transform-origin:center;animation:popIn .55s cubic-bezier(.34,1.56,.64,1) forwards}
+.d1{animation-delay:.25s}
+.d2{animation-delay:.55s}
+.d3{animation-delay:.85s}
+.d4{animation-delay:1.15s}
+@keyframes drawIn{to{stroke-dashoffset:0}}
+@keyframes popIn{
+  from{opacity:0;transform:scale(.75) translateY(10px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+.stamp-anim{
+  opacity:0;
+  transform-origin:310px 155px;
+  animation:stampSlam .45s cubic-bezier(.22,1,.36,1) 1.35s forwards;
+}
+@keyframes walkIn{
+  from{opacity:0;transform:translateX(-48px)}
+  to{opacity:1;transform:translateX(0)}
+}
+@keyframes stampSlam{
+  0%{opacity:0;transform:scale(2.4) rotate(-25deg)}
+  70%{opacity:1;transform:scale(.95) rotate(-8deg)}
+  100%{opacity:1;transform:scale(1) rotate(-10deg)}
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes barFill{to{width:100%}}
+.top{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(11,29,54,.96);
+  backdrop-filter:blur(8px);
+  color:#fff;
+  padding-top:env(safe-area-inset-top,0px);
+  border-bottom:1px solid rgba(242,193,78,.32);
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:21}
+.bar{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
+.bar a{padding:8px 12px;border-radius:8px;font-size:16px;color:#edf3fb}
+.bar a:hover{background:rgba(242,193,78,.15);color:#ffd670}
+.bar b{font-size:18px;color:var(--gold-bright)}
+.hero{
+  position:relative;
+  background:radial-gradient(circle at 82% 28%, rgba(242,193,78,.16) 0%, transparent 45%),
+             linear-gradient(135deg,#071426 0%,#0f2a4a 52%,#163b69 100%);
+  color:#fff;
+  padding:42px 0 74px;
+  overflow:hidden;
+  border-bottom:2px solid rgba(242,193,78,.28);
+}
+#hero-canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:1;
+  pointer-events:none;
+}
+.hero-grid{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:22px;
+}
+.hero-text{flex:1}
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 13px;
+  border-radius:999px;
+  background:rgba(242,193,78,.14);
+  border:1px solid rgba(242,193,78,.55);
+  color:#ffd670;
+  font-size:14px;
+  font-weight:600;
+  margin-bottom:12px;
+}
+.hero h1{
+  font-size:clamp(26px,5.2vw,40px);
+  color:#ffffff;
+  text-shadow:0 2px 12px rgba(0,0,0,.28);
+}
+.hero p{
+  margin:10px 0 0;
+  color:rgba(237,243,251,.92);
+  max-width:34em;
+  font-size:18px;
+}
+.hero-art{
+  width:215px;
+  flex-shrink:0;
+  filter:drop-shadow(0 12px 24px rgba(0,0,0,.35));
+  animation:floatSlow 4.5s ease-in-out infinite;
+}
+@keyframes floatSlow{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+@media (max-width:680px){.hero-grid{flex-direction:column;text-align:center}
+.hero-art{width:170px}
+.hero p{margin-inline:auto}
+}
+#bg-geo{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.24;
+}
+main.wrap{position:relative;z-index:2}
+.sum{
+  margin-top:-44px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-top:4px solid var(--gold);
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  padding:20px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:14px;
+  text-align:center;
+  position:relative;
+  z-index:3;
+}
+.sum div{
+  border-radius:12px;
+  padding:14px 10px;
+  background:var(--blue-soft);
+  border:1px solid color-mix(in srgb,var(--navy-accent) 14%,transparent);
+}
+.sum small{display:block;color:var(--muted);font-size:14px;line-height:1.4;margin-bottom:4px}
+.sum strong{display:block;font-size:21px;line-height:1.35;color:var(--navy2)}
+@media (prefers-color-scheme:dark){.sum strong{color:#eaf2fc}
+}
+.sum .tot{
+  background:var(--green-soft);
+  border-color:color-mix(in srgb,var(--green) 24%,transparent);
+}
+.sum .tot strong{color:var(--green)}
+h2{
+  font-size:25px;
+  margin:42px 0 8px;
+  color:var(--navy);
+}
+@media (prefers-color-scheme:dark){h2{color:var(--gold-bright)}
+}
+h2::after{
+  content:"";
+  display:block;
+  width:62px;
+  height:4px;
+  border-radius:2px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-bright));
+  margin-top:8px;
+}
+.sub{color:var(--muted);margin:8px 0 20px;font-size:17px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{
+  position:relative;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-left:5px solid var(--navy-accent);
+  border-radius:14px;
+  padding:16px 18px 16px 66px;
+  margin-bottom:13px;
+  counter-increment:s;
+  box-shadow:0 2px 6px rgba(11,29,54,.03);
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.steps li:hover{
+  transform:translateX(4px);
+  border-left-color:var(--gold);
+  box-shadow:var(--shadow);
+}
+.steps li::before{
+  content:counter(s,bengali);
+  position:absolute;
+  left:15px;
+  top:16px;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--navy),var(--navy-accent));
+  color:var(--gold-light);
+  border:1.5px solid rgba(242,193,78,.55);
+  display:grid;
+  place-items:center;
+  font-weight:700;
+  font-size:17px;
+}
+.steps b{display:block;color:var(--ink);font-size:18px;margin-bottom:2px}
+.steps span.t{color:var(--muted);font-size:16px}
+.steps a{color:var(--navy-accent);font-weight:600}
+@media (prefers-color-scheme:dark){.steps a{color:var(--gold-bright)}
+}
+.steps a:hover{color:var(--gold)}
+.tbl-wrap{overflow-x:auto;border-radius:14px;box-shadow:var(--shadow);margin:14px 0}
+.tbl{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);min-width:560px}
+.tbl th,.tbl td{padding:12px 15px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:15.5px}
+.tbl th{background:var(--blue-soft);color:var(--navy);font-weight:700}
+@media (prefers-color-scheme:dark){.tbl th{color:var(--gold-bright)}
+}
+.tbl tr:last-child td{border-bottom:0}
+.docs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.docs li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 44px;position:relative;font-size:16px}
+.docs li::before{content:"✓";position:absolute;left:14px;top:12px;color:var(--green);font-weight:700}
+.law-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.law-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-top:3px solid var(--navy-accent);
+  border-radius:14px;
+  padding:16px 18px;
+  box-shadow:0 2px 8px rgba(11,29,54,.04);
+}
+.law-card h3{font-size:18px;color:var(--navy2);margin-bottom:6px}
+@media (prefers-color-scheme:dark){.law-card h3{color:var(--gold-bright)}
+}
+.law-card p{margin:0;color:var(--muted);font-size:15.5px}
+.law-card .badge{
+  display:inline-block;
+  margin-top:8px;
+  font-size:13.5px;
+  font-weight:600;
+  padding:2px 10px;
+  border-radius:999px;
+  background:var(--gold-soft);
+  color:var(--gold);
+  border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);
+}
+.note{
+  background:var(--gold-soft);
+  border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);
+  border-left:5px solid var(--gold);
+  border-radius:13px;
+  padding:14px 18px;
+  margin:14px 0;
+  color:var(--ink);
+}
+.note b{
+  display:block;
+  color:#8f6000;
+  margin-bottom:3px;
+}
+@media (prefers-color-scheme:dark){.note b{color:var(--gold-bright)}
+}
+.note-green{
+  background:var(--green-soft);
+  border:1px solid color-mix(in srgb,var(--green) 35%,transparent);
+  border-left:5px solid var(--green);
+  border-radius:13px;
+  padding:14px 18px;
+  margin:14px 0;
+  color:var(--ink);
+}
+.note-green b{display:block;color:var(--green);margin-bottom:3px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0}
+.cta a{
+  padding:12px 22px;
+  border-radius:10px;
+  font-weight:600;
+  background:linear-gradient(135deg,var(--navy),var(--navy-accent));
+  color:var(--gold-light);
+  border:1px solid rgba(242,193,78,.45);
+  box-shadow:0 4px 12px rgba(11,29,54,.14);
+  transition:transform .18s,filter .2s;
+}
+.cta a.alt{
+  background:var(--surface);
+  color:var(--navy2);
+  border:1px solid var(--line);
+  box-shadow:none;
+}
+@media (prefers-color-scheme:dark){.cta a.alt{color:var(--ink)}
+}
+.cta a:hover{transform:translateY(-2px);filter:brightness(1.06)}
+footer{
+  margin-top:34px;
+  padding:22px 0 38px;
+  color:var(--muted);
+  font-size:15px;
+  border-top:1px solid var(--line);
+}
+footer a{color:var(--navy-accent);text-decoration:underline}
+@media (prefers-color-scheme:dark){footer a{color:var(--gold-bright)}
+}
+@counter-style bengali{system:numeric;symbols:"০" "১" "২" "৩" "৪" "৫" "৬" "৭" "৮" "৯"}
+@media (max-width:680px){.sum{grid-template-columns:1fr}
+.docs{grid-template-columns:1fr}
+.law-grid{grid-template-columns:1fr}
+.sum strong{font-size:20px}
+}
+@media print{.top,body::before,.cta,#hero-canvas,#bg-geo{display:none}
+}
+@media (prefers-reduced-motion:reduce){.hero-art,.geo-ring{animation:none}
+}
+</style>
+<style>.cta{text-align:center;margin:28px 0}
+</style>
+<style>
+#intro-screen{
+  --bg:#f4f6fa;--surface:#fff;--ink:#102136;--muted:#53657d;--line:#d8e1ed;
+  --navy:#0b1b32;--navy2:#142f56;--navy-deep:#071222;
+  --gold:#c99a1e;--gold-light:#f2cf66;--gold-soft:#fbf3dc;
+  --green:#0d7a4e;--green-soft:#e2f4ec;--blue-soft:#e7eef8;
+  --shadow:0 2px 6px rgba(11,27,50,.06),0 10px 28px rgba(11,27,50,.10);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+#intro-screen{
+  position:fixed;inset:0;z-index:9999;
+  background:radial-gradient(circle at center,#142f56 0%,#0b1b32 60%,#050d18 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#fff;text-align:center;padding:24px;
+  transition:opacity .7s ease,visibility .7s ease;
+  overflow:hidden;
+}
+#intro-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
+#intro-screen .intro-bg-grid{
+  position:absolute;inset:-40px;
+  background-image:
+    linear-gradient(to right, rgba(242,207,102,.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242,207,102,.08) 1px, transparent 1px);
+  background-size:48px 48px;
+  animation:panGrid 6s linear infinite;
+}
+#intro-screen .intro-geo-wrap{position:relative;width:200px;height:200px;margin-bottom:22px}
+#intro-screen .intro-svg{width:100%;height:100%;overflow:visible}
+#intro-screen .intro-badge{
+  display:inline-block;
+  border:1px solid rgba(242,207,102,.55);
+  background:rgba(201,154,30,.14);
+  color:var(--gold-light);
+  padding:4px 14px;border-radius:999px;
+  font-size:14px;font-weight:600;letter-spacing:.3px;
+  margin-bottom:10px;
+  opacity:0;transform:translateY(12px);
+  animation:fadeUp .6s .4s ease forwards;
+}
+#intro-screen .intro-title{
+  font-size:clamp(24px,5vw,34px);
+  color:#fff;
+  margin:0;
+  opacity:0;transform:translateY(14px);
+  animation:fadeUp .7s .65s ease forwards;
+}
+#intro-screen .intro-sub{
+  color:#d9c896;font-size:16px;margin:8px 0 0;
+  opacity:0;transform:translateY(14px);
+  animation:fadeUp .7s .9s ease forwards;
+}
+#intro-screen .intro-bar{
+  width:200px;height:3px;border-radius:99px;
+  background:rgba(255,255,255,.15);
+  margin-top:24px;overflow:hidden;
+}
+#intro-screen .intro-bar span{
+  display:block;height:100%;width:0%;
+  background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  animation:loadBar 2.6s linear forwards;
+}
+#intro-screen .skip-btn{
+  position:absolute;bottom:24px;right:24px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(242,207,102,.4);
+  color:var(--gold-light);
+  padding:6px 14px;border-radius:8px;
+  font:inherit;font-size:14px;cursor:pointer;
+}
+#intro-screen .skip-btn:hover{background:rgba(242,207,102,.2)}
+@keyframes drawPlot{to{stroke-dashoffset:0}}
+@keyframes spinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes panGrid{from{transform:translate(0,0)}to{transform:translate(48px,48px)}}
+@keyframes floatRotate{
+  0%,100%{transform:translateY(0) rotate(25deg)}
+  50%{transform:translateY(-16px) rotate(42deg)}
+}
+@keyframes driftY{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+@keyframes pulseScale{
+  0%,100%{transform:scale(1);opacity:.9}
+  50%{transform:scale(1.08);opacity:1}
+}
+@keyframes claimPulse{
+  0%{opacity:0;transform:scale(.94)}
+  60%{opacity:1;transform:scale(1.03)}
+  100%{opacity:1;transform:scale(1)}
+}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+@keyframes loadBar{to{width:100%}}
+@media (prefers-reduced-motion:reduce){#intro-screen .intro-bg-grid{animation:none!important}
+}
+@media print{#intro-screen{display:none}
+}
+#intro-screen .ti{width:100%;height:100%;fill:none;stroke:#f2cf66;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+#intro-screen .ti path,#intro-screen .ti circle{stroke-dasharray:600;stroke-dashoffset:600;animation:tdraw 1.4s ease forwards}
+#intro-screen .ti .m{transform-origin:100px 100px}
+@keyframes tdraw{to{stroke-dashoffset:0}}
+#intro-screen .ti.stamp .m{animation:st .5s 1.3s both}
+@keyframes st{from{opacity:0;transform:scale(2)}}
+#intro-screen .ti.give .m{animation:gv 1.2s .6s both}
+@keyframes gv{from{transform:translateX(-60px)}}
+#intro-screen .ti.swing .m{transform-origin:100px 60px;animation:sw 2s ease-in-out}
+@keyframes sw{25%{transform:rotate(14deg)}55%{transform:rotate(-10deg)}80%{transform:rotate(4deg)}}
+#intro-screen .ti.slide .m{animation:sl 1s 1s ease-in-out 2 alternate}
+@keyframes sl{to{transform:translate(-25px,-40px)}}
+#intro-screen .ti.rise .m{animation:rs 1.4s .3s both}
+@keyframes rs{from{transform:translateY(70px);opacity:0}}
+#intro-screen .ti.wave .m{animation:wv 1s ease-in-out infinite alternate}
+@keyframes wv{to{transform:translate(12px,-14px)}}
+#intro-screen .ti.glow{animation:gl 1s ease-in-out infinite alternate}
+@keyframes gl{to{filter:drop-shadow(0 0 10px #f2cf66)}}
+#intro-screen .ti.lock .m{animation:lk .6s 1.4s both}
+@keyframes lk{from{transform:translateY(-26px)}}
+@media(prefers-reduced-motion:reduce){#intro-screen .ti,#intro-screen .ti *{animation:none!important;stroke-dasharray:none!important}
+}
+</style>
+<style>
+.hero-art .ti{width:180px;height:180px;margin:auto;display:block;overflow:visible;fill:none;stroke:#f2cf66;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.hero-art .ti path,.hero-art .ti circle{stroke-dasharray:600}
+.hero-art .ti path,.hero-art .ti circle{animation:hdraw 4s ease-in-out infinite}
+@keyframes hdraw{0%{stroke-dashoffset:600}40%,100%{stroke-dashoffset:0}}
+.hero-art .ti{animation:hbob 3s ease-in-out infinite alternate}
+@keyframes hbob{from{transform:translateY(6px) rotate(-3deg)}to{transform:translateY(-6px) rotate(3deg);filter:drop-shadow(0 0 9px #f2cf66)}}
+@media(prefers-reduced-motion:reduce){.hero-art .ti,.hero-art .ti *{animation:none!important;stroke-dasharray:none!important;stroke-dashoffset:0!important}}
+</style>
+</head>
+<body>
+<div id="intro-screen" aria-label="রেকর্ড সংশোধনের মামলা">
+  <div class="intro-bg-grid"></div>
+  <div class="intro-geo-wrap">
+    <svg class="ti slide" viewBox="0 0 200 200" aria-hidden="true"><path d="M50 35h100v135H50zM68 65h64M68 90h64M68 115h40"/><g class="m"><path d="M105 155l45-45 14 14-45 45-18 4z"/></g></svg>
+  </div>
+  <div class="intro-badge">ট্রাইব্যুনাল ও আদালত</div>
+  <h1 class="intro-title">রেকর্ড সংশোধনের মামলা</h1>
+  <p class="intro-sub">ট্রাইব্যুনাল ও আদালত</p>
+  <div class="intro-bar"><span></span></div>
+  <button class="skip-btn" type="button" id="skip-intro">স্কিপ করুন →</button>
+</div>
+
+<header class="top"><div class="wrap bar"><a href="index.html">← ভূমি সহায়ক</a><b>রেকর্ড সংশোধন</b></div></header>
+<section class="hero">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <div class="hero-badge">◆ ভূমি আইন ও প্রতিকার গাইড</div>
+      <h1>রেকর্ড সংশোধনের মামলা: ট্রাইব্যুনাল ও আদালত</h1>
+<p>চূড়ান্ত প্রকাশিত জরিপ রেকর্ডে ভুল থাকলে ল্যান্ড সার্ভে ট্রাইব্যুনালে মামলা করা যায়।</p>
+    </div>
+    <!-- Moving Geometric Legal Shield Emblem in Hero -->
+    <div class="hero-art" aria-hidden="true"><svg class="ti slide" viewBox="0 0 200 200" aria-hidden="true"><path d="M50 35h100v135H50zM68 65h64M68 90h64M68 115h40"/><g class="m"><path d="M105 155l45-45 14 14-45 45-18 4z"/></g></svg>
+    </div>
+  </div>
+</section>
+
+<main class="wrap"><div class="sum" role="group" aria-label="এক নজরে"><div><small>বিষয়</small><strong>রেকর্ড সংশোধন</strong></div><div><small>ভূমি সেবা হটলাইন</small><strong>১৬১২২</strong></div><div class="tot"><small>বিনামূল্যে আইনি সহায়তা</small><strong>লিগ্যাল এইড: ১৬৪৩০</strong></div></div>
+
+<h2>বিষয়টি কী</h2><p class="sub">চূড়ান্ত প্রকাশিত জরিপ রেকর্ডে ভুল থাকলে ল্যান্ড সার্ভে ট্রাইব্যুনালে মামলা করা যায়।</p>
+<h2>ধাপে ধাপে করণীয়</h2><ol class="steps"><li><b>ধাপ ১</b><span class="t">গেজেট প্রকাশের তারিখ জেনে নিন।</span></li><li><b>ধাপ ২</b><span class="t">সার্টিফাইড খতিয়ান, দলিল ও দখলের প্রমাণ নিন।</span></li><li><b>ধাপ ৩</b><span class="t">গেজেটের ১ বছরের মধ্যে ট্রাইব্যুনালে আরজি দিন।</span></li></ol>
+<h2>আগে বুঝুন ভুল কোন পর্যায়ে</h2><ul class="docs"><li>জরিপ চলমান থাকলে আগে আপত্তি ও আপিলের ধাপ ব্যবহার করুন</li><li>সামান্য করণিক ভুল হলে এসি (ল্যান্ড) অফিসে সংশোধনের আবেদন হতে পারে</li><li>চূড়ান্ত গেজেটের পর মালিকানা বা অংশ ভুল থাকলে ট্রাইব্যুনালে মামলা</li></ul>
+<h2>যেসব কাগজ লাগবে</h2><ul class="docs"><li>ভুল খতিয়ান ও আগের জরিপের খতিয়ানের সার্টিফাইড কপি</li><li>মূল ও বায়া দলিল, ওয়ারিশ সনদ, বণ্টননামা</li><li>নামজারি ও খাজনার দাখিলা</li><li>দখলের প্রমাণ ও সাক্ষীর তালিকা</li><li>গেজেট প্রকাশের তারিখের প্রমাণ</li></ul>
+<h2>মামলার সাধারণ ধাপ</h2><ul class="docs"><li>আইনজীবী দিয়ে আরজি তৈরি করে জমা</li><li>বিবাদীদের নোটিশ ও জবাব</li><li>সাক্ষ্য, কাগজ পরীক্ষা ও শুনানি</li><li>রায়ে অসন্তুষ্ট হলে সময়ের মধ্যে আপিল ট্রাইব্যুনালে আপিল</li><li>রায় পক্ষে এলে কপি নিয়ে রেকর্ড সংশোধন করান</li></ul>
+<h2>জরুরি সতর্কতা</h2><div class="note"><b>মনে রাখুন</b>যথেষ্ট কারণ দেখালে আরও ১ বছর পর্যন্ত বিলম্ব গ্রহণ হতে পারে। সময় পেরোলে বা ট্রাইব্যুনাল না থাকলে দেওয়ানি আদালতের পথ আইনজীবীর কাছে জেনে নিন।</div>
+<h2>প্রযোজ্য আইন ও বিধিমালা</h2><p class="sub">সর্বশেষ সংশোধনী <a href="https://bdlaws.minlaw.gov.bd/" target="_blank" rel="noopener">bdlaws</a> বা সংশ্লিষ্ট অফিস থেকে মিলিয়ে নিন।</p><div class="law-grid"><div class="law-card"><h3>রাষ্ট্রীয় অধিগ্রহণ ও প্রজাস্বত্ব আইন, ১৯৫০</h3><p>ধারা ১৪৩, ১৪৪ ও ১৪৫ক: রেকর্ড হালনাগাদ, জরিপ ও ট্রাইব্যুনাল</p><p>ধারা ১৪৩ এ নামজারি ও রেকর্ড হালনাগাদ, ১৪৪ এ নতুন জরিপে রেকর্ড প্রস্তুত এবং ১৪৫ক তে ভূমি জরিপ ট্রাইব্যুনালের বিধান আছে।</p></div><div class="law-card"><h3>প্রজাস্বত্ব বিধিমালা, ১৯৫৫</h3><p>খসড়া রেকর্ডে আপত্তি ও আপিল</p><p>খসড়া প্রকাশের সময় বিধি ৩০ এ আপত্তি এবং বিধি ৩১ এ আপিল করা যায়। নির্ধারিত সময় পার হতে দেবেন না।</p></div><div class="law-card"><h3>সার্ভে আইন, ১৮৭৫</h3><p>জরিপ ও সীমানা</p><p>মৌজা নকশা ও সীমানা নির্ধারণের ভিত্তি। দাগের সীমানায় ভুল থাকলে নকশা মিলিয়ে দেখুন।</p></div><div class="law-card"><h3>সুনির্দিষ্ট প্রতিকার আইন, ১৮৭৭</h3><p>ধারা ৪২: স্বত্ব ঘোষণার মামলা</p><p>স্বত্ব অস্বীকার করা হলে ঘোষণার মামলা করা যায়। দখল না থাকলে শুধু ঘোষণা নয়, দখল ফেরতও চাইতে হবে।</p></div></div>
+<h2>আরও জেনে রাখুন</h2><div class="law-grid"><div class="law-card"><h3>সময় নষ্ট করবেন না</h3><p>রেকর্ড মামলায় সময়সীমা আছে; ভুল দেখলেই আইনজীবীর পরামর্শ নিন।</p></div><div class="law-card"><h3>ধারাবাহিকতা সাজান</h3><p>সিএস থেকে বর্তমান পর্যন্ত খতিয়ান ও দলিল ক্রমানুসারে রাখুন।</p></div><div class="law-card"><h3>যৌথ নামজারি</h3><p>বণ্টন না হলে ওয়ারিশদের নাম একই খতিয়ানে যৌথভাবে থাকবে।</p></div></div>
+<div class="cta"><a href="index.html">মূল পাতা</a></div>
+<footer>তথ্যসূত্র: রাষ্ট্রীয় অধিগ্রহণ ও প্রজাস্বত্ব আইন, ১৯৫০ (ধারা ১৪৫ক)। এটি সাধারণ তথ্য, আইনি পরামর্শ নয়। আইনজীবী বা সরকারি লিগ্যাল এইড (১৬৪৩০) থেকে নিশ্চিত হয়ে নিন।</footer>
+</main>
+
+<script>
+// 1) Intro Overlay Dismiss (2.8 seconds)
+(function(){
+  const overlay = document.getElementById('intro-overlay');
+  const skipBtn = document.getElementById('skip-intro');
+  if(!overlay) return;
+  const closeIntro = () => overlay.classList.add('hide');
+  const timer = setTimeout(closeIntro, 2800);
+  if(skipBtn){
+    skipBtn.addEventListener('click', () => {
+      clearTimeout(timer);
+      closeIntro();
+    });
+  }
+})();
+
+// 2) Reusable Navy & Gold Moving Geometric Canvas Animation
+function initGeometricCanvas(canvasId, count, colorHex, lineAlpha){
+  const canvas = document.getElementById(canvasId);
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w, h, shapes = [];
+
+  function resize(){
+    const rect = canvas.parentElement.getBoundingClientRect();
+    w = canvas.width = rect.width || window.innerWidth;
+    h = canvas.height = rect.height || window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for(let i = 0; i < count; i++){
+    shapes.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      size: 6 + Math.random() * 14,
+      angle: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.015,
+      sides: [3, 4, 6][i % 3]
+    });
+  }
+
+  function drawPolygon(x, y, r, sides, angle){
+    ctx.beginPath();
+    for(let i = 0; i < sides; i++){
+      const a = angle + (i * Math.PI * 2) / sides;
+      const px = x + Math.cos(a) * r;
+      const py = y + Math.sin(a) * r;
+      if(i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.stroke();
+  }
+
+  function animate(){
+    ctx.clearRect(0, 0, w, h);
+
+    for(let i = 0; i < shapes.length; i++){
+      for(let j = i + 1; j < shapes.length; j++){
+        const dx = shapes[i].x - shapes[j].x;
+        const dy = shapes[i].y - shapes[j].y;
+        const dist = Math.hypot(dx, dy);
+        if(dist < 130){
+          ctx.strokeStyle = `rgba(${colorHex},${(1 - dist / 130) * lineAlpha})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(shapes[i].x, shapes[i].y);
+          ctx.lineTo(shapes[j].x, shapes[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    for(const s of shapes){
+      s.x += s.vx;
+      s.y += s.vy;
+      s.angle += s.spin;
+      if(s.x < -30) s.x = w + 30;
+      if(s.x > w + 30) s.x = -30;
+      if(s.y < -30) s.y = h + 30;
+      if(s.y > h + 30) s.y = -30;
+
+      ctx.strokeStyle = `rgba(${colorHex},0.35)`;
+      ctx.lineWidth = 1.2;
+      drawPolygon(s.x, s.y, s.size, s.sides, s.angle);
+    }
+
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+
+initGeometricCanvas('hero-canvas', 22, '242,193,78', 0.28);
+initGeometricCanvas('bg-geo', 18, '201,138,0', 0.14);
+</script>
+<script>
+(function(){
+  var intro = document.getElementById('intro-screen');
+  var skipBtn = document.getElementById('skip-intro');
+  function closeIntro(){
+    if(!intro || intro.classList.contains('hide')) return;
+    intro.classList.add('hide');
+    setTimeout(function(){ intro.remove(); }, 750);
+  }
+  var timer = setTimeout(closeIntro, 2600);
+  if(skipBtn){
+    skipBtn.addEventListener('click', function(){
+      clearTimeout(timer);
+      closeIntro();
+    });
+  }
+})();
+</script>
+</body>
+</html>
