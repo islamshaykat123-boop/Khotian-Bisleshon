@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="ভূমি সংস্কার আইন, ২০২৩ (২০২৩ সনের ৩৭ নং আইন) অনুযায়ী বর্গা চুক্তি, ৫ বছরের মেয়াদ, ফসলের তিন ভাগের বণ্টন, চাষের খরচ, জমির সীমা, চুক্তি বাতিল ও অধিকার সুরক্ষার বিস্তারিত গাইড।">
+<meta name="theme-color" content="#0b1d36">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>বর্গা চাষ — ভূমি সহায়ক</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+/* মূল রঙ, থিম ও ডার্ক মোড ভেরিয়েবল */
+:root{
+  --bg:#f4f7fb;
+  --surface:#ffffff;
+  --ink:#10223b;
+  --muted:#4e627b;
+  --line:#d5dfec;
+  --navy:#0b1d36;
+  --navy2:#13325b;
+  --navy-accent:#1c477e;
+  --green:#0d7a4e;
+  --green-soft:#e4f5ee;
+  --blue-soft:#ebf2fa;
+  --gold:#c98a00;
+  --gold-soft:#fff6df;
+  --gold-bright:#f2c14e;
+  --gold-light:#ffd670;
+  --shadow:0 2px 6px rgba(11,29,54,.05), 0 10px 26px rgba(11,29,54,.07);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#081221;
+    --surface:#0f1f36;
+    --ink:#edf3fb;
+    --muted:#9fb4ce;
+    --line:#203654;
+    --navy:#06101e;
+    --navy2:#122c4f;
+    --navy-accent:#1a3f70;
+    --green:#41c992;
+    --green-soft:#0e2e21;
+    --blue-soft:#142842;
+    --gold:#f2b632;
+    --gold-soft:#261f0f;
+    --gold-bright:#ffd166;
+    --gold-light:#ffe094;
+    --shadow:0 8px 28px rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+}
+
+:root[data-theme="dark"]{
+  --bg:#081221;
+  --surface:#0f1f36;
+  --ink:#edf3fb;
+  --muted:#9fb4ce;
+  --line:#203654;
+  --navy:#06101e;
+  --navy2:#122c4f;
+  --navy-accent:#1a3f70;
+  --green:#41c992;
+  --green-soft:#0e2e21;
+  --blue-soft:#142842;
+  --gold:#f2b632;
+  --gold-soft:#261f0f;
+  --gold-bright:#ffd166;
+  --gold-light:#ffe094;
+  --shadow:0 8px 28px rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+
+/* বেস টাইপোগ্রাফি ও লেআউট */
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Hind Siliguri",system-ui,sans-serif;
+  font-size:17px;
+  line-height:1.7;
+  -webkit-text-size-adjust:100%;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px;position:relative;z-index:2}
+h1,h2,h3{margin:0;line-height:1.35;font-weight:700}
+
+/* স্টিকি টপ নেভিগেশন বার */
+.top{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(11,29,54,.96);
+  backdrop-filter:blur(8px);
+  color:#fff;
+  padding-top:env(safe-area-inset-top,0px);
+  border-bottom:1px solid rgba(242,193,78,.32);
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0 0 auto;
+  height:env(safe-area-inset-top,0px);
+  background:var(--navy);
+  z-index:21;
+}
+.bar{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
+.bar a{padding:8px 12px;border-radius:8px;font-size:16px;color:#edf3fb}
+.bar a:hover{background:rgba(242,193,78,.15);color:#ffd670}
+.bar b{font-size:18px;color:var(--gold-bright)}
+
+/* হিরো সেকশন ও ক্যানভাস অ্যানিমেশন */
+.hero{
+  position:relative;
+  background:radial-gradient(circle at 82% 28%, rgba(242,193,78,.16) 0%, transparent 45%),
+             linear-gradient(135deg,#071426 0%,#0f2a4a 52%,#163b69 100%);
+  color:#fff;
+  padding:42px 0 74px;
+  overflow:hidden;
+  border-bottom:2px solid rgba(242,193,78,.28);
+}
+#hero-canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:1;
+  pointer-events:none;
+}
+.hero-grid{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:22px;
+}
+.hero-text{flex:1}
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 13px;
+  border-radius:999px;
+  background:rgba(242,193,78,.14);
+  border:1px solid rgba(242,193,78,.55);
+  color:#ffd670;
+  font-size:14px;
+  font-weight:600;
+  margin-bottom:12px;
+}
+.hero h1{
+  font-size:clamp(26px,5.2vw,40px);
+  color:#ffffff;
+  text-shadow:0 2px 12px rgba(0,0,0,.28);
+}
+.hero p{
+  margin:10px 0 0;
+  color:rgba(237,243,251,.92);
+  max-width:34em;
+  font-size:18px;
+}
+.hero-art{
+  width:215px;
+  flex-shrink:0;
+  filter:drop-shadow(0 12px 24px rgba(0,0,0,.35));
+  animation:floatSlow 4.5s ease-in-out infinite;
+}
+@keyframes floatSlow{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+@media (max-width:680px){
+  .hero-grid{flex-direction:column;text-align:center}
+  .hero-art{width:170px}
+  .hero p{margin-inline:auto}
+}
+
+/* ব্যাকগ্রাউন্ড জিওমেট্রিক ক্যানভাস */
+#bg-geo{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.24;
+}
+main.wrap{position:relative;z-index:2}
+
+/* এক নজরে তথ্য সারসংক্ষেপ কার্ড */
+.sum{
+  margin-top:-44px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-top:4px solid var(--gold);
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  padding:20px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:14px;
+  text-align:center;
+  position:relative;
+  z-index:3;
+}
+.sum div{
+  border-radius:12px;
+  padding:14px 10px;
+  background:var(--blue-soft);
+  border:1px solid color-mix(in srgb,var(--navy-accent) 14%,transparent);
+}
+.sum small{display:block;color:var(--muted);font-size:14px;line-height:1.4;margin-bottom:4px}
+.sum strong{display:block;font-size:21px;line-height:1.35;color:var(--navy2)}
+@media (prefers-color-scheme:dark){.sum strong{color:#eaf2fc}}
+.sum .tot{
+  background:var(--green-soft);
+  border-color:color-mix(in srgb,var(--green) 24%,transparent);
+}
+.sum .tot strong{color:var(--green)}
+
+/* সেকশন শিরোনাম ও সাবহেডিং */
+h2{
+  font-size:25px;
+  margin:42px 0 8px;
+  color:var(--navy);
+}
+@media (prefers-color-scheme:dark){h2{color:var(--gold-bright)}}
+h2::after{
+  content:"";
+  display:block;
+  width:62px;
+  height:4px;
+  border-radius:2px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-bright));
+  margin-top:8px;
+}
+.sub{color:var(--muted);margin:8px 0 20px;font-size:17px}
+
+/* বাংলা সংখ্যায় ধাপসমূহ */
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{
+  position:relative;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-left:5px solid var(--navy-accent);
+  border-radius:14px;
+  padding:16px 18px 16px 66px;
+  margin-bottom:13px;
+  counter-increment:s;
+  box-shadow:0 2px 6px rgba(11,29,54,.03);
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.steps li:hover{
+  transform:translateX(4px);
+  border-left-color:var(--gold);
+  box-shadow:var(--shadow);
+}
+.steps li::before{
+  content:counter(s,bengali);
+  position:absolute;
+  left:15px;
+  top:16px;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--navy),var(--navy-accent));
+  color:var(--gold-light);
+  border:1.5px solid rgba(242,193,78,.55);
+  display:grid;
+  place-items:center;
+  font-weight:700;
+  font-size:17px;
+}
+.steps b{display:block;color:var(--ink);font-size:18px;margin-bottom:2px}
+.steps span.t{color:var(--muted);font-size:16px}
+
+/* টেবিল স্টাইল */
+.tbl-wrap{overflow-x:auto;border-radius:14px;box-shadow:var(--shadow);margin:14px 0}
+.tbl{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);min-width:560px}
+.tbl th,.tbl td{padding:12px 15px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:15.5px}
+.tbl th{background:var(--blue-soft);color:var(--navy);font-weight:700}
+@media (prefers-color-scheme:dark){.tbl th{color:var(--gold-bright)}}
+.tbl tr:last-child td{border-bottom:0}
+
+/* চেকলিস্ট ও আইন কার্ড গ্রিড */
+.docs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.docs li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 44px;position:relative;font-size:16px}
+.docs li::before{content:"✓";position:absolute;left:14px;top:12px;color:var(--green);font-weight:700}
+
+.law-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.law-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-top:3px solid var(--navy-accent);
+  border-radius:14px;
+  padding:16px 18px;
+  box-shadow:0 2px 8px rgba(11,29,54,.04);
+}
+.law-card h3{font-size:18px;color:var(--navy2);margin-bottom:6px}
+@media (prefers-color-scheme:dark){.law-card h3{color:var(--gold-bright)}}
+.law-card p{margin:0;color:var(--muted);font-size:15.5px}
+.law-card .badge{
+  display:inline-block;
+  margin-top:8px;
+  font-size:13.5px;
+  font-weight:600;
+  padding:2px 10px;
+  border-radius:999px;
+  background:var(--gold-soft);
+  color:var(--gold);
+  border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);
+}
+
+/* নোট ও সতর্কতা বক্স */
+.note{
+  background:var(--gold-soft);
+  border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);
+  border-left:5px solid var(--gold);
+  border-radius:13px;
+  padding:14px 18px;
+  margin:14px 0;
+  color:var(--ink);
+}
+.note b{
+  display:block;
+  color:#8f6000;
+  margin-bottom:3px;
+}
+@media (prefers-color-scheme:dark){.note b{color:var(--gold-bright)}}
+
+.note-green{
+  background:var(--green-soft);
+  border:1px solid color-mix(in srgb,var(--green) 35%,transparent);
+  border-left:5px solid var(--green);
+  border-radius:13px;
+  padding:14px 18px;
+  margin:14px 0;
+  color:var(--ink);
+}
+.note-green b{display:block;color:var(--green);margin-bottom:3px}
+
+/* অ্যাকশন বাটন ও ফুটার */
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:30px 0}
+.cta a{
+  padding:12px 22px;
+  border-radius:10px;
+  font-weight:600;
+  background:linear-gradient(135deg,var(--navy),var(--navy-accent));
+  color:var(--gold-light);
+  border:1px solid rgba(242,193,78,.45);
+  box-shadow:0 4px 12px rgba(11,29,54,.14);
+  transition:transform .18s,filter .2s;
+}
+.cta a.alt{
+  background:var(--surface);
+  color:var(--navy2);
+  border:1px solid var(--line);
+  box-shadow:none;
+}
+@media (prefers-color-scheme:dark){.cta a.alt{color:var(--ink)}}
+.cta a:hover{transform:translateY(-2px);filter:brightness(1.06)}
+
+footer{
+  margin-top:34px;
+  padding:22px 0 38px;
+  color:var(--muted);
+  font-size:15px;
+  border-top:1px solid var(--line);
+}
+footer a{color:var(--navy-accent);text-decoration:underline}
+@media (prefers-color-scheme:dark){footer a{color:var(--gold-bright)}}
+
+@counter-style bengali{system:numeric;symbols:"০" "১" "২" "৩" "৪" "৫" "৬" "৭" "৮" "৯"}
+@media (max-width:680px){
+  .sum{grid-template-columns:1fr}
+  .docs{grid-template-columns:1fr}
+  .law-grid{grid-template-columns:1fr}
+  .sum strong{font-size:20px}
+}
+@media print{.top,body::before,.cta,#hero-canvas,#bg-geo,#intro-screen{display:none}}
+
+/* ইন্ট্রো স্প্ল্যাশ স্ক্রিন স্টাইল */
+#intro-screen{
+  position:fixed;inset:0;z-index:9999;
+  background:radial-gradient(circle at center,#142f56 0%,#0b1b32 60%,#050d18 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#fff;text-align:center;padding:24px;
+  transition:opacity .7s ease,visibility .7s ease;
+  overflow:hidden;
+}
+#intro-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
+#intro-screen .intro-bg-grid{
+  position:absolute;inset:-40px;
+  background-image:
+    linear-gradient(to right, rgba(242,207,102,.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242,207,102,.08) 1px, transparent 1px);
+  background-size:48px 48px;
+  animation:panGrid 6s linear infinite;
+}
+#intro-screen .intro-geo-wrap{position:relative;width:200px;height:200px;margin-bottom:22px}
+#intro-screen .intro-badge{
+  display:inline-block;
+  border:1px solid rgba(242,207,102,.55);
+  background:rgba(201,154,30,.14);
+  color:var(--gold-light);
+  padding:4px 14px;border-radius:999px;
+  font-size:14px;font-weight:600;letter-spacing:.3px;
+  margin-bottom:10px;
+  opacity:0;transform:translateY(12px);
+  animation:fadeUp .6s .4s ease forwards;
+}
+#intro-screen .intro-title{
+  font-size:clamp(24px,5vw,34px);
+  color:#fff;
+  margin:0;
+  opacity:0;transform:translateY(14px);
+  animation:fadeUp .7s .65s ease forwards;
+}
+#intro-screen .intro-sub{
+  color:#d9c896;font-size:16px;margin:8px 0 0;
+  opacity:0;transform:translateY(14px);
+  animation:fadeUp .7s .9s ease forwards;
+}
+#intro-screen .intro-bar{
+  width:200px;height:3px;border-radius:99px;
+  background:rgba(255,255,255,.15);
+  margin-top:24px;overflow:hidden;
+}
+#intro-screen .intro-bar span{
+  display:block;height:100%;width:0%;
+  background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  animation:loadBar 2.6s linear forwards;
+}
+#intro-screen .skip-btn{
+  position:absolute;bottom:24px;right:24px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(242,207,102,.4);
+  color:var(--gold-light);
+  padding:6px 14px;border-radius:8px;
+  font:inherit;font-size:14px;cursor:pointer;
+}
+#intro-screen .skip-btn:hover{background:rgba(242,207,102,.2)}
+
+@keyframes panGrid{from{transform:translate(0,0)}to{transform:translate(48px,48px)}}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+@keyframes loadBar{to{width:100%}}
+
+/* ইন্ট্রো ও হিরো ফসল/চারা আইকন অ্যানিমেশন */
+#intro-screen .ti{width:100%;height:100%;fill:none;stroke:#f2cf66;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+#intro-screen .ti path,#intro-screen .ti circle{stroke-dasharray:600;stroke-dashoffset:600;animation:tdraw 1.4s ease forwards}
+@keyframes tdraw{to{stroke-dashoffset:0}}
+
+.hero-art .ti{width:180px;height:180px;margin:auto;display:block;overflow:visible;fill:none;stroke:#f2cf66;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.hero-art .ti path,.hero-art .ti circle{stroke-dasharray:600;animation:hdraw 4s ease-in-out infinite}
+@keyframes hdraw{0%{stroke-dashoffset:600}40%,100%{stroke-dashoffset:0}}
+.hero-art .ti{animation:hbob 3s ease-in-out infinite alternate}
+@keyframes hbob{from{transform:translateY(6px) rotate(-3deg)}to{transform:translateY(-6px) rotate(3deg);filter:drop-shadow(0 0 9px #f2cf66)}}
+
+@media (prefers-reduced-motion:reduce){
+  .hero-art,#intro-screen .intro-bg-grid,#intro-screen .ti,#intro-screen .ti *{
+    animation:none!important;stroke-dasharray:none!important;stroke-dashoffset:0!important;
+  }
+}
+</style>
+</head>
+<body>
+<!-- ইন্ট্রো স্প্ল্যাশ স্ক্রিন -->
+<div id="intro-screen" aria-label="বর্গা চাষ">
+  <div class="intro-bg-grid"></div>
+  <div class="intro-geo-wrap">
+    <svg class="ti" viewBox="0 0 200 200" aria-hidden="true">
+      <path d="M20 175h160M100 175V50M100 80l-30-20M100 80l30-20M100 115l-30-20M100 115l30-20"/>
+    </svg>
+  </div>
+  <div class="intro-badge">কৃষিজমি</div>
+  <h1 class="intro-title">বর্গা চাষ</h1>
+  <p class="intro-sub">ভূমি সংস্কার আইন, ২০২৩ (২০২৩ সনের ৩৭ নং আইন)</p>
+  <div class="intro-bar"><span></span></div>
+  <button class="skip-btn" type="button" id="skip-intro">স্কিপ করুন →</button>
+</div>
+
+<!-- শীর্ষ নেভিগেশন -->
+<header class="top">
+  <div class="wrap bar">
+    <a href="index.html">← ভূমি সহায়ক</a>
+    <b>কৃষিজমি</b>
+  </div>
+</header>
+
+<!-- হিরো ব্যানার -->
+<section class="hero">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <div class="hero-badge">◆ কৃষিজমি ও বর্গা অধিকার গাইড</div>
+      <h1>বর্গা চাষ</h1>
+      <p>মালিক ও বর্গাদারের বর্গা চুক্তি, ৫ বছরের মেয়াদ, ফসলের বণ্টন, খরচ ও অধিকার সুরক্ষার বিস্তারিত তথ্য।</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg class="ti" viewBox="0 0 200 200" aria-hidden="true">
+        <path d="M20 175h160M100 175V50M100 80l-30-20M100 80l30-20M100 115l-30-20M100 115l30-20"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ব্যাকগ্রাউন্ড জিওমেট্রিক ক্যানভাস -->
+<canvas id="bg-geo" aria-hidden="true"></canvas>
+
+<main class="wrap">
+  <!-- এক নজরে তথ্য সারসংক্ষেপ -->
+  <div class="sum" role="group" aria-label="এক নজরে">
+    <div><small>বিষয়</small><strong>কৃষিজমি</strong></div>
+    <div><small>ভূমি সেবা হটলাইন</small><strong>১৬১২২</strong></div>
+    <div class="tot"><small>আইনি সহায়তা</small><strong>১৬৬৯৯</strong></div>
+  </div>
+
+  <!-- ধাপে ধাপে করণীয় -->
+  <h2>ধাপে ধাপে করণীয়</h2>
+  <ol class="steps">
+    <li><b>ধাপ ১: লিখিত বর্গা চুক্তি করুন</b><span class="t">মালিক ও বর্গাদারের মধ্যে জমির দাগ-খতিয়ান, পরিমাণ, মেয়াদ, ফসলের ভাগ এবং চাষের খরচের হিসাব স্পষ্টভাবে লিখিত বর্গা চুক্তিতে লিপিবদ্ধ করুন।</span></li>
+    <li><b>ধাপ ২: ফসল ভাগের নিয়ম ও মেয়াদ নিশ্চিত করুন</b><span class="t">ভূমি সংস্কার আইন, ২০২৩ অনুযায়ী সাধারণত বর্গা চুক্তির মেয়াদ ৫ (পাঁচ) বছর বলবৎ থাকে; ফসল কাটার পর ন্যায্য ভাগ ও রসিদ/প্রমাণ সংরক্ষণ করুন।</span></li>
+    <li><b>ধাপ ৩: উত্তরাধিকার ও বিক্রির শর্ত মানুন</b><span class="t">চুক্তি চলাকালে বর্গাদার মারা গেলে জীবিত উত্তরাধিকারীগণ অবশিষ্ট মেয়াদ চাষের সুযোগ পান; মালিক বর্গা জমি বিক্রি করতে চাইলে নির্ধারিত নিয়ম ও অগ্রাধিকার/অবহিত করার শর্ত যাচাই করুন।</span></li>
+    <li><b>ধাপ ৪: বিরোধে নির্ধারিত কর্তৃপক্ষের কাছে যান</b><span class="t">চুক্তি, ফসলের ভাগ বা দখল নিয়ে বিরোধ দেখা দিলে নির্ধারিত কর্তৃপক্ষ, ভূমি অফিসে বা লিগ্যাল এইড/আইনজীবীর মাধ্যমে আইনগত ব্যবস্থা নিন।</span></li>
+  </ol>
+
+  <!-- ফসলের বণ্টন ও চাষের খরচ -->
+  <h2>ফসলের বণ্টন ও চাষের খরচ</h2>
+  <p class="sub">ভূমি সংস্কার আইন, ২০২৩ অনুযায়ী উৎপাদিত ফসল তিন ভাগে বণ্টিত হয় এবং বীজ, সার, সেচ ও শ্রমের খরচের ভিত্তিতে সংশ্লিষ্ট ভাগ নির্ধারিত হয়।</p>
+
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>ফসলের অংশ</th>
+          <th>প্রাপক পক্ষ</th>
+          <th>আইনি ভিত্তি ও বিবেচ্য বিষয়</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>এক-তৃতীয়াংশ (১/৩)</td>
+          <td>জমির মালিক</td>
+          <td>জমির মালিকানা ও জমি ব্যবহারের স্বত্বের বিপরীতে নির্ধারিত অংশ।</td>
+        </tr>
+        <tr>
+          <td>এক-তৃতীয়াংশ (১/৩)</td>
+          <td>আবাদকারী বর্গাদার</td>
+          <td>জমি আবাদ ও চাষাবাদের শ্রমের বিপরীতে বর্গাদারের প্রাপ্য অংশ।</td>
+        </tr>
+        <tr>
+          <td>এক-তৃতীয়াংশ (১/৩)</td>
+          <td>খরচ বহনকারী পক্ষ বা উভয় পক্ষ</td>
+          <td>বীজ, সার, সেচ ও শ্রমের সমুদয় খরচ যে পক্ষ বহন করেন তিনি বা পক্ষগুলোর সম্মতি অনুযায়ী নির্ধারিত অংশ পান।</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- জমির সীমা ও মূল বিধান -->
+  <h2>জমির সীমা ও মূল বিধান</h2>
+  <ul class="docs">
+    <li>ভূমি সংস্কার আইন, ২০২৩ (২০২৩ সনের ৩৭ নং আইন) ১৯৮৪ সালের অধ্যাদেশ রহিত করে প্রযোজ্য বিধান কার্যকর করেছে</li>
+    <li>বর্গা চুক্তি সাধারণত ৫ (পাঁচ) বছরের জন্য বলবৎ থাকে এবং মেয়াদ শেষ হওয়ার আগে আইনানুগ কারণ ছাড়া উচ্ছেদ করা যায় না</li>
+    <li>কৃষিজমির মালিকানা ও বর্গা চাষের ক্ষেত্রে আইনে নির্ধারিত সর্বোচ্চ সীমা (যেমন মালিকানার ৬০ বিঘা সীমা ও বর্গা চাষের সীমা) প্রযোজ্য বিধি থেকে মিলিয়ে নিন</li>
+    <li>ফসল বণ্টনের সময় খড়, নাড়া বা ফসলের অবশিষ্টাংশ এবং প্রাপ্য বুঝে নেওয়ার লিখিত বা সাক্ষ্যভিত্তিক প্রমাণ রাখুন</li>
+  </ul>
+
+  <!-- চুক্তি বাতিল, অবসান ও অধিকার সুরক্ষা -->
+  <h2>চুক্তি বাতিল, উচ্ছেদ ও অধিকার সুরক্ষা</h2>
+  <div class="law-grid">
+    <div class="law-card">
+      <h3>চুক্তি বাতিল বা অবসানের কারণ</h3>
+      <p>যৌক্তিক কারণ ছাড়া জমি চাষ না করা, এলাকায় সাধারণত যতটুকু শস্য হয় তা আবাদ না করা, ভিন্ন কোনো কাজে জমি ব্যবহার করা, নিজে চাষ না করা বা মালিকের ব্যক্তিগত চাষের প্রয়োজনসহ আইনে নির্ধারিত শর্তে চুক্তি বাতিল বা অবসানের প্রশ্ন আসতে পারে।</p>
+      <span class="badge">আইনগত শর্ত ও প্রক্রিয়া</span>
+    </div>
+    <div class="law-card">
+      <h3>বর্গাদার ও ভূমিহীনের সুরক্ষা</h3>
+      <p>বর্গাদার মারা গেলে জীবিত উত্তরাধিকারীগণ অবশিষ্ট মেয়াদের জন্য চাষাবাদ চালিয়ে যাওয়ার সুযোগ পান। এছাড়া বর্গা জমি বিক্রির ক্ষেত্রে আইনানুগ প্রক্রিয়া ও বসতবাড়ি থেকে ভূমিহীন/খেতমজুর উচ্ছেদে আইনি সুরক্ষা রয়েছে।</p>
+      <span class="badge">উত্তরাধিকার ও দখল সুরক্ষা</span>
+    </div>
+  </div>
+
+  <!-- জরুরি সতর্কতা -->
+  <h2>সতর্কতা</h2>
+  <div class="note">
+    <b>ভাগ ও মেয়াদ ভূমি সংস্কার আইন, ২০২৩ থেকে মিলিয়ে নিন</b>
+    ফসলের ভাগ, ৫ বছরের মেয়াদ, জমির সীমা, বিক্রির শর্ত এবং চুক্তি বাতিলের প্রক্রিয়া ভূমি সংস্কার আইন, ২০২৩ ও প্রযোজ্য বিধিমালা থেকে যাচাই করে নিন। জোরপূর্বক ফসল কাটা বা অবৈধভাবে দখলচ্যুত করা আইনত দণ্ডনীয় হতে পারে।
+  </div>
+  <div class="note-green">
+    <b>বিকল্প বিরোধ নিষ্পত্তি ও আইনি সহায়তা</b>
+    কৃষিজমি বা বর্গা সংক্রান্ত বিরোধে সময় ও খরচ বাঁচাতে নির্ধারিত কর্তৃপক্ষ, মধ্যস্থতা বা সরকারি লিগ্যাল এইড ও আইনজীবীর পরামর্শ নিন।
+  </div>
+
+  <!-- যা সঙ্গে রাখবেন -->
+  <h2>যা সঙ্গে রাখবেন</h2>
+  <ul class="docs">
+    <li>লিখিত বর্গা চুক্তিপত্র (যদি সম্পাদিত হয়ে থাকে)</li>
+    <li>জমির খতিয়ান, দাগ নম্বর ও হালনাগাদ ভূমি উন্নয়ন কর (খাজনা) দাখিলার কপি</li>
+    <li>ফসল ভাগের হিসাব, রসিদ বা লেনদেনের প্রমাণ ও স্থানীয় সাক্ষীর বিবরণ</li>
+    <li>উত্তরাধিকারসূত্রে অধিকারের ক্ষেত্রে ওয়ারিশ সনদ ও এনআইডি কপি</li>
+  </ul>
+
+  <!-- প্রযোজ্য আইন ও তথ্যসূত্র -->
+  <h2>প্রযোজ্য আইন ও তথ্যসূত্র</h2>
+  <div class="law-grid">
+    <div class="law-card">
+      <h3>ভূমি সংস্কার আইন, ২০২৩ (২০২৩ সনের ৩৭ নং আইন)</h3>
+      <p>বর্গাদার, বর্গা চুক্তি, ৫ বছরের মেয়াদ, ফসলের তিন ভাগের বণ্টন, চাষের খরচ, জমির সীমা এবং বর্গা অধিকার ও বিরোধ নিষ্পত্তির মূল আইন।</p>
+      <span class="badge">আইন নং ৩৭ (২০২৩)</span>
+    </div>
+    <div class="law-card">
+      <h3>সংশ্লিষ্ট ভূমি বিধি ও সরকারি তথ্যসূত্র</h3>
+      <p>সর্বশেষ সংশোধনী, প্রজ্ঞাপন ও আইনের পূর্ণাঙ্গ পাঠের জন্য <a href="https://bdlaws.minlaw.gov.bd/" target="_blank" rel="noopener"><u>bdlaws.minlaw.gov.bd</u></a>, ভূমি মন্ত্রণালয় ও লিগ্যাল এইড হটলাইন ১৬৬৯৯ থেকে নিশ্চিত হয়ে নিন।</p>
+      <span class="badge">হটলাইন ১৬১২২ ও ১৬৬৯৯</span>
+    </div>
+  </div>
+
+  <div class="cta">
+    <a href="index.html">মূল পাতা</a>
+    <a class="alt" href="aini-sohayota.html">আইনি সহায়তা গাইড</a>
+  </div>
+
+  <footer>
+    তথ্যসূত্র: ভূমি সংস্কার আইন, ২০২৩ (২০২৩ সনের ৩৭ নং আইন)। এটি সাধারণ তথ্য, কোনো আনুষ্ঠানিক আইনি পরামর্শ নয়। আইনজীবী বা সরকারি লিগ্যাল এইড (<a href="tel:16699">১৬৬৯৯</a>) থেকে নিশ্চিত হয়ে নিন।
+  </footer>
+</main>
+
+<script>
+/**
+ * চলমান জ্যামিতিক পলিগন ও সংযোগরেখা ক্যানভাস তৈরি করে
+ * @param {string} canvasId - ক্যানভাস এলিমেন্টের ID
+ * @param {number} count - জ্যামিতিক আকৃতির সংখ্যা
+ * @param {string} colorHex - RGB রঙের মান
+ * @param {number} lineAlpha - সংযোগরেখার স্বচ্ছতা
+ */
+function initGeometricCanvas(canvasId, count, colorHex, lineAlpha){
+  try{
+    const canvas = document.getElementById(canvasId);
+    if(!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if(!ctx) return;
+
+    let w = 0, h = 0;
+    const shapes = [];
+
+    function resize(){
+      const parent = canvas.parentElement;
+      const rect = parent ? parent.getBoundingClientRect() : { width: window.innerWidth, height: window.innerHeight };
+      w = canvas.width = Math.max(1, rect.width || window.innerWidth);
+      h = canvas.height = Math.max(1, rect.height || window.innerHeight);
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+
+    for(let i = 0; i < count; i++){
+      shapes.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        size: 6 + Math.random() * 14,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.015,
+        sides: [3, 4, 6][i % 3]
+      });
+    }
+
+    function drawPolygon(x, y, r, sides, angle){
+      ctx.beginPath();
+      for(let i = 0; i < sides; i++){
+        const a = angle + (i * Math.PI * 2) / sides;
+        const px = x + Math.cos(a) * r;
+        const py = y + Math.sin(a) * r;
+        if(i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.stroke();
+    }
+
+    function animate(){
+      ctx.clearRect(0, 0, w, h);
+
+      for(let i = 0; i < shapes.length; i++){
+        for(let j = i + 1; j < shapes.length; j++){
+          const dx = shapes[i].x - shapes[j].x;
+          const dy = shapes[i].y - shapes[j].y;
+          const dist = Math.hypot(dx, dy);
+          if(dist < 130){
+            ctx.strokeStyle = `rgba(${colorHex},${(1 - dist / 130) * lineAlpha})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(shapes[i].x, shapes[i].y);
+            ctx.lineTo(shapes[j].x, shapes[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      for(const s of shapes){
+        s.x += s.vx;
+        s.y += s.vy;
+        s.angle += s.spin;
+        if(s.x < -30) s.x = w + 30;
+        if(s.x > w + 30) s.x = -30;
+        if(s.y < -30) s.y = h + 30;
+        if(s.y > h + 30) s.y = -30;
+
+        ctx.strokeStyle = `rgba(${colorHex},0.35)`;
+        ctx.lineWidth = 1.2;
+        drawPolygon(s.x, s.y, s.size, s.sides, s.angle);
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  }catch(err){
+    console.error('Geometric canvas initialization failed:', err);
+  }
+}
+
+initGeometricCanvas('hero-canvas', 22, '242,193,78', 0.28);
+initGeometricCanvas('bg-geo', 18, '201,138,0', 0.14);
+
+// ইন্ট্রো স্প্ল্যাশ স্ক্রিন স্বয়ংক্রিয় ও স্কিপ বাটনের মাধ্যমে বন্ধ করার লজিক
+(function(){
+  try{
+    const intro = document.getElementById('intro-screen');
+    const skipBtn = document.getElementById('skip-intro');
+    if(!intro) return;
+
+    function closeIntro(){
+      if(intro.classList.contains('hide')) return;
+      intro.classList.add('hide');
+      setTimeout(function(){
+        if(intro && intro.parentNode) intro.remove();
+      }, 750);
+    }
+
+    const timer = setTimeout(closeIntro, 2600);
+    if(skipBtn){
+      skipBtn.addEventListener('click', function(){
+        clearTimeout(timer);
+        closeIntro();
+      });
+    }
+  }catch(err){
+    console.error('Intro screen error:', err);
+  }
+})();
+</script>
+</body>
+</html>
