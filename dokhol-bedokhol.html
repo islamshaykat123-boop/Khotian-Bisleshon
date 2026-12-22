@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="জমি দখল বা বেদখল হলে করণীয়, ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন ২০২৩, ফৌজদারি কার্যবিধির ১৪৫ ধারা, সুনির্দিষ্ট প্রতিকার আইনের ৮ ও ৯ ধারা ও আইনি প্রতিকারের বিস্তারিত বাংলা গাইড।">
+<meta name="theme-color" content="#0b1d36">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>জমি দখল বা বেদখল হলে: আইনি প্রতিকার ও ধাপসমূহ — ভূমি সহায়ক</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f4f7fb;
+  --surface:#ffffff;
+  --ink:#10223b;
+  --muted:#4e627b;
+  --line:#d5dfec;
+  --navy:#0b1d36;
+  --navy2:#13325b;
+  --navy-accent:#1c477e;
+  --green:#0d7a4e;
+  --green-soft:#e4f5ee;
+  --blue-soft:#ebf2fa;
+  --gold:#c98a00;
+  --gold-soft:#fff6df;
+  --gold-bright:#f2c14e;
+  --gold-light:#ffd670;
+  --shadow:0 2px 6px rgba(11,29,54,.05), 0 10px 26px rgba(11,29,54,.07);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#081221;
+    --surface:#0f1f36;
+    --ink:#edf3fb;
+    --muted:#9fb4ce;
+    --line:#203654;
+    --navy:#06101e;
+    --navy2:#122c4f;
+    --navy-accent:#1a3f70;
+    --green:#41c992;
+    --green-soft:#0e2e21;
+    --blue-soft:#142842;
+    --gold:#f2b632;
+    --gold-soft:#261f0f;
+    --gold-bright:#ffd166;
+    --gold-light:#ffe094;
+    --shadow:0 8px 28px rgba(0,0,0,.45);
+    color-scheme:dark
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#081221;
+  --surface:#0f1f36;
+  --ink:#edf3fb;
+  --muted:#9fb4ce;
+  --line:#203654;
+  --navy:#06101e;
+  --navy2:#122c4f;
+  --navy-accent:#1a3f70;
+  --green:#41c992;
+  --green-soft:#0e2e21;
+  --blue-soft:#142842;
+  --gold:#f2b632;
+  --gold-soft:#261f0f;
+  --gold-bright:#ffd166;
+  --gold-light:#ffe094;
+  --shadow:0 8px 28px rgba(0,0,0,.45);
+  color-scheme:dark
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;font-size:17px;line-height:1.7;-webkit-text-size-adjust:100%;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px;position:relative;z-index:2}
+h1,h2,h3{margin:0;line-height:1.35;font-weight:700}
+
+/* ========== INTRO OVERLAY (2.8s Navy & Gold Geometric) ========== */
+#intro-overlay{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:radial-gradient(circle at 50% 42%,#1a4475 0%,#0b1d36 56%,#050f1d 100%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  overflow:hidden;
+  transition:opacity .65s ease, visibility .65s ease, transform .65s ease;
+}
+#intro-overlay.hide{
+  opacity:0;
+  visibility:hidden;
+  transform:scale(1.04);
+  pointer-events:none;
+}
+.intro-grid{
+  position:absolute;
+  inset:-50%;
+  background-image:
+    linear-gradient(rgba(242,193,78,.09) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(242,193,78,.09) 1px,transparent 1px);
+  background-size:44px 44px;
+  transform:perspective(500px) rotateX(60deg);
+  animation:gridMove 4s linear infinite;
+}
+@keyframes gridMove{
+  from{transform:perspective(500px) rotateX(60deg) translateY(0)}
+  to{transform:perspective(500px) rotateX(60deg) translateY(44px)}
+}
+.intro-scene{
+  position:relative;
+  width:min(92vw,420px);
+  z-index:2;
+  text-align:center;
+}
+.geo-ring{
+  position:absolute;
+  left:50%;
+  top:50%;
+  border-radius:50%;
+  border:1.5px dashed rgba(242,193,78,.45);
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.geo-ring.r1{width:300px;height:300px;animation:spinCW 12s linear infinite}
+.geo-ring.r2{width:360px;height:360px;border-style:solid;border-color:rgba(242,193,78,.18);animation:spinCCW 18s linear infinite}
+@keyframes spinCW{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes spinCCW{to{transform:translate(-50%,-50%) rotate(-360deg)}}
+
+/* Intro SVG Animation */
+.bldg-svg{width:100%;height:auto;filter:drop-shadow(0 16px 32px rgba(0,0,0,.45))}
+.draw-line{stroke-dasharray:600;stroke-dashoffset:600;animation:drawIn 1.1s cubic-bezier(.22,.61,.36,1) forwards}
+.pop-in{opacity:0;transform-origin:center;animation:popIn .55s cubic-bezier(.34,1.56,.64,1) forwards}
+.d1{animation-delay:.25s}
+.d2{animation-delay:.55s}
+.d3{animation-delay:.85s}
+.d4{animation-delay:1.15s}
+@keyframes drawIn{to{stroke-dashoffset:0}}
+@keyframes popIn{
+  from{opacity:0;transform:scale(.75) translateY(10px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+.stamp-anim{
+  opacity:0;
+  transform-origin:310px 155px;
+  animation:stampSlam .45s cubic-bezier(.22,1,.36,1) 1.35s forwards;
+}
+@keyframes walkIn{
+  from{opacity:0;transform:translateX(-48px)}
+  to{opacity:1;transform:translateX(0)}
+}
+@keyframes stampSlam{
+  0%{opacity:0;transform:scale(2.4) rotate(-25deg)}
+  70%{opacity:1;transform:scale(.95) rotate(-8deg)}
+  100%{opacity:1;transform:scale(1) rotate(-10deg)}
+}
+.intro-title{
+  margin-top:10px;
+  font-size:24px;
+  font-weight:700;
+  color:var(--gold-bright);
+  letter-spacing:.3px;
+  opacity:0;
+  animation:fadeUp .6s ease .5s forwards;
+}
+.intro-sub{
+  margin-top:2px;
+  font-size:15px;
+  color:rgba(255,255,255,.88);
+  opacity:0;
+  animation:fadeUp .6s ease .85s forwards;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.intro-bar{
+  width:220px;
+  height:4px;
+  background:rgba(255,255,255,.16);
+  border-radius:99px;
+  margin:18px auto 0;
+  overflow:hidden;
+}
+.intro-bar span{
+  display:block;
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#c98a00,#ffd670,#c98a00);
+  animation:barFill 2.65s linear forwards;
+}
+@keyframes barFill{to{width:100%}}
+.skip-btn{
+  position:absolute;
+  top:calc(env(safe-area-inset-top,0px) + 16px);
+  right:18px;
+  z-index:3;
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(242,193,78,.5);
+  color:#ffd670;
+  font:inherit;
+  font-size:14px;
+  padding:5px 14px;
+  border-radius:999px;
+  cursor:pointer;
+}
+.skip-btn:hover{background:rgba(242,193,78,.22)}
+
+/* ========== HEADER & HERO (Balanced Navy-Gold Grading) ========== */
+.top{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(11,29,54,.96);
+  backdrop-filter:blur(8px);
+  color:#fff;
+  padding-top:env(safe-area-inset-top,0px);
+  border-bottom:1px solid rgba(242,193,78,.32);
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:21}
+.bar{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
+.bar a{padding:8px 12px;border-radius:8px;font-size:16px;color:#edf3fb}
+.bar a:hover{background:rgba(242,193,78,.15);color:#ffd670}
+.bar b{font-size:18px;color:var(--gold-bright)}
+
+.hero{
+  position:relative;
+  background:radial-gradient(circle at 82% 28%, rgba(242,193,78,.16) 0%, transparent 45%),
+             linear-gradient(135deg,#071426 0%,#0f2a4a 52%,#163b69 100%);
+  color:#fff;
+  padding:42px 0 74px;
+  overflow:hidden;
+  border-bottom:2px solid rgba(242,193,78,.28);
+}
+#hero-canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:1;
+  pointer-events:none;
+}
+.hero-grid{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:22px;
+}
+.hero-text{flex:1}
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 13px;
+  border-radius:999px;
+  background:rgba(242,193,78,.14);
+  border:1px solid rgba(242,193,78,.55);
+  color:#ffd670;
+  font-size:14px;
+  font-weight:600;
+  margin-bottom:12px;
+}
+.hero h1{
+  font-size:clamp(26px,5.2vw,40px);
+  color:#ffffff;
+  text-shadow:0 2px 12px rgba(0,0,0,.28);
+}
+.hero p{
+  margin:10px 0 0;
+  color:rgba(237,243,251,.92);
+  max-width:34em;
+  font-size:18px;
+}
+
+/* Mini animated shield/justice emblem inside Hero */
+.hero-art{
+  width:215px;
+  flex-shrink:0;
+  filter:drop-shadow(0 12px 24px rgba(0,0,0,.35));
+  animation:floatSlow 4.5s ease-in-out infinite;
+}
+@keyframes floatSlow{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+@media (max-width:680px){
+  .hero-grid{flex-direction:column;text-align:center}
+  .hero-art{width:170px}
+  .hero p{margin-inline:auto}
+}
+
+/* Main page subtle moving geometric background */
+#bg-geo{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.24;
+}
+main.wrap{position:relative;z-index:2}
+
+/* ========== POLISHED MAIN PAGE COLOR GRADING ========== */
+.sum{
+  margin-top:-44px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-top:4px solid var(--gold);
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  padding:20px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:14px;
+  text-align:center;
+  position:relative;
+  z-index:3;
+}
+.sum div{
+  border-radius:12px;
+  padding:14px 10px;
+  background:var(--blue-soft);
+  border:1px solid color-mix(in srgb,var(--navy-accent) 14%,transparent);
+}
+.sum small{display:block;color:var(--muted);font-size:14px;line-height:1.4;margin-bottom:4px}
+.sum strong{display:block;font-size:21px;line-height:1.35;color:var(--navy2)}
+@media (prefers-color-scheme:dark){.sum strong{color:#eaf2fc}}
+.sum .tot{
+  background:var(--green-soft);
+  border-color:color-mix(in srgb,var(--green) 24%,transparent);
+}
+.sum .tot strong{color:var(--green)}
+
+h2{
+  font-size:25px;
+  margin:42px 0 8px;
+  color:var(--navy);
+}
+@media (prefers-color-scheme:dark){h2{color:var(--gold-bright)}}
+h2::after{
+  content:"";
+  display:block;
+  width:62px;
+  height:4px;
+  border-radius:2px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-bright));
+  margin-top:8px;
+}
+.sub{color:var(--muted);margin:8px 0 20px;font-size:17px}
+
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{
+  position:relative;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-left:5px solid var(--navy-accent);
+  border-radius:14px;
+  padding:16px 18px 16px 66px;
+  margin-bottom:13px;
+  counter-increment:s;
+  box-shadow:0 2px 6px rgba(11,29,54,.03);
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.steps li:hover{
+  transform:translateX(4px);
+  border-left-color:var(--gold);
+  box-shadow:var(--shadow);
+}
+.steps li::before{
+  content:counter(s,bengali);
+  position:absolute;
+  left:15px;
+  top:16px;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--navy),var(--navy-accent));
+  color:var(--gold-light);
+  border:1.5px solid rgba(242,193,78,.55);
+  display:grid;
+  place-items:center;
+  font-weight:700;
+  font-size:17px;
+}
+.steps b{display:block;color:var(--ink);font-size:18px;margin-bottom:2px}
+.steps span.t{color:var(--muted);font-size:16px}
+.steps a{color:var(--navy-accent);font-weight:600}
+@media (prefers-color-scheme:dark){.steps a{color:var(--gold-bright)}}
+.steps a:hover{color:var(--gold)}
+
+.tbl-wrap{overflow-x:auto;border-radius:14px;box-shadow:var(--shadow);margin:14px 0}
+.tbl{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);min-width:560px}
+.tbl th,.tbl td{padding:12px 15px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:15.5px}
+.tbl th{background:var(--blue-soft);color:var(--navy);font-weight:700}
+@media (prefers-color-scheme:dark){.tbl th{color:var(--gold-bright)}}
+.tbl tr:last-child td{border-bottom:0}
+
+.docs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.docs li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 44px;position:relative;font-size:16px}
+.docs li::before{content:"✓";position:absolute;left:14px;top:12px;color:var(--green);font-weight:700}
+
+.law-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.law-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-top:3px solid var(--navy-accent);
+  border-radius:14px;
+  padding:16px 18px;
+  box-shadow:0 2px 8px rgba(11,29,54,.04);
+}
+.law-card h3{font-size:18px;color:var(--navy2);margin-bottom:6px}
+@media (prefers-color-scheme:dark){.law-card h3{color:var(--gold-bright)}}
+.law-card p{margin:0;color:var(--muted);font-size:15.5px}
+.law-card .badge{
+  display:inline-block;
+  margin-top:8px;
+  font-size:13.5px;
+  font-weight:600;
+  padding:2px 10px;
+  border-radius:999px;
+  background:var(--gold-soft);
+  color:var(--gold);
+  border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);
+}
+
+.note{
+  background:var(--gold-soft);
+  border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);
+  border-left:5px solid var(--gold);
+  border-radius:13px;
+  padding:14px 18px;
+  margin:14px 0;
+  color:var(--ink);
+}
+.note b{
+  display:block;
+  color:#8f6000;
+  margin-bottom:3px;
+}
+@media (prefers-color-scheme:dark){.note b{color:var(--gold-bright)}}
+
+.note-green{
+  background:var(--green-soft);
+  border:1px solid color-mix(in srgb,var(--green) 35%,transparent);
+  border-left:5px solid var(--green);
+  border-radius:13px;
+  padding:14px 18px;
+  margin:14px 0;
+  color:var(--ink);
+}
+.note-green b{display:block;color:var(--green);margin-bottom:3px}
+
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0}
+.cta a{
+  padding:12px 22px;
+  border-radius:10px;
+  font-weight:600;
+  background:linear-gradient(135deg,var(--navy),var(--navy-accent));
+  color:var(--gold-light);
+  border:1px solid rgba(242,193,78,.45);
+  box-shadow:0 4px 12px rgba(11,29,54,.14);
+  transition:transform .18s,filter .2s;
+}
+.cta a.alt{
+  background:var(--surface);
+  color:var(--navy2);
+  border:1px solid var(--line);
+  box-shadow:none;
+}
+@media (prefers-color-scheme:dark){.cta a.alt{color:var(--ink)}}
+.cta a:hover{transform:translateY(-2px);filter:brightness(1.06)}
+
+footer{
+  margin-top:34px;
+  padding:22px 0 38px;
+  color:var(--muted);
+  font-size:15px;
+  border-top:1px solid var(--line);
+}
+footer a{color:var(--navy-accent);text-decoration:underline}
+@media (prefers-color-scheme:dark){footer a{color:var(--gold-bright)}}
+
+@counter-style bengali{system:numeric;symbols:"০" "১" "২" "৩" "৪" "৫" "৬" "৭" "৮" "৯"}
+@media (max-width:680px){.sum{grid-template-columns:1fr}.docs{grid-template-columns:1fr}.law-grid{grid-template-columns:1fr}.sum strong{font-size:20px}}
+@media print{.top,body::before,.cta,#intro-overlay,#hero-canvas,#bg-geo{display:none}}
+@media (prefers-reduced-motion:reduce){
+  #intro-overlay{display:none}
+  .hero-art,.geo-ring,.intro-grid{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 2.8 Second Geometric Intro ===== -->
+<div id="intro-overlay" role="dialog" aria-label="ভূমি আইন ও দখল সুরক্ষা অ্যানিমেশন ইন্ট্রো">
+  <div class="intro-grid"></div>
+  <button type="button" class="skip-btn" id="skip-intro">স্কিপ করুন ✕</button>
+
+  <div class="intro-scene">
+    <div class="geo-ring r1"></div>
+    <div class="geo-ring r2"></div>
+
+    <!-- Animated Story SVG: You arrive at your land, someone else is occupying it -->
+    <svg class="bldg-svg" viewBox="0 0 420 245" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Ground & Land Plot (Perspective Parallelogram) -->
+      <line x1="15" y1="205" x2="405" y2="205" stroke="rgba(242,193,78,.35)" stroke-width="2"/>
+      <polygon points="85,198 375,198 345,148 125,148" fill="#13325b" stroke="#f2c14e" stroke-width="2.2" class="draw-line"/>
+      <!-- Land plot diagonal texture lines -->
+      <line x1="165" y1="148" x2="135" y2="198" stroke="rgba(242,193,78,.22)" stroke-width="1.2"/>
+      <line x1="225" y1="148" x2="205" y2="198" stroke="rgba(242,193,78,.22)" stroke-width="1.2"/>
+      <line x1="285" y1="148" x2="275" y2="198" stroke="rgba(242,193,78,.22)" stroke-width="1.2"/>
+
+      <!-- Boundary Pillars -->
+      <rect x="119" y="136" width="8" height="16" rx="1" fill="#f2c14e" class="pop-in d1"/>
+      <rect x="342" y="136" width="8" height="16" rx="1" fill="#f2c14e" class="pop-in d1"/>
+      <rect x="80" y="186" width="9" height="18" rx="1" fill="#f2c14e" class="pop-in d1"/>
+      <rect x="370" y="186" width="9" height="18" rx="1" fill="#f2c14e" class="pop-in d1"/>
+
+      <!-- Plot Label -->
+      <text x="235" y="182" text-anchor="middle" fill="rgba(255,214,112,.85)" font-family="Hind Siliguri, sans-serif" font-size="11.5" font-weight="600" class="pop-in d1">আপনার জমি</text>
+
+      <!-- Small Illegal Fence / Gate on the Land -->
+      <g class="pop-in d1">
+        <line x1="158" y1="142" x2="158" y2="165" stroke="#ff6b6b" stroke-width="2.5"/>
+        <line x1="188" y1="142" x2="188" y2="165" stroke="#ff6b6b" stroke-width="2.5"/>
+        <line x1="154" y1="148" x2="192" y2="148" stroke="#ff6b6b" stroke-width="2"/>
+        <line x1="154" y1="157" x2="192" y2="157" stroke="#ff6b6b" stroke-width="2"/>
+      </g>
+
+      <!-- Occupier (Sitting on a chair inside the land) -->
+      <g class="pop-in d2">
+        <!-- Chair / Stool -->
+        <line x1="262" y1="158" x2="296" y2="158" stroke="#ffd670" stroke-width="3" stroke-linecap="round"/>
+        <line x1="268" y1="158" x2="265" y2="178" stroke="#ffd670" stroke-width="2"/>
+        <line x1="290" y1="158" x2="293" y2="178" stroke="#ffd670" stroke-width="2"/>
+        <!-- Sitting Person (Red/Gold theme = Occupier) -->
+        <circle cx="279" cy="116" r="10" fill="#ff6b6b" stroke="#fff" stroke-width="1.5"/>
+        <!-- Torso -->
+        <path d="M268 128 Q279 124 290 128 L292 156 L266 156 Z" fill="#d94848" stroke="#fff" stroke-width="1.2"/>
+        <!-- Crossed/Sitting Legs -->
+        <path d="M268 156 L252 174 M289 156 L296 174" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <!-- Folded Arms -->
+        <path d="M266 135 L292 135" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+        <!-- Speech / Tag Bubble above Occupier -->
+        <rect x="232" y="72" width="96" height="28" rx="6" fill="#d94848" stroke="#ffd670" stroke-width="1.6"/>
+        <polygon points="274,100 284,100 279,107" fill="#d94848"/>
+        <text x="280" y="90" text-anchor="middle" fill="#fff" font-family="Hind Siliguri, sans-serif" font-size="11" font-weight="700">অবৈধ দখলদার</text>
+      </g>
+
+      <!-- You (Owner walking in from the left with Deed Paper) -->
+      <g style="opacity:0;animation:walkIn 1.1s cubic-bezier(.22,.61,.36,1) .4s forwards;">
+        <!-- Head -->
+        <circle cx="58" cy="126" r="10" fill="#41c992" stroke="#fff" stroke-width="1.5"/>
+        <!-- Body -->
+        <path d="M48 138 Q58 134 68 138 L70 172 L46 172 Z" fill="#0d7a4e" stroke="#fff" stroke-width="1.2"/>
+        <!-- Legs walking -->
+        <line x1="53" y1="172" x2="45" y2="198" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <line x1="63" y1="172" x2="72" y2="198" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <!-- Arm holding deed document -->
+        <line x1="66" y1="145" x2="84" y2="138" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+        <rect x="81" y="124" width="18" height="22" rx="2" fill="#fff6df" stroke="#f2c14e" stroke-width="1.4" transform="rotate(-10 81 124)"/>
+        <line x1="84" y1="131" x2="94" y2="129" stroke="#0b1d36" stroke-width="1.3"/>
+        <line x1="85" y1="136" x2="95" y2="134" stroke="#0b1d36" stroke-width="1.3"/>
+        <!-- Owner Label -->
+        <rect x="22" y="84" width="76" height="24" rx="5" fill="#0d7a4e" stroke="#ffd670" stroke-width="1.4"/>
+        <text x="60" y="100" text-anchor="middle" fill="#fff" font-family="Hind Siliguri, sans-serif" font-size="10.5" font-weight="700">আপনি (মালিক)</text>
+      </g>
+
+      <!-- Warning / Shock Icon between them -->
+      <g class="stamp-anim" style="transform-origin:178px 104px;">
+        <circle cx="178" cy="104" r="18" fill="#c98a00" stroke="#ffd670" stroke-width="2"/>
+        <text x="178" y="111" text-anchor="middle" fill="#0b1d36" font-family="Hind Siliguri, sans-serif" font-size="22" font-weight="700">!</text>
+      </g>
+    </svg>
+
+    <div class="intro-title">আপনার জমি অন্যজন দখল করে বসে আছে?</div>
+    <div class="intro-sub">আইন হাতে না নিয়ে জানুন সঠিক ও দ্রুত আইনি প্রতিকার</div>
+    <div class="intro-bar"><span></span></div>
+  </div>
+</div>
+
+<!-- Subtle Moving Geometric Background on Main Page -->
+<canvas id="bg-geo" aria-hidden="true"></canvas>
+
+<header class="top"><div class="wrap bar"><a href="index.html">← ভূমি সহায়ক</a><b>দখল ও বেদখল</b></div></header>
+
+<section class="hero">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <div class="hero-badge">◆ ভূমি আইন ও প্রতিকার গাইড</div>
+      <h1>জমি দখল বা বেদখল হলে: আইনি প্রতিকার ও ধাপসমূহ</h1>
+      <p>অবৈধভাবে জমি দখলচ্যুত হলে, হুমকি থাকলে বা জাল দলিলের মাধ্যমে দখলের চেষ্টা হলে সরকারি আইন অনুযায়ী করণীয়।</p>
+    </div>
+    <!-- Moving Geometric Legal Shield Emblem in Hero -->
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="15" y1="132" x2="205" y2="132" stroke="#f2c14e" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M110 18 L170 42 V84 C170 112 142 126 110 138 C78 126 50 112 50 84 V42 Z" fill="#071426" fill-opacity=".9" stroke="#f2c14e" stroke-width="2.2"/>
+        <path d="M110 30 L156 49 V82 C156 103 134 115 110 125 C86 115 64 103 64 82 V49 Z" fill="#163b69" fill-opacity=".55" stroke="rgba(242,193,78,.5)" stroke-width="1.2"/>
+        <!-- Scales of justice -->
+        <line x1="110" y1="48" x2="110" y2="104" stroke="#ffd670" stroke-width="2.5"/>
+        <line x1="80" y1="62" x2="140" y2="62" stroke="#ffd670" stroke-width="2.5"/>
+        <path d="M80 62 L70 86 H90 Z" fill="rgba(242,193,78,.28)" stroke="#ffd670" stroke-width="1.4"/>
+        <path d="M140 62 L130 86 H150 Z" fill="rgba(242,193,78,.28)" stroke="#ffd670" stroke-width="1.4"/>
+        <rect x="92" y="102" width="36" height="6" rx="3" fill="#ffd670"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="sum" role="group" aria-label="এক নজরে">
+    <div><small>জরুরি ঝুঁকি থাকলে</small><strong>৯৯৯ নম্বরে কল করুন</strong></div>
+    <div><small>দ্রুত দখল উদ্ধার</small><strong>ধারা ৮ (ম্যাজিস্ট্রেট)</strong></div>
+    <div class="tot"><small>বিনামূল্যে আইনি সহায়তা</small><strong>লিগ্যাল এইড: ১৬৪৩০</strong></div>
+  </div>
+
+  <div class="note">
+    <b>জরুরি সতর্কতা: নিজে আইন হাতে তুলে নেবেন না</b>
+    মারামারি, ভাঙচুর বা প্রাণের ঝুঁকি থাকলে প্রথমেই জাতীয় জরুরি সেবা <strong>৯৯৯</strong>-এ ফোন করুন এবং নিকটস্থ থানায় জানান। নিজে জোর করে দখল নিতে গেলে ফৌজদারি মামলার আসামি হওয়ার ঝুঁকি থাকে।
+  </div>
+
+  <h2 id="steps">তাৎক্ষণিকভাবে যা করবেন</h2>
+  <p class="sub">জমি বেদখল হলে বা বেদখলের চেষ্টা দেখলে সময় নষ্ট না করে নিচের ধাপগুলো অনুসরণ করুন।</p>
+  <ol class="steps">
+    <li>
+      <b>মালিকানার কাগজপত্র গুছিয়ে রাখুন</b>
+      <span class="t">সর্বশেষ ও পূর্ববর্তী দলিল, খতিয়ান (সিএস, এসএ, আরএস/বিএস), নামজারি খতিয়ান, ডিসিআর ও হালনাগাদ খাজনার দাখিলার মূল কপি ও ফটোকপি আলাদা ফাইলে সংরক্ষণ করুন।</span>
+    </li>
+    <li>
+      <b>প্রমাণ সংগ্রহ ও তারিখ লিখে রাখুন</b>
+      <span class="t">ঘটনার তারিখ ও সময়, কারা দখল করেছে বা হুমকি দিয়েছে তাদের নাম-ঠিকানা, ঘটনাস্থলের ছবি ও ভিডিও এবং প্রত্যক্ষদর্শী সাক্ষীদের নাম ও মোবাইল নম্বর নোট করুন।</span>
+    </li>
+    <li>
+      <b>নিকটস্থ থানায় সাধারণ ডায়েরি (জিডি) করুন</b>
+      <span class="t">ভবিষ্যতে হুমকি বা দখলচ্যুতির আশঙ্কা থাকলে থানায় জিডি করে কপি ও জিডি নম্বর সংগ্রহ করুন। সরাসরি হামলা বা ভাঙচুর হলে এজাহার (এফআইআর) দায়ের করুন।</span>
+    </li>
+    <li>
+      <b>সঠিক আইনি পথ বেছে নিন</b>
+      <span class="t">ঘটনার ধরন ও সময়কাল অনুযায়ী এক্সিকিউটিভ ম্যাজিস্ট্রেটের কাছে আবেদন, ফৌজদারি কার্যবিধির ১৪৫ ধারা, অথবা দেওয়ানি আদালতে মামলা করুন।</span>
+    </li>
+  </ol>
+
+  <h2 id="act-2023">ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন, ২০২৩</h2>
+  <p class="sub">সরকারি গেজেট অনুযায়ী এই আইনের গুরুত্বপূর্ণ ধারাসমূহ অবৈধ দখল, জালিয়াতি ও প্রতারণার বিরুদ্ধে সরাসরি শাস্তি ও দ্রুত প্রতিকার নিশ্চিত করে।</p>
+
+  <div class="law-grid">
+    <div class="law-card">
+      <h3>ধারা ৪: ভূমি সংক্রান্ত প্রতারণা</h3>
+      <p>অন্যের জমি নিজের বলে বিক্রি বা হস্তান্তর করা, তথ্য গোপন করে দলিল সম্পাদন করা বা প্রতারণামূলকভাবে জমি দখলের চেষ্টা করা দণ্ডনীয় অপরাধ।</p>
+      <span class="badge">সর্বোচ্চ ৭ বছর কারাদণ্ড ও অর্থদণ্ড</span>
+    </div>
+    <div class="law-card">
+      <h3>ধারা ৫: ভূমি সংক্রান্ত জালিয়াতি</h3>
+      <p>ভুয়া দলিল, জাল খতিয়ান, জাল স্বাক্ষর বা জাল সিল তৈরি করে কোনো জমির মালিকানা দাবি বা হস্তান্তর করা।</p>
+      <span class="badge">সর্বোচ্চ ৭ বছর কারাদণ্ড ও অর্থদণ্ড</span>
+    </div>
+    <div class="law-card">
+      <h3>ধারা ৭: অবৈধ দখল ও হস্তক্ষেপ</h3>
+      <p>বৈধ দলিল বা আদালতের আদেশ ছাড়া কোনো ব্যক্তির দখলকৃত জমি থেকে তাকে উচ্ছেদ করা বা জোরপূর্বক দখল বজায় রাখা।</p>
+      <span class="badge">সর্বোচ্চ ২ বছর কারাদণ্ড ও অর্থদণ্ড</span>
+    </div>
+    <div class="law-card">
+      <h3>ধারা ৮: অবৈধ দখল পুনরুদ্ধার</h3>
+      <p>আদালত বা উপযুক্ত কর্তৃপক্ষের আদেশ ছাড়া দখলচ্যুত হলে এক্সিকিউটিভ ম্যাজিস্ট্রেটের কাছে আবেদন করা যায়। আইনানুগভাবে দখল পুনরুদ্ধারের প্রক্রিয়া দ্রুত সম্পন্ন হয়।</p>
+      <span class="badge">৩ মাসের মধ্যে নিষ্পত্তির বিধান</span>
+    </div>
+    <div class="law-card">
+      <h3>ধারা ১৩: সীমানা চিহ্ন নষ্ট করা</h3>
+      <p>জমির আইল, পিলার বা সরকারি জরিপকৃত সীমানা চিহ্ন ইচ্ছাকৃতভাবে সরানো বা নষ্ট করা।</p>
+      <span class="badge">সর্বোচ্চ ২ বছর কারাদণ্ড ও অর্থদণ্ড</span>
+    </div>
+    <div class="law-card">
+      <h3>ধারা ১৬: দখলদারের বিরুদ্ধে ক্ষতিপূরণ</h3>
+      <p>অবৈধ দখল বা অপরাধের কারণে প্রকৃত মালিকের ফসল, স্থাপনা বা আর্থিক ক্ষতি হলে আদালত ক্ষতিপূরণের আদেশ দিতে পারেন।</p>
+      <span class="badge">অর্থদণ্ড ও ক্ষতিপূরণ বিধান</span>
+    </div>
+  </div>
+
+  <h2 id="compare">কোন পরিস্থিতিতে কোন আইনে যাবেন</h2>
+  <p class="sub">আপনার সমস্যার ধরন ও সময় অনুযায়ী কোন আদালতে বা কর্তৃপক্ষের কাছে আবেদন করবেন তার তুলনামূলক তালিকা।</p>
+
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>আইন ও ধারা</th>
+          <th>কখন প্রযোজ্য</th>
+          <th>কোথায় আবেদন করবেন</th>
+          <th>সময়সীমা ও মূল লক্ষ্য</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন, ২০২৩ (ধারা ৮)</strong></td>
+          <td>বৈধ মালিককে জোরপূর্বক বা বেআইনিভাবে দখলচ্যুত করা হলে</td>
+          <td>এক্সিকিউটিভ ম্যাজিস্ট্রেট (জেলা প্রশাসক / ইউএনও)</td>
+          <td>দ্রুত দখল পুনরুদ্ধার (৩ মাসের মধ্যে নিষ্পত্তি)</td>
+        </tr>
+        <tr>
+          <td><strong>ফৌজদারি কার্যবিধি, ১৮৯৮ (ধারা ১৪৫)</strong></td>
+          <td>জমি নিয়ে দুপক্ষের মধ্যে শান্তিভঙ্গ বা রক্তপাতের আশঙ্কা থাকলে</td>
+          <td>নির্বাহী ম্যাজিস্ট্রেট আদালত</td>
+          <td>ঘটনার ২ মাসের মধ্যে দখল সংক্রান্ত অন্তর্বর্তীকালীন আদেশ</td>
+        </tr>
+        <tr>
+          <td><strong>সুনির্দিষ্ট প্রতিকার আইন, ১৮৭৭ (ধারা ৯)</strong></td>
+          <td>মালিকানার প্রশ্ন নয়, কেবল জোরপূর্বক বেদখল হলে</td>
+          <td>দেওয়ানি আদালত (সহকারী জজ)</td>
+          <td>বেদখলের ৬ মাসের মধ্যে মামলা (দ্রুত দখল ফেরত)</td>
+        </tr>
+        <tr>
+          <td><strong>সুনির্দিষ্ট প্রতিকার আইন, ১৮৭৭ (ধারা ৮ ও ৪২)</strong></td>
+          <td>মালিকানা নিয়ে বিরোধ থাকলে ও দীর্ঘদিন বেদখল থাকলে</td>
+          <td>দেওয়ানি আদালত</td>
+          <td>স্বত্ব ঘোষণা ও দখল উদ্ধার (তামাদি আইন অনুযায়ী সাধারণত ১২ বছর)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="docs">আবেদনের সঙ্গে যেসব কাগজপত্র প্রয়োজন হবে</h2>
+  <ul class="docs">
+    <li>মূল দলিল বা সার্টিফাইড কপি</li>
+    <li>সিএস, এসএ, আরএস/বিএস খতিয়ানের কপি</li>
+    <li>নামজারি (মিউটেশন) খতিয়ান ও ডিসিআর</li>
+    <li>হালনাগাদ ভূমি উন্নয়ন কর (খাজনা) রশিদ</li>
+    <li>থানার জিডি বা এজাহারের কপি (যদি থাকে)</li>
+    <li>বেদখলের ছবি, ভিডিও ও সাক্ষীর তালিকা</li>
+    <li>আবেদনকারীর জাতীয় পরিচয়পত্র (এনআইডি)</li>
+    <li>মৌজা ম্যাপ বা চৌহদ্দির বিবরণ</li>
+  </ul>
+
+  <div class="note-green">
+    <b>সরকারি বিনামূল্যে আইনি সহায়তা (লিগ্যাল এইড)</b>
+    আর্থিকভাবে অসচ্ছল হলে জেলা লিগ্যাল এইড অফিসে বিনামূল্যে সরকারি আইনজীবীর সহায়তা পাওয়া যায়। যেকোনো প্রশ্ন বা পরামর্শের জন্য জাতীয় লিগ্যাল এইড হেল্পলাইন <strong>১৬৪৩০</strong> নম্বরে কল করুন।
+  </div>
+
+  <div class="cta">
+    <a href="abedon-maker.html">আবেদনের খসড়া বানান</a>
+    <a class="alt" href="index.html">মূল পাতায় ফিরুন</a>
+  </div>
+
+  <footer>
+    সরকারি তথ্যসূত্র:
+    <a href="https://bdlaws.minlaw.gov.bd/act-details-1454.html" target="_blank" rel="noopener">ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন, ২০২৩</a> •
+    <a href="https://bdlaws.minlaw.gov.bd/act-details-75.html" target="_blank" rel="noopener">ফৌজদারি কার্যবিধি, ১৮৯৮ (ধারা ১৪৫)</a> •
+    <a href="https://bdlaws.minlaw.gov.bd/act-details-36.html" target="_blank" rel="noopener">সুনির্দিষ্ট প্রতিকার আইন, ১৮৭৭ (ধারা ৮, ৯ ও ৪২)</a>
+    <br>সর্বশেষ তথ্য যাচাই: ২২ ডিসেম্বর ২০২৬। এই পেজটি শুধুমাত্র সাধারণ আইনি সচেতনতার জন্য তৈরি, এটি কোনো আনুষ্ঠানিক আইনি পরামর্শ নয়। মামলার আগে একজন অভিজ্ঞ আইনজীবী বা সরকারি লিগ্যাল এইড অফিসের পরামর্শ নিন।
+  </footer>
+</main>
+
+<script>
+// 1) Intro Overlay Dismiss (2.8 seconds)
+(function(){
+  const overlay = document.getElementById('intro-overlay');
+  const skipBtn = document.getElementById('skip-intro');
+  if(!overlay) return;
+  const closeIntro = () => overlay.classList.add('hide');
+  const timer = setTimeout(closeIntro, 2800);
+  if(skipBtn){
+    skipBtn.addEventListener('click', () => {
+      clearTimeout(timer);
+      closeIntro();
+    });
+  }
+})();
+
+// 2) Reusable Navy & Gold Moving Geometric Canvas Animation
+function initGeometricCanvas(canvasId, count, colorHex, lineAlpha){
+  const canvas = document.getElementById(canvasId);
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w, h, shapes = [];
+
+  function resize(){
+    const rect = canvas.parentElement.getBoundingClientRect();
+    w = canvas.width = rect.width || window.innerWidth;
+    h = canvas.height = rect.height || window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for(let i = 0; i < count; i++){
+    shapes.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      size: 6 + Math.random() * 14,
+      angle: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.015,
+      sides: [3, 4, 6][i % 3]
+    });
+  }
+
+  function drawPolygon(x, y, r, sides, angle){
+    ctx.beginPath();
+    for(let i = 0; i < sides; i++){
+      const a = angle + (i * Math.PI * 2) / sides;
+      const px = x + Math.cos(a) * r;
+      const py = y + Math.sin(a) * r;
+      if(i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.stroke();
+  }
+
+  function animate(){
+    ctx.clearRect(0, 0, w, h);
+
+    for(let i = 0; i < shapes.length; i++){
+      for(let j = i + 1; j < shapes.length; j++){
+        const dx = shapes[i].x - shapes[j].x;
+        const dy = shapes[i].y - shapes[j].y;
+        const dist = Math.hypot(dx, dy);
+        if(dist < 130){
+          ctx.strokeStyle = `rgba(${colorHex},${(1 - dist / 130) * lineAlpha})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(shapes[i].x, shapes[i].y);
+          ctx.lineTo(shapes[j].x, shapes[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    for(const s of shapes){
+      s.x += s.vx;
+      s.y += s.vy;
+      s.angle += s.spin;
+      if(s.x < -30) s.x = w + 30;
+      if(s.x > w + 30) s.x = -30;
+      if(s.y < -30) s.y = h + 30;
+      if(s.y > h + 30) s.y = -30;
+
+      ctx.strokeStyle = `rgba(${colorHex},0.35)`;
+      ctx.lineWidth = 1.2;
+      drawPolygon(s.x, s.y, s.size, s.sides, s.angle);
+    }
+
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+
+initGeometricCanvas('hero-canvas', 22, '242,193,78', 0.28);
+initGeometricCanvas('bg-geo', 18, '201,138,0', 0.14);
+</script>
+</body>
+</html>

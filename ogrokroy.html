@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="অগ্রক্রয় (প্রি-এমশন) কী, কৃষি ও অকৃষি জমিতে কে আবেদন করতে পারবেন, সময়সীমা, আদালতের ধাপ ও সরকারি আইনের বিস্তারিত।">
+<meta name="theme-color" content="#0b1b32">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>অগ্রক্রয় (প্রি-এমশন): সহ-শরিকের অধিকার ও আইনি ধাপ — ভূমি সহায়ক</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f4f6fa;--surface:#fff;--ink:#102136;--muted:#53657d;--line:#d8e1ed;
+  --navy:#0b1b32;--navy2:#142f56;--navy-deep:#071222;
+  --gold:#c99a1e;--gold-light:#f2cf66;--gold-soft:#fbf3dc;
+  --green:#0d7a4e;--green-soft:#e2f4ec;--blue-soft:#e7eef8;
+  --shadow:0 2px 6px rgba(11,27,50,.06),0 10px 28px rgba(11,27,50,.10);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#08101c;--surface:#101c2f;--ink:#e8eef7;--muted:#9db0c9;--line:#22344f;
+    --navy:#071222;--navy2:#132c52;--gold:#e6bd4f;--gold-light:#f7dc84;--gold-soft:#261f0e;
+    --green:#3fc48c;--green-soft:#12301f;--blue-soft:#14253f;--shadow:0 10px 28px rgba(0,0,0,.45);color-scheme:dark
+  }
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;font-size:17px;line-height:1.7;-webkit-text-size-adjust:100%;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px;position:relative;z-index:2}
+h1,h2,h3{margin:0;line-height:1.35;font-weight:700}
+
+/* ===== INTRO SPLASH SCREEN (Pre-emption Custom Animation) ===== */
+#intro-screen{
+  position:fixed;inset:0;z-index:9999;
+  background:radial-gradient(circle at center,#142f56 0%,#0b1b32 60%,#050d18 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#fff;text-align:center;padding:24px;
+  transition:opacity .7s ease,visibility .7s ease;
+  overflow:hidden;
+}
+#intro-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-bg-grid{
+  position:absolute;inset:-40px;
+  background-image:
+    linear-gradient(to right, rgba(242,207,102,.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242,207,102,.08) 1px, transparent 1px);
+  background-size:48px 48px;
+  animation:panGrid 6s linear infinite;
+}
+.intro-geo-wrap{position:relative;width:200px;height:200px;margin-bottom:22px}
+.intro-svg{width:100%;height:100%;overflow:visible}
+.plot-outer{
+  fill:rgba(201,154,30,.08);
+  stroke:var(--gold-light);
+  stroke-width:2.5;
+  stroke-dasharray:520;
+  stroke-dashoffset:520;
+  animation:drawPlot 1.3s cubic-bezier(.22,1,.36,1) forwards;
+}
+.plot-share-claim{
+  fill:rgba(242,207,102,.28);
+  stroke:var(--gold-light);
+  stroke-width:2;
+  opacity:0;
+  transform-origin:132px 100px;
+  animation:claimPulse 1.4s .7s ease forwards;
+}
+.plot-divider{
+  stroke:#fff;
+  stroke-width:2;
+  stroke-dasharray:120;
+  stroke-dashoffset:120;
+  animation:drawPlot .9s .4s ease forwards;
+}
+.priority-arrow{
+  fill:none;
+  stroke:var(--gold-light);
+  stroke-width:3;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-dasharray:80;
+  stroke-dashoffset:80;
+  animation:drawPlot .8s 1s ease forwards;
+}
+.plot-ring{
+  fill:none;
+  stroke:rgba(242,207,102,.32);
+  stroke-width:1.4;
+  stroke-dasharray:8 6;
+  transform-origin:100px 100px;
+  animation:spinSlow 14s linear infinite;
+}
+.intro-badge{
+  display:inline-block;
+  border:1px solid rgba(242,207,102,.55);
+  background:rgba(201,154,30,.14);
+  color:var(--gold-light);
+  padding:4px 14px;border-radius:999px;
+  font-size:14px;font-weight:600;letter-spacing:.3px;
+  margin-bottom:10px;
+  opacity:0;transform:translateY(12px);
+  animation:fadeUp .6s .4s ease forwards;
+}
+.intro-title{
+  font-size:clamp(24px,5vw,34px);
+  color:#fff;
+  margin:0;
+  opacity:0;transform:translateY(14px);
+  animation:fadeUp .7s .65s ease forwards;
+}
+.intro-sub{
+  color:#d9c896;font-size:16px;margin:8px 0 0;
+  opacity:0;transform:translateY(14px);
+  animation:fadeUp .7s .9s ease forwards;
+}
+.intro-bar{
+  width:200px;height:3px;border-radius:99px;
+  background:rgba(255,255,255,.15);
+  margin-top:24px;overflow:hidden;
+}
+.intro-bar span{
+  display:block;height:100%;width:0%;
+  background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  animation:loadBar 2.6s linear forwards;
+}
+.skip-btn{
+  position:absolute;bottom:24px;right:24px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(242,207,102,.4);
+  color:var(--gold-light);
+  padding:6px 14px;border-radius:8px;
+  font:inherit;font-size:14px;cursor:pointer;
+}
+.skip-btn:hover{background:rgba(242,207,102,.2)}
+
+/* ===== MAIN PAGE MOVING GEOMETRY ===== */
+.top{position:sticky;top:0;z-index:20;background:rgba(11,27,50,.96);backdrop-filter:blur(6px);color:#fff;border-bottom:1px solid rgba(242,207,102,.28);padding-top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:21}
+.bar{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
+.bar a{padding:8px 12px;border-radius:8px;font-size:16px;color:var(--gold-light)}
+.bar a:hover{background:rgba(242,207,102,.12)}
+.bar b{font-size:18px;letter-spacing:.2px}
+
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#071222 0%,#0b1b32 45%,#173866 100%);
+  color:#fff;padding:42px 0 74px;
+  border-bottom:2px solid rgba(242,207,102,.35);
+}
+.hero-geo-layer{
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;
+}
+.hero-grid{
+  position:absolute;inset:-60px;
+  background-image:
+    linear-gradient(to right, rgba(242,207,102,.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242,207,102,.07) 1px, transparent 1px);
+  background-size:44px 44px;
+  animation:panGrid 18s linear infinite;
+}
+.geo-shape{
+  position:absolute;
+  border:1.5px solid rgba(242,207,102,.35);
+  background:rgba(201,154,30,.05);
+}
+.geo-shape.s1{width:170px;height:170px;top:-40px;right:6%;transform:rotate(25deg);animation:floatRotate 16s ease-in-out infinite}
+.geo-shape.s2{width:95px;height:95px;bottom:14px;left:4%;border-radius:50%;border-style:dashed;animation:spinSlow 22s linear infinite}
+.geo-shape.s3{width:64px;height:64px;top:36%;right:22%;clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);background:rgba(242,207,102,.12);animation:driftY 7s ease-in-out infinite}
+.geo-shape.s4{width:120px;height:120px;bottom:-30px;right:14%;clip-path:polygon(50% 0%,0% 100%,100% 100%);background:rgba(242,207,102,.08);animation:floatRotate 19s reverse ease-in-out infinite}
+.geo-shape.s5{width:46px;height:46px;top:22px;left:18%;transform:rotate(45deg);border-color:rgba(242,207,102,.5);animation:driftY 9s reverse ease-in-out infinite}
+
+.hero h1{font-size:clamp(26px,5.4vw,40px);text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.hero .eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:14px;font-weight:600;color:var(--gold-light);
+  border:1px solid rgba(242,207,102,.4);background:rgba(201,154,30,.12);
+  padding:3px 12px;border-radius:999px;margin-bottom:12px;
+}
+.hero .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold-light);animation:pulseScale 1.6s infinite}
+.hero p{margin:10px 0 0;opacity:.92;max-width:38em}
+
+.main-wrap{position:relative;overflow-x:clip}
+.ambient-geo{
+  position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.45;
+}
+.ambient-geo span{
+  position:absolute;border:1px solid rgba(201,154,30,.18);
+  animation:spinSlow 36s linear infinite;
+}
+.ambient-geo .a1{width:240px;height:240px;top:28%;left:-110px;border-radius:24px}
+.ambient-geo .a2{width:190px;height:190px;bottom:10%;right:-80px;border-radius:50%;border-style:dashed;animation-direction:reverse}
+
+.sum{position:relative;z-index:3;margin-top:-42px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:18px;box-shadow:var(--shadow);padding:20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;text-align:center}
+.sum div{border-radius:12px;padding:12px 6px;background:var(--blue-soft)}
+.sum small{display:block;color:var(--muted);font-size:14px;line-height:1.4}
+.sum strong{display:block;font-size:26px;line-height:1.3;color:var(--navy2)}
+@media (prefers-color-scheme:dark){.sum strong{color:var(--gold-light)}}
+.sum .tot{background:var(--gold-soft);color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
+.sum .tot strong{color:var(--gold)}
+
+h2{font-size:24px;margin:38px 0 6px}
+h2::after{content:"";display:block;width:62px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--gold-light));margin-top:8px}
+.sub{color:var(--muted);margin:8px 0 18px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{position:relative;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--navy2);border-radius:14px;padding:14px 16px 14px 62px;margin-bottom:12px;counter-increment:s;box-shadow:0 2px 10px rgba(11,27,50,.04)}
+.steps li::before{content:counter(s,bengali);position:absolute;left:14px;top:14px;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy2));border:2px solid var(--gold-light);color:#fff;display:grid;place-items:center;font-weight:700}
+.steps b{display:block}
+.steps span.t{color:var(--muted);font-size:16px}
+.fee{display:inline-block;margin-top:6px;font-size:14px;font-weight:600;padding:0 10px;border-radius:999px;background:var(--gold-soft);color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.note{background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-left:5px solid var(--gold);border-radius:12px;padding:12px 16px;margin:12px 0}
+.note b{display:block;color:var(--navy)}
+@media (prefers-color-scheme:dark){.note b{color:var(--gold-light)}}
+.cmpg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cc{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.cc h3{font-size:17px}.cc p{margin:6px 0 0;font-size:16px}
+.list-box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;box-shadow:0 2px 10px rgba(11,27,50,.04)}
+.list-box ul{margin:6px 0;padding-left:20px}
+.list-box li{margin:6px 0;color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0}
+.cta a{padding:12px 22px;border-radius:10px;font-weight:600;background:linear-gradient(135deg,var(--navy),var(--navy2));color:var(--gold-light);border:1px solid rgba(242,207,102,.4);transition:transform .2s,filter .2s}
+.cta a.alt{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.cta a:hover{filter:brightness(1.12);transform:translateY(-1px)}
+footer{margin-top:30px;padding:20px 0 34px;color:var(--muted);font-size:15px;border-top:1px solid var(--line);position:relative;z-index:2}
+
+/* ===== KEYFRAMES ===== */
+@keyframes drawPlot{to{stroke-dashoffset:0}}
+@keyframes spinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes panGrid{from{transform:translate(0,0)}to{transform:translate(48px,48px)}}
+@keyframes floatRotate{
+  0%,100%{transform:translateY(0) rotate(25deg)}
+  50%{transform:translateY(-16px) rotate(42deg)}
+}
+@keyframes driftY{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+@keyframes pulseScale{
+  0%,100%{transform:scale(1);opacity:.9}
+  50%{transform:scale(1.08);opacity:1}
+}
+@keyframes claimPulse{
+  0%{opacity:0;transform:scale(.94)}
+  60%{opacity:1;transform:scale(1.03)}
+  100%{opacity:1;transform:scale(1)}
+}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+@keyframes loadBar{to{width:100%}}
+
+@counter-style bengali{system:numeric;symbols:"০" "১" "২" "৩" "৪" "৫" "৬" "৭" "৮" "৯"}
+@media (max-width:700px){.cmpg{grid-template-columns:1fr}}
+@media (max-width:600px){.sum{grid-template-columns:1fr}.sum strong{font-size:24px}}
+@media (prefers-reduced-motion:reduce){
+  .intro-bg-grid,.hero-grid,.geo-shape,.ambient-geo span,.plot-ring{animation:none!important}
+}
+@media print{#intro-screen,.hero-geo-layer,.ambient-geo,.top,body::before,.cta{display:none}}
+</style>
+</head>
+<body>
+
+<!-- ===== 2.5 SECOND CUSTOM GEOMETRIC INTRO FOR PRE-EMPTION ===== -->
+<div id="intro-screen" aria-label="অগ্রক্রয় ভূমিকা">
+  <div class="intro-bg-grid"></div>
+  <div class="intro-geo-wrap">
+    <svg class="intro-svg" viewBox="0 0 200 200" aria-hidden="true">
+      <circle class="plot-ring" cx="100" cy="100" r="88"/>
+      <!-- Adjacent plots showing co-sharer claim -->
+      <rect class="plot-outer" x="36" y="54" width="128" height="92" rx="8"/>
+      <rect class="plot-share-claim" x="102" y="56" width="60" height="88" rx="4"/>
+      <line class="plot-divider" x1="100" y1="54" x2="100" y2="146"/>
+      <!-- Priority transfer arrow from co-sharer plot to sold share -->
+      <path class="priority-arrow" d="M62 100 H134 M120 86 L136 100 L120 114"/>
+    </svg>
+  </div>
+  <div class="intro-badge">সহ-শরিকের অগ্রাধিকার আইন</div>
+  <h1 class="intro-title">অগ্রক্রয় (প্রি-এমশন) সহায়িকা</h1>
+  <p class="intro-sub">কৃষি, অকৃষি ও মুসলিম আইনে জমি ফিরে পাওয়ার নিয়ম</p>
+  <div class="intro-bar"><span></span></div>
+  <button class="skip-btn" type="button" id="skip-intro">স্কিপ করুন →</button>
+</div>
+
+<!-- Subtle Ambient Geometry on Main Page -->
+<div class="ambient-geo" aria-hidden="true">
+  <span class="a1"></span>
+  <span class="a2"></span>
+</div>
+
+<header class="top"><div class="wrap bar"><a href="index.html">← ভূমি সহায়ক</a><b>অগ্রক্রয় (প্রি-এমশন)</b></div></header>
+
+<section class="hero">
+  <div class="hero-geo-layer" aria-hidden="true">
+    <div class="hero-grid"></div>
+    <div class="geo-shape s1"></div>
+    <div class="geo-shape s2"></div>
+    <div class="geo-shape s3"></div>
+    <div class="geo-shape s4"></div>
+    <div class="geo-shape s5"></div>
+  </div>
+  <div class="wrap">
+    <span class="eyebrow">ধারা ৯৬ (SAT Act) • ধারা ২৪ (NAT Act)</span>
+    <h1>অগ্রক্রয় (প্রি-এমশন): সহ-শরিকের অধিকার ও আইনি ধাপ</h1>
+    <p>কোনো শরিক অপরিচিত ব্যক্তির কাছে জমি বিক্রি করলে একই খতিয়ানের সহ-শরিক কীভাবে আদালতের মাধ্যমে সেই জমি নিজের নামে নিতে পারেন, তার বিস্তারিত।</p>
+  </div>
+</section>
+
+<main class="wrap main-wrap">
+  <div class="sum" role="group" aria-label="এক নজরে">
+    <div><small>কৃষি জমিতে আবেদনের সময়<br>(নোটিশ বা জানার পর)</small><strong>২ মাস</strong></div>
+    <div><small>দলিল রেজিস্ট্রির পর<br>সর্বোচ্চ মেয়াদ (কৃষি)</small><strong>৩ বছর</strong></div>
+    <div class="tot"><small>অতিরিক্ত ক্ষতিপূরণ জমা<br>(কৃষি জমিতে)</small><strong>মূল্যের ২৫%</strong></div>
+  </div>
+
+  <h2 id="ki">অগ্রক্রয় (Pre-emption) কী</h2>
+  <p class="sub">কোনো যৌথ খতিয়ানের বা একই জমির এক অংশীদার (সহ-শরিক) যদি অপর কোনো অপরিচিত ব্যক্তির কাছে নিজের অংশ বিক্রি করেন, তাহলে অন্য সহ-শরিকদের ওই জমিটি সমমূল্যে ও আইনি ক্ষতিপূরণসহ ক্রয় করার অগ্রাধিকারকে <strong>অগ্রক্রয়</strong> বা <strong>প্রি-এমশন (Pre-emption)</strong> বলে। বাংলাদেশে জমির ধরনভেদে তিনটি আলাদা আইন প্রযোজ্য: কৃষি জমিতে <em>রাষ্ট্রীয় অধিগ্রহণ ও প্রজাস্বত্ব আইন, ১৯৫০</em> (ধারা ৯৬), অকৃষি জমিতে <em>অকৃষি প্রজাস্বত্ব আইন, ১৯৪৯</em> (ধারা ২৪), এবং মুসলিম আইনের অধীনে <em>শুফা বা শফী</em> অধিকার।</p>
+
+  <h2 id="tulan">তিনটি আইনের তুলনা</h2>
+  <div class="cmpg">
+    <div class="cc">
+      <h3>কৃষি জমি (ধারা ৯৬)</h3>
+      <p><b>আইন:</b> রাষ্ট্রীয় অধিগ্রহণ ও প্রজাস্বত্ব আইন, ১৯৫০</p>
+      <p><b>আবেদনকারী:</b> উত্তরাধিকারসূত্রে সহ-শরিক (২০০৬ সালের সংশোধনী অনুযায়ী)</p>
+      <p><b>সময়সীমা:</b> নোটিশ বা অবগতির ২ মাসের মধ্যে; রেজিস্ট্রির ৩ বছর পর নয়</p>
+      <p><b>অতিরিক্ত জমা:</b> দলিলের মূল্যের ওপর ২৫% ক্ষতিপূরণ ও বার্ষিক ৮% সুদ</p>
+    </div>
+    <div class="cc">
+      <h3>অকৃষি জমি (ধারা ২৪)</h3>
+      <p><b>আইন:</b> অকৃষি প্রজাস্বত্ব আইন, ১৯৪৯ (পৌর বা শহর এলাকা)</p>
+      <p><b>আবেদনকারী:</b> সহ-শরিক বা খতিয়ানের অংশীদার</p>
+      <p><b>সময়সীমা:</b> নোটিশ বা জানার ৪ মাসের মধ্যে</p>
+      <p><b>অতিরিক্ত জমা:</b> দলিলের মূল্যের ওপর ৫% ক্ষতিপূরণ</p>
+    </div>
+    <div class="cc">
+      <h3>মুসলিম আইন (শুফা)</h3>
+      <p><b>আইন:</b> প্রথাগত মুসলিম আইন</p>
+      <p><b>আবেদনকারী:</b> শফি-ই-শরিক, শফি-ই-খালিত বা শফি-ই-জার (প্রতিবেশী)</p>
+      <p><b>শর্ত:</b> বিক্রির খবর পাওয়ার সঙ্গে সঙ্গে <em>তালাব-ই-মোয়াসিবাত</em> ও <em>তালাব-ই-ইশহাদ</em> করতে হয়</p>
+    </div>
+  </div>
+
+  <h2 id="krishi">কৃষি জমিতে অগ্রক্রয়: ধারা ৯৬ কী বলে</h2>
+  <div class="note"><b>২০০৬ সালের গুরুত্বপূর্ণ সংশোধনী</b>পূর্বে ক্রয়সূত্রে সহ-শরিক এবং পাশের জমির মালিক (লাগোয়া জমির মালিক) অগ্রক্রয়ের আবেদন করতে পারতেন। কিন্তু ২০০৬ সালের সংশোধনীর পর <strong>ধারা ৯৬ অনুযায়ী কেবল উত্তরাধিকারসূত্রে (ওয়ারিশ) সহ-শরিক</strong> কৃষি জমিতে অগ্রক্রয়ের আবেদন করতে পারেন। অর্থাৎ পৈতৃক বা ওয়ারিশসূত্রে পাওয়া যৌথ খতিয়ানের অংশ বিক্রি হলেই কেবল অন্য ওয়ারিশরা অগ্রক্রয় পাবেন।</div>
+
+  <h2 id="proyojyo-noy">কখন অগ্রক্রয় প্রযোজ্য হয় না</h2>
+  <p class="sub">রাষ্ট্রীয় অধিগ্রহণ ও প্রজাস্বত্ব আইনের ধারা ৯৬(১০) অনুযায়ী নিচের হস্তান্তরগুলোর ক্ষেত্রে অগ্রক্রয় মামলা করা যায় না:</p>
+  <div class="list-box">
+    <ul>
+      <li><strong>বিনিময় (Exchange) বা বাটোয়ারা (Partition)</strong> এর মাধ্যমে জমি হস্তান্তর হলে।</li>
+      <li><strong>উইল (Will), ওয়াকফ বা দেবোত্তর</strong> সম্পত্তি হিসেবে হস্তান্তর করা হলে।</li>
+      <li><strong>স্বামী-স্ত্রী বা রক্তসম্পর্কীয় নির্দিষ্ট আত্মীয়ের</strong> (তৃতীয় স্তর পর্যন্ত) মধ্যে দান বা হেবা হলে।</li>
+      <li><strong>আগেই উত্তরাধিকারসূত্রে সহ-শরিক</strong> এমন কারো কাছে জমি বিক্রি করা হলে।</li>
+      <li><strong>সহজ বন্ধক বা আদালতের ডিক্রি</strong> অনুযায়ী নিলাম হলে (ক্ষেত্রবিশেষে)।</li>
+    </ul>
+  </div>
+
+  <h2 id="dhap">আদালতে অগ্রক্রয় আবেদনের ধাপ</h2>
+  <p class="sub">অগ্রক্রয়ের মামলা সাধারণত সহকারী জজ (Assistant Judge) আদালতে দায়ের করতে হয়। নিচের ধাপগুলো সাধারণ আইনি প্রক্রিয়া:</p>
+  <ol class="steps">
+    <li><b>দলিলের সার্টিফায়েড কপি সংগ্রহ করুন</b><span class="t">যে দলিলের মাধ্যমে জমি বিক্রি হয়েছে, সাব-রেজিস্ট্রি অফিস থেকে তার সার্টিফায়েড কপি তুলে নিন। বিক্রির তারিখ, রেজিস্ট্রির তারিখ ও দলিলের মূল্য ভালোভাবে যাচাই করুন।</span></li>
+    <li><b>সহ-শরিকত্বের প্রমাণ গুছিয়ে নিন</b><span class="t">আপনি যে উত্তরাধিকারসূত্রে ওই খতিয়ানের সহ-শরিক, তা প্রমাণের জন্য ওয়ারিশ সনদ, খতিয়ান/পর্চা (সিএস, এসএ, আরএস/বিএস) ও খাজনার রসিদ একসঙ্গে রাখুন।</span></li>
+    <li><b>নির্ধারিত সময়সীমার মধ্যে মামলা দায়ের</b><span class="t">কৃষি জমিতে নোটিশ পাওয়ার বা বিক্রয় সম্পর্কে জানার <strong>২ মাসের মধ্যে</strong> এবং দলিল রেজিস্ট্রির <strong>৩ বছরের মধ্যে</strong> আদালতে মিসকেস (Pre-emption Case) দায়ের করুন।</span><br><span class="fee">কৃষি: ২ মাস / সর্বোচ্চ ৩ বছর</span></li>
+    <li><b>দলিলের মূল্য ও অতিরিক্ত অর্থ আদালতে জমা</b><span class="t">আবেদনের সঙ্গেই দলিলে উল্লেখিত বিক্রয়মূল্য এবং আইনি ক্ষতিপূরণ (কৃষি জমিতে ২৫% অতিরিক্ত ও ৮% বার্ষিক সুদ; অকৃষি জমিতে ৫% অতিরিক্ত) আদালতে ট্রেজারি চালানের মাধ্যমে জমা দিতে হয়। টাকা জমা না দিলে আবেদন বাতিল হয়ে যায়।</span><br><span class="fee">কৃষি: মূল্য + ২৫%</span></li>
+    <li><b>নোটিশ ও শুনানি</b><span class="t">আদালত ক্রেতা ও বিক্রেতাকে নোটিশ পাঠায়। উভয় পক্ষের কাগজপত্র ও সাক্ষ্য যাচাই করা হয়। ক্রেতা যদি জমির উন্নয়নে বৈধ কোনো খরচ করে থাকেন, তার প্রমাণ সাপেক্ষে আদালত অতিরিক্ত অর্থ নির্ধারণ করতে পারেন।</span></li>
+    <li><b>মালিকানা ও দখল হস্তান্তর</b><span class="t">আদালত অগ্রক্রয়ের আদেশ দিলে জমির স্বত্ব আবেদনকারীর ওপর ন্যস্ত হয় এবং আদালত জমির দখল বুঝিয়ে দেওয়ার নির্দেশ দেন। আদেশ পাওয়ার পর নামজারি (মিউটেশন) করে নতুন খতিয়ান তৈরি করে নিন।</span></li>
+  </ol>
+
+  <h2 id="sotorko">ক্রেতা ও বিক্রেতার জন্য জরুরি সতর্কতা</h2>
+  <div class="note"><b>কেনার আগে সহ-শরিকের সম্মতি নিন</b>কোনো যৌথ খতিয়ানের অংশ কেনার আগে নিশ্চিত হোন যে উত্তরাধিকারসূত্রে সহ-শরিকরা জমিটি কিনতে আগ্রহী নন। সাব-রেজিস্ট্রি অফিসে রেজিস্ট্রির সময় সঠিক ঠিকানায় নোটিশ জারি করা থাকলে ২ মাস পার হওয়ার পর অগ্রক্রয়ের ঝুঁকি কমে যায়।</div>
+  <div class="note"><b>জমির মূল্য কম দেখানোর ঝুঁকি</b>অনেক সময় রেজিস্ট্রেশন ফি বাঁচাতে দলিলে জমির প্রকৃত মূল্য কম দেখানো হয়। মনে রাখবেন, অগ্রক্রয় মামলায় আদালত সাধারণত <strong>দলিলে লেখা মূল্যের</strong> ওপর ভিত্তি করেই ক্রেতাকে টাকা ফেরত দেন। ফলে কম মূল্য লেখা থাকলে ক্রেতা বড় ধরনের আর্থিক ক্ষতির মুখে পড়তে পারেন।</div>
+
+  <div class="cta">
+    <a href="https://bdlaws.minlaw.gov.bd/act-details-241.html?lang=bn" rel="noopener">রাষ্ট্রীয় অধিগ্রহণ ও প্রজাস্বত্ব আইন (bdlaws)</a>
+    <a class="alt" href="https://bdlaws.minlaw.gov.bd/act-details-230.html?lang=bn" rel="noopener">অকৃষি প্রজাস্বত্ব আইন (bdlaws)</a>
+    <a class="alt" href="index.html">মূল পাতা</a>
+  </div>
+
+  <footer>তথ্যসূত্র: রাষ্ট্রীয় অধিগ্রহণ ও প্রজাস্বত্ব আইন, ১৯৫০ (ধারা ৯৬, ২০০৬ সালের সংশোধনীসহ) এবং অকৃষি প্রজাস্বত্ব আইন, ১৯৪৯ (ধারা ২৪), bdlaws.minlaw.gov.bd। এই পেজ সাধারণ তথ্যের জন্য, আইনি পরামর্শ নয়। কোনো মামলা বা জমি ক্রয়ের আগে অভিজ্ঞ আইনজীবী বা সরকারি লিগ্যাল এইড (১৬৪৩০) থেকে পরামর্শ নিন।</footer>
+</main>
+
+<script>
+(function(){
+  var intro = document.getElementById('intro-screen');
+  var skipBtn = document.getElementById('skip-intro');
+  function closeIntro(){
+    if(!intro || intro.classList.contains('hide')) return;
+    intro.classList.add('hide');
+    setTimeout(function(){ intro.remove(); }, 750);
+  }
+  var timer = setTimeout(closeIntro, 2600);
+  if(skipBtn){
+    skipBtn.addEventListener('click', function(){
+      clearTimeout(timer);
+      closeIntro();
+    });
+  }
+})();
+</script>
+</body>
+</html>

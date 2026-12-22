@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="ভূমি সহায়ক সময়সীমা রিমাইন্ডার: আপিল, শুনানি, খাজনা (ভূমি উন্নয়ন কর), নামজারি, মিসকেস ও দলিল সংক্রান্ত গুরুত্বপূর্ণ তারিখ সংরক্ষণ করুন এবং ১ ক্লিকেই ফোনের ক্যালেন্ডারে (.ics) যুক্ত করুন।">
+<meta name="theme-color" content="#0b1d36">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>সময়সীমা রিমাইন্ডার — ভূমি সহায়ক</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f4f7fb;
+  --surface:#ffffff;
+  --ink:#10223b;
+  --muted:#4e627b;
+  --line:#d5dfec;
+  --navy:#0b1d36;
+  --navy2:#13325b;
+  --navy-accent:#1c477e;
+  --green:#0d7a4e;
+  --green-soft:#e4f5ee;
+  --blue-soft:#ebf2fa;
+  --gold:#c98a00;
+  --gold-soft:#fff6df;
+  --gold-bright:#f2c14e;
+  --gold-light:#ffd670;
+  --danger:#c93b3b;
+  --danger-soft:#fdecec;
+  --shadow:0 2px 6px rgba(11,29,54,.05), 0 10px 26px rgba(11,29,54,.07);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#081221;
+    --surface:#0f1f36;
+    --ink:#edf3fb;
+    --muted:#9fb4ce;
+    --line:#203654;
+    --navy:#06101e;
+    --navy2:#122c4f;
+    --navy-accent:#1a3f70;
+    --green:#41c992;
+    --green-soft:#0e2e21;
+    --blue-soft:#142842;
+    --gold:#f2b632;
+    --gold-soft:#261f0f;
+    --gold-bright:#ffd166;
+    --gold-light:#ffe094;
+    --danger:#ff7b7b;
+    --danger-soft:#2d1414;
+    --shadow:0 8px 28px rgba(0,0,0,.45);
+    color-scheme:dark
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#081221;
+  --surface:#0f1f36;
+  --ink:#edf3fb;
+  --muted:#9fb4ce;
+  --line:#203654;
+  --navy:#06101e;
+  --navy2:#122c4f;
+  --navy-accent:#1a3f70;
+  --green:#41c992;
+  --green-soft:#0e2e21;
+  --blue-soft:#142842;
+  --gold:#f2b632;
+  --gold-soft:#261f0f;
+  --gold-bright:#ffd166;
+  --gold-light:#ffe094;
+  --danger:#ff7b7b;
+  --danger-soft:#2d1414;
+  --shadow:0 8px 28px rgba(0,0,0,.45);
+  color-scheme:dark
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;font-size:17px;line-height:1.7;-webkit-text-size-adjust:100%;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px;position:relative;z-index:2}
+h1,h2,h3{margin:0;line-height:1.35;font-weight:700}
+
+/* ========== INTRO OVERLAY (2.8s Navy & Gold Geometric Reminder) ========== */
+#intro-overlay{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:radial-gradient(circle at 50% 42%,#1a4475 0%,#0b1d36 56%,#050f1d 100%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  overflow:hidden;
+  transition:opacity .65s ease, visibility .65s ease, transform .65s ease;
+}
+#intro-overlay.hide{
+  opacity:0;
+  visibility:hidden;
+  transform:scale(1.04);
+  pointer-events:none;
+}
+.intro-grid{
+  position:absolute;
+  inset:-50%;
+  background-image:
+    linear-gradient(rgba(242,193,78,.09) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(242,193,78,.09) 1px,transparent 1px);
+  background-size:44px 44px;
+  transform:perspective(500px) rotateX(60deg);
+  animation:gridMove 4s linear infinite;
+}
+@keyframes gridMove{
+  from{transform:perspective(500px) rotateX(60deg) translateY(0)}
+  to{transform:perspective(500px) rotateX(60deg) translateY(44px)}
+}
+.intro-scene{
+  position:relative;
+  width:min(92vw,420px);
+  z-index:2;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto;
+}
+.geo-ring{
+  position:absolute;
+  left:50%;
+  top:50%;
+  border-radius:50%;
+  border:1.5px dashed rgba(242,193,78,.45);
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.geo-ring.r1{width:300px;height:300px;animation:spinCW 12s linear infinite}
+.geo-ring.r2{width:360px;height:360px;border-style:solid;border-color:rgba(242,193,78,.18);animation:spinCCW 18s linear infinite}
+@keyframes spinCW{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes spinCCW{to{transform:translate(-50%,-50%) rotate(-360deg)}}
+
+.rem-svg{width:100%;height:auto;filter:drop-shadow(0 16px 32px rgba(0,0,0,.45))}
+.draw-line{stroke-dasharray:600;stroke-dashoffset:600;animation:drawIn 1.1s cubic-bezier(.22,.61,.36,1) forwards}
+.pop-in{opacity:0;transform-box:fill-box;transform-origin:center;animation:popIn .55s cubic-bezier(.34,1.56,.64,1) forwards}
+.d1{animation-delay:.25s}
+.d2{animation-delay:.55s}
+.d3{animation-delay:.85s}
+@keyframes drawIn{to{stroke-dashoffset:0}}
+@keyframes popIn{
+  from{opacity:0;transform:scale(.75) translateY(10px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+.clock-hand{
+  transform-origin:255px 158px;
+  animation:handTick 2.2s cubic-bezier(.4,2,.6,1) .4s forwards;
+}
+@keyframes handTick{
+  from{transform:rotate(-90deg)}
+  to{transform:rotate(25deg)}
+}
+.bell-ring{
+  transform-origin:255px 116px;
+  animation:ringShake .6s ease-in-out 1.2s 2;
+}
+@keyframes ringShake{
+  0%,100%{transform:rotate(0)}
+  25%{transform:rotate(-16deg)}
+  75%{transform:rotate(16deg)}
+}
+.stamp-anim{
+  opacity:0;
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:stampSlam .45s cubic-bezier(.22,1,.36,1) 1.4s forwards;
+}
+@keyframes stampSlam{
+  0%{opacity:0;transform:scale(2.2) rotate(-22deg)}
+  70%{opacity:1;transform:scale(.95) rotate(-6deg)}
+  100%{opacity:1;transform:scale(1) rotate(-6deg)}
+}
+.intro-title{
+  margin-top:10px;
+  font-size:24px;
+  font-weight:700;
+  color:var(--gold-bright);
+  letter-spacing:.3px;
+  opacity:0;
+  animation:fadeUp .6s ease .5s forwards;
+}
+.intro-sub{
+  margin-top:2px;
+  font-size:15px;
+  color:rgba(255,255,255,.88);
+  opacity:0;
+  animation:fadeUp .6s ease .85s forwards;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.intro-bar{
+  width:220px;
+  height:4px;
+  background:rgba(255,255,255,.16);
+  border-radius:99px;
+  margin:18px auto 0;
+  overflow:hidden;
+}
+.intro-bar span{
+  display:block;
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#c98a00,#ffd670,#c98a00);
+  animation:barFill 2.65s linear forwards;
+}
+@keyframes barFill{to{width:100%}}
+.skip-btn{
+  position:absolute;
+  top:calc(env(safe-area-inset-top,0px) + 16px);
+  right:18px;
+  z-index:3;
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(242,193,78,.5);
+  color:#ffd670;
+  font:inherit;
+  font-size:14px;
+  padding:5px 14px;
+  border-radius:999px;
+  cursor:pointer;
+}
+.skip-btn:hover{background:rgba(242,193,78,.22)}
+
+/* ========== HEADER & HERO ========== */
+.top{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(11,29,54,.96);
+  backdrop-filter:blur(8px);
+  color:#fff;
+  padding-top:env(safe-area-inset-top,0px);
+  border-bottom:1px solid rgba(242,193,78,.32);
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:21}
+.bar{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
+.bar a{padding:8px 12px;border-radius:8px;font-size:16px;color:#edf3fb}
+.bar a:hover{background:rgba(242,193,78,.15);color:#ffd670}
+.bar b{font-size:18px;color:var(--gold-bright)}
+
+.hero{
+  position:relative;
+  background:radial-gradient(circle at 82% 28%, rgba(242,193,78,.16) 0%, transparent 45%),
+             linear-gradient(135deg,#071426 0%,#0f2a4a 52%,#163b69 100%);
+  color:#fff;
+  padding:42px 0 74px;
+  overflow:hidden;
+  border-bottom:2px solid rgba(242,193,78,.28);
+}
+#hero-canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:1;
+  pointer-events:none;
+}
+.hero-grid{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:22px;
+}
+.hero-text{flex:1}
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 13px;
+  border-radius:999px;
+  background:rgba(242,193,78,.14);
+  border:1px solid rgba(242,193,78,.55);
+  color:#ffd670;
+  font-size:14px;
+  font-weight:600;
+  margin-bottom:12px;
+}
+.hero h1{
+  font-size:clamp(26px,5.2vw,40px);
+  color:#ffffff;
+  text-shadow:0 2px 12px rgba(0,0,0,.28);
+}
+.hero p{
+  margin:10px 0 0;
+  color:rgba(237,243,251,.92);
+  max-width:34em;
+  font-size:18px;
+}
+.hero-art{
+  width:205px;
+  flex-shrink:0;
+  filter:drop-shadow(0 12px 24px rgba(0,0,0,.35));
+  animation:floatSlow 4.5s ease-in-out infinite;
+}
+@keyframes floatSlow{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+@media (max-width:680px){
+  .hero-grid{flex-direction:column;text-align:center}
+  .hero-art{width:165px}
+  .hero p{margin-inline:auto}
+}
+
+#bg-geo{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.22;
+}
+main.wrap{position:relative;z-index:2}
+
+/* ========== SUMMARY BAR ========== */
+.sum{
+  margin-top:-44px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-top:4px solid var(--gold);
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  padding:20px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:14px;
+  text-align:center;
+  position:relative;
+  z-index:3;
+}
+.sum div{
+  border-radius:12px;
+  padding:14px 10px;
+  background:var(--blue-soft);
+  border:1px solid color-mix(in srgb,var(--navy-accent) 14%,transparent);
+}
+.sum small{display:block;color:var(--muted);font-size:14px;line-height:1.4;margin-bottom:4px}
+.sum strong{display:block;font-size:21px;line-height:1.35;color:var(--navy2)}
+@media (prefers-color-scheme:dark){.sum strong{color:#eaf2fc}}
+.sum .tot{
+  background:var(--green-soft);
+  border-color:color-mix(in srgb,var(--green) 24%,transparent);
+}
+.sum .tot strong{color:var(--green)}
+
+h2{
+  font-size:25px;
+  margin:40px 0 8px;
+  color:var(--navy);
+}
+@media (prefers-color-scheme:dark){h2{color:var(--gold-bright)}}
+h2::after{
+  content:"";
+  display:block;
+  width:62px;
+  height:4px;
+  border-radius:2px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-bright));
+  margin-top:8px;
+}
+.sub{color:var(--muted);margin:8px 0 18px;font-size:16.5px}
+
+/* ========== FORM CARD ========== */
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-top:4px solid var(--navy-accent);
+  border-radius:18px;
+  padding:22px 24px;
+  margin:18px 0;
+  box-shadow:var(--shadow);
+}
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px 18px;
+}
+.full{grid-column:1 / -1}
+label{
+  display:block;
+  font-weight:600;
+  color:var(--ink);
+  font-size:15.5px;
+  margin-bottom:5px;
+}
+label span.req{color:var(--danger)}
+input,select,textarea{
+  width:100%;
+  padding:11px 13px;
+  font:inherit;
+  font-weight:400;
+  color:var(--ink);
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:10px;
+  transition:border-color .2s,box-shadow .2s;
+}
+input:focus,select:focus,textarea:focus{
+  outline:none;
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(242,193,78,.28);
+}
+
+.preset-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:14px 0 4px;
+}
+.chip{
+  padding:5px 12px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--blue-soft);
+  color:var(--navy2);
+  font:inherit;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all .16s;
+}
+@media (prefers-color-scheme:dark){.chip{color:var(--ink)}}
+.chip:hover{
+  background:var(--gold-soft);
+  border-color:var(--gold);
+  color:#8f6000;
+}
+
+.btn-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  align-items:center;
+  margin:18px 0 6px;
+}
+button.btn{
+  padding:11px 22px;
+  font:inherit;
+  font-weight:700;
+  font-size:16px;
+  border-radius:10px;
+  cursor:pointer;
+  border:1px solid rgba(242,193,78,.45);
+  background:linear-gradient(135deg,var(--navy),var(--navy-accent));
+  color:var(--gold-light);
+  box-shadow:0 4px 12px rgba(11,29,54,.14);
+  transition:transform .16s,filter .2s;
+}
+button.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+button.btn-gold{
+  background:linear-gradient(135deg,#c98a00,#f2c14e);
+  color:#0b1d36;
+  border-color:#c98a00;
+}
+button.btn-alt{
+  background:var(--blue-soft);
+  color:var(--navy2);
+  border:1px solid var(--line);
+  box-shadow:none;
+}
+@media (prefers-color-scheme:dark){button.btn-alt{color:var(--ink)}}
+button.btn-del{
+  background:var(--danger-soft);
+  color:var(--danger);
+  border:1px solid color-mix(in srgb,var(--danger) 35%,transparent);
+  box-shadow:none;
+  padding:7px 14px;
+  font-size:14.5px;
+}
+button.btn-sm{
+  padding:7px 15px;
+  font-size:14.5px;
+}
+
+/* ========== REMINDER ITEM LIST ========== */
+.rem-list{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.rem-item{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-left:5px solid var(--navy-accent);
+  border-radius:14px;
+  padding:16px 18px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  box-shadow:0 2px 8px rgba(11,29,54,.04);
+  transition:transform .18s,box-shadow .18s;
+}
+.rem-item:hover{transform:translateX(3px);box-shadow:var(--shadow)}
+.rem-item.soon{border-left-color:var(--gold)}
+.rem-item.overdue{border-left-color:var(--danger)}
+.rem-info{flex:1;min-width:220px}
+.rem-title{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:2px}
+.rem-meta{font-size:14.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.rem-note{font-size:15px;color:var(--muted);margin-top:4px}
+.badge{
+  display:inline-block;
+  font-size:13px;
+  font-weight:700;
+  padding:2px 10px;
+  border-radius:999px;
+  background:var(--blue-soft);
+  color:var(--navy2);
+}
+@media (prefers-color-scheme:dark){.badge{color:#eaf2fc}}
+.badge.ok{background:var(--green-soft);color:var(--green)}
+.badge.soon{background:var(--gold-soft);color:#9a6700;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+@media (prefers-color-scheme:dark){.badge.soon{color:var(--gold-bright)}}
+.badge.over{background:var(--danger-soft);color:var(--danger)}
+.rem-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.empty{
+  text-align:center;
+  padding:28px 16px;
+  color:var(--muted);
+  border:1.5px dashed var(--line);
+  border-radius:14px;
+  background:var(--surface);
+}
+
+.note{
+  background:var(--gold-soft);
+  border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);
+  border-left:5px solid var(--gold);
+  border-radius:13px;
+  padding:14px 18px;
+  margin:18px 0;
+  color:var(--ink);
+}
+.note b{display:block;color:#8f6000;margin-bottom:3px}
+@media (prefers-color-scheme:dark){.note b{color:var(--gold-bright)}}
+
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}
+.cta a{
+  padding:12px 22px;
+  border-radius:10px;
+  font-weight:600;
+  background:linear-gradient(135deg,var(--navy),var(--navy-accent));
+  color:var(--gold-light);
+  border:1px solid rgba(242,193,78,.45);
+}
+.cta a.alt{background:var(--surface);color:var(--navy2);border:1px solid var(--line)}
+@media (prefers-color-scheme:dark){.cta a.alt{color:var(--ink)}}
+
+footer{
+  margin-top:34px;
+  padding:22px 0 38px;
+  color:var(--muted);
+  font-size:15px;
+  border-top:1px solid var(--line);
+}
+
+@media (max-width:680px){
+  .sum,.form-grid{grid-template-columns:1fr}
+}
+@media print{
+  .top,body::before,.hero,.cta,.btn-row,.preset-row,#intro-overlay,#hero-canvas,#bg-geo,.rem-actions{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){
+  #intro-overlay{display:none}
+  .hero-art,.geo-ring,.intro-grid,.bell-ring,.clock-hand{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 2.8 Second Geometric Reminder Intro ===== -->
+<div id="intro-overlay" role="dialog" aria-label="সময়সীমা রিমাইন্ডার অ্যানিমেশন ইন্ট্রো">
+  <div class="intro-grid"></div>
+  <button type="button" class="skip-btn" id="skip-intro">স্কিপ করুন ✕</button>
+
+  <div class="intro-scene">
+    <div class="geo-ring r1"></div>
+    <div class="geo-ring r2"></div>
+
+    <!-- Animated Calendar & Clock Bell SVG -->
+    <svg class="rem-svg" viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto">
+      <g transform="translate(11,0)">
+        <!-- Calendar Card -->
+        <rect x="88" y="42" width="166" height="162" rx="12" fill="#071426" stroke="#f2c14e" stroke-width="2.5" class="draw-line"/>
+        <path d="M88 54 C88 47 93 42 100 42 H242 C249 42 254 47 254 54 V78 H88 V54 Z" fill="#163b69" stroke="#f2c14e" stroke-width="2" class="pop-in d1"/>
+        <!-- Calendar Rings -->
+        <rect x="122" y="32" width="8" height="20" rx="4" fill="#ffd670" class="pop-in d1"/>
+        <rect x="212" y="32" width="8" height="20" rx="4" fill="#ffd670" class="pop-in d1"/>
+        <text x="171" y="65" text-anchor="middle" fill="#ffd670" font-family="Hind Siliguri, sans-serif" font-size="13" font-weight="700">সময়সীমা রিমাইন্ডার</text>
+
+        <!-- Calendar Date Grid -->
+        <g class="pop-in d2" fill="rgba(255,255,255,.16)">
+          <rect x="108" y="96" width="24" height="20" rx="4"/>
+          <rect x="142" y="96" width="24" height="20" rx="4"/>
+          <rect x="176" y="96" width="24" height="20" rx="4"/>
+          <rect x="210" y="96" width="24" height="20" rx="4"/>
+          <rect x="108" y="126" width="24" height="20" rx="4"/>
+          <rect x="142" y="126" width="24" height="20" rx="4" fill="#0d7a4e" stroke="#ffd670" stroke-width="1.5"/>
+          <rect x="176" y="126" width="24" height="20" rx="4"/>
+          <rect x="210" y="126" width="24" height="20" rx="4"/>
+          <rect x="108" y="156" width="24" height="20" rx="4"/>
+          <rect x="142" y="156" width="24" height="20" rx="4"/>
+        </g>
+
+        <!-- Highlight Checkmark Stamp -->
+        <g class="stamp-anim">
+          <circle cx="154" cy="136" r="14" fill="#0d7a4e" stroke="#ffd670" stroke-width="2"/>
+          <text x="154" y="141" text-anchor="middle" fill="#fff" font-family="Hind Siliguri, sans-serif" font-size="13" font-weight="700">✓</text>
+        </g>
+
+        <!-- Floating Alarm Clock -->
+        <g class="pop-in d2">
+          <circle cx="255" cy="158" r="42" fill="#0b1d36" stroke="#f2c14e" stroke-width="3"/>
+          <circle cx="255" cy="158" r="34" fill="#13325b" stroke="rgba(255,214,112,.45)" stroke-width="1.5"/>
+          <!-- Clock Bell on Top -->
+          <g class="bell-ring">
+            <path d="M238 114 Q255 98 272 114" stroke="#ffd670" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <circle cx="255" cy="105" r="4" fill="#f2c14e"/>
+          </g>
+          <!-- Clock Hands -->
+          <line x1="255" y1="158" x2="255" y2="134" stroke="#ffd670" stroke-width="3" stroke-linecap="round" class="clock-hand"/>
+          <line x1="255" y1="158" x2="274" y2="164" stroke="#41c992" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="255" cy="158" r="4" fill="#fff"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="intro-title">সময়সীমা রিমাইন্ডার</div>
+    <div class="intro-sub">আপিল, শুনানি, খাজনা ও মামলার তারিখ মনে রাখুন সহজেই</div>
+    <div class="intro-bar"><span></span></div>
+  </div>
+</div>
+
+<!-- Subtle Moving Geometric Background -->
+<canvas id="bg-geo" aria-hidden="true"></canvas>
+
+<header class="top"><div class="wrap bar"><a href="index.html">← ভূমি সহায়ক</a><b>সময়সীমা রিমাইন্ডার</b></div></header>
+
+<section class="hero">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <div class="hero-badge">◆ ব্যক্তিগত তারিখ ও ক্যালেন্ডার টুল</div>
+      <h1>সময়সীমা রিমাইন্ডার</h1>
+      <p>আপিল, শুনানি, খাজনা, নামজারি বা মিসকেসের তারিখ নিরাপদে সংরক্ষণ করুন এবং ১ ক্লিকেই ফোনের ক্যালেন্ডারে (.ics) যুক্ত করুন।</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 210 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="15" y1="132" x2="195" y2="132" stroke="#f2c14e" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="42" y="24" width="112" height="108" rx="8" fill="#071426" fill-opacity=".9" stroke="#f2c14e" stroke-width="2"/>
+        <rect x="42" y="24" width="112" height="24" rx="6" fill="#163b69" stroke="#f2c14e" stroke-width="1.5"/>
+        <rect x="66" y="16" width="6" height="14" rx="3" fill="#ffd670"/>
+        <rect x="124" y="16" width="6" height="14" rx="3" fill="#ffd670"/>
+        <circle cx="146" cy="96" r="26" fill="#0b1d36" stroke="#f2c14e" stroke-width="2.2"/>
+        <line x1="146" y1="96" x2="146" y2="80" stroke="#ffd670" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="146" y1="96" x2="158" y2="100" stroke="#41c992" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="146" cy="96" r="3" fill="#fff"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="sum" role="group" aria-label="এক নজরে">
+    <div><small>মোট রিমাইন্ডার</small><strong id="stat-total">০টি</strong></div>
+    <div><small>আগামী ৭ দিনে</small><strong id="stat-soon">০টি</strong></div>
+    <div class="tot"><small>ডেটা সংরক্ষণ</small><strong>আপনার ব্রাউজারেই</strong></div>
+  </div>
+
+  <h2 id="add-sec">নতুন রিমাইন্ডার যোগ করুন</h2>
+  <p class="sub">তথ্য শুধু আপনার এই ব্রাউজারেই থাকে। ফোনে অ্যালার্ট পেতে <strong>“ক্যালেন্ডারে নিন”</strong> বাটনে চাপুন।</p>
+
+  <div class="card">
+    <div class="preset-row" aria-label="দ্রুত কাজের নাম নির্বাচন">
+      <button type="button" class="chip" onclick="quickFill('শুনানির তারিখ')">শুনানির তারিখ</button>
+      <button type="button" class="chip" onclick="quickFill('আপিলের শেষ তারিখ')">আপিলের শেষ তারিখ</button>
+      <button type="button" class="chip" onclick="quickFill('খাজনা (এলডি ট্যাক্স) পরিশোধ')">খাজনা পরিশোধ</button>
+      <button type="button" class="chip" onclick="quickFill('নামজারি মিসকেস শুনানি')">মিসকেস শুনানি</button>
+      <button type="button" class="chip" onclick="quickFill('দলিল/নকল উত্তোলন')">দলিল/নকল উত্তোলন</button>
+    </div>
+
+    <div class="form-grid" style="margin-top:12px">
+      <div>
+        <label for="f0">কী কাজ (আপিল, শুনানি, খাজনা) <span class="req">*</span></label>
+        <input id="f0" placeholder="যেমন: নামজারি শুনানির তারিখ">
+      </div>
+      <div>
+        <label for="dt">তারিখ <span class="req">*</span></label>
+        <input type="date" id="dt">
+      </div>
+      <div class="full">
+        <label for="f1">নোট / অফিস বা মামলার নম্বর (ঐচ্ছিক)</label>
+        <input id="f1" placeholder="যেমন: এসি ল্যান্ড অফিস, কেস নং- ১২৩/২৬, মূল কাগজপত্র সাথে নিতে হবে">
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn-gold" id="add">+ রিমাইন্ডার যোগ করুন</button>
+      <button type="button" class="btn btn-alt" id="export-all">সবগুলো ক্যালেন্ডারে (.ics)</button>
+      <span id="msg" role="status" style="color:var(--green);font-weight:600;font-size:15px"></span>
+    </div>
+  </div>
+
+  <h2 id="list-sec">সংরক্ষিত সময়সীমা</h2>
+  <p class="sub">তারিখ অনুযায়ী সাজানো তালিকা। প্রতিটি রিমাইন্ডারের জন্য ১ দিন আগে অ্যালার্টসহ ক্যালেন্ডার ফাইল ডাউনলোড করা যাবে।</p>
+  <div id="l" class="rem-list"></div>
+
+  <div class="note">
+    <b>গুরুত্বপূর্ণ তথ্য</b>
+    তথ্য শুধু আপনার এই ব্রাউজারে (localStorage) সংরক্ষিত থাকে—ব্রাউজারের ডেটা মুছে ফেললে তালিকাও মুছে যাবে। তাই গুরুত্বপূর্ণ তারিখগুলো অবশ্যই <strong>“ক্যালেন্ডারে নিন”</strong> বাটনে চেপে ফোনের ক্যালেন্ডারে সেভ করে রাখুন।
+  </div>
+
+  <div class="cta">
+    <a href="abedon-maker.html">আবেদনপত্র মেকার</a>
+    <a class="alt" href="dokhol-bedokhol.html">দখল ও বেদখল গাইড</a>
+    <a class="alt" href="index.html">মূল পাতায় ফিরুন</a>
+  </div>
+
+  <footer>
+    এটি সাধারণ তথ্য ও ব্যক্তিগত তারিখ সংরক্ষণের সহায়ক টুল, আইনি পরামর্শ নয়। কোনো সময়সীমা বা শুনানির বিষয়ে আইনজীবী বা সরকারি লিগ্যাল এইড (১৬৪৩০) থেকে নিশ্চিত হয়ে নিন।
+  </footer>
+</main>
+
+<script>
+const $=i=>document.getElementById(i), K="bs-rem";
+let L=[];
+try{L=JSON.parse(localStorage.getItem(K))||[]}catch(e){L=[]}
+
+const toBnNum=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+
+function save(){
+  try{localStorage.setItem(K,JSON.stringify(L))}
+  catch(e){alert('সংরক্ষণ হয়নি')}
+}
+
+function quickFill(txt){
+  $('f0').value = txt;
+  $('f0').focus();
+}
+
+function formatBnDate(iso){
+  if(!iso) return '';
+  try{
+    const [y,m,d] = iso.split('-').map(Number);
+    return new Date(y,m-1,d).toLocaleDateString('bn-BD',{year:'numeric',month:'long',day:'numeric'});
+  }catch(e){return iso}
+}
+
+function getDiffDays(iso){
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  const [y,m,d] = iso.split('-').map(Number);
+  const target = new Date(y,m-1,d);
+  target.setHours(0,0,0,0);
+  return Math.round((target - today) / 86400000);
+}
+
+function escapeIcs(s){
+  return String(s||'').replace(/[\r\n]+/g,' ').replace(/[,;\\]/g,' ');
+}
+
+function downloadIcs(events, filename){
+  const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Bhumi Sohayok//Reminder//BN'];
+  events.forEach((r,idx)=>{
+    const d = r.d.replaceAll('-','');
+    const summary = escapeIcs(r.v[0]);
+    const desc = escapeIcs(r.v.filter(Boolean).join(' — '));
+    lines.push(
+      'BEGIN:VEVENT',
+      'UID:bs-'+Date.now()+'-'+idx,
+      'DTSTAMP:'+d+'T000000Z',
+      'DTSTART;VALUE=DATE:'+d,
+      'SUMMARY:'+summary,
+      'DESCRIPTION:'+desc,
+      'BEGIN:VALARM',
+      'TRIGGER:-P1D',
+      'ACTION:DISPLAY',
+      'DESCRIPTION:'+summary,
+      'END:VALARM',
+      'END:VEVENT'
+    );
+  });
+  lines.push('END:VCALENDAR');
+  const blob = new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+function draw(){
+  const container = $('l');
+  container.textContent = '';
+  L.sort((a,b)=>a.d.localeCompare(b.d));
+
+  let soonCount = 0;
+  L.forEach(r=>{
+    const diff = getDiffDays(r.d);
+    if(diff >= 0 && diff <= 7) soonCount++;
+  });
+  $('stat-total').textContent = toBnNum(L.length) + 'টি';
+  $('stat-soon').textContent = toBnNum(soonCount) + 'টি';
+
+  if(!L.length){
+    const empty = document.createElement('div');
+    empty.className = 'empty';
+    empty.textContent = 'এখনো কোনো রিমাইন্ডার যোগ করা হয়নি। ওপরের ফর্ম থেকে একটি নতুন তারিখ যোগ করুন।';
+    container.appendChild(empty);
+    return;
+  }
+
+  L.forEach((r,i)=>{
+    const diff = getDiffDays(r.d);
+    const card = document.createElement('div');
+    card.className = 'rem-item' + (diff < 0 ? ' overdue' : (diff <= 7 ? ' soon' : ''));
+
+    const info = document.createElement('div');
+    info.className = 'rem-info';
+
+    const title = document.createElement('div');
+    title.className = 'rem-title';
+    title.textContent = r.v[0] || 'কাজ';
+
+    const meta = document.createElement('div');
+    meta.className = 'rem-meta';
+
+    const dateSpan = document.createElement('span');
+    dateSpan.textContent = 'তারিখ: ' + formatBnDate(r.d);
+
+    const badge = document.createElement('span');
+    if(diff < 0){
+      badge.className = 'badge over';
+      badge.textContent = toBnNum(Math.abs(diff)) + ' দিন পার হয়েছে';
+    }else if(diff === 0){
+      badge.className = 'badge soon';
+      badge.textContent = 'আজকে!';
+    }else if(diff <= 7){
+      badge.className = 'badge soon';
+      badge.textContent = 'আর ' + toBnNum(diff) + ' দিন বাকি';
+    }else{
+      badge.className = 'badge ok';
+      badge.textContent = 'আর ' + toBnNum(diff) + ' দিন বাকি';
+    }
+
+    meta.append(dateSpan, badge);
+    info.append(title, meta);
+
+    if(r.v[1]){
+      const note = document.createElement('div');
+      note.className = 'rem-note';
+      note.textContent = 'নোট: ' + r.v[1];
+      info.appendChild(note);
+    }
+
+    const actions = document.createElement('div');
+    actions.className = 'rem-actions';
+
+    const calBtn = document.createElement('button');
+    calBtn.type = 'button';
+    calBtn.className = 'btn btn-sm';
+    calBtn.textContent = 'ক্যালেন্ডারে নিন';
+    calBtn.onclick = ()=>downloadIcs([r], 'bhumi-reminder-' + r.d + '.ics');
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'btn btn-del';
+    delBtn.textContent = 'মুছুন';
+    delBtn.onclick = ()=>{
+      L.splice(i,1);
+      save();
+      draw();
+    };
+
+    const gBtn = document.createElement('a');
+    gBtn.className = 'btn btn-sm';
+    gBtn.target = '_blank';
+    gBtn.rel = 'noopener';
+    gBtn.textContent = 'Google Calendar';
+    const [gy,gm,gd] = r.d.split('-').map(Number);
+    const next = new Date(Date.UTC(gy,gm-1,gd+1)).toISOString().slice(0,10).replaceAll('-','');
+    gBtn.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+      + '&text=' + encodeURIComponent(r.v[0])
+      + '&dates=' + r.d.replaceAll('-','') + '/' + next
+      + '&details=' + encodeURIComponent(r.v[1] || '');
+
+    actions.append(gBtn, calBtn, delBtn);
+    card.append(info, actions);
+    container.appendChild(card);
+  });
+}
+
+$('add').onclick = ()=>{
+  const v = [$('f0').value.trim(), $('f1').value.trim()];
+  const d = $('dt').value;
+  if(!d || !v[0]){
+    $('msg').textContent = 'অনুগ্রহ করে কাজের নাম ও তারিখ দিন';
+    $('msg').style.color = 'var(--danger)';
+    return;
+  }
+  L.push({v, d});
+  save();
+  draw();
+  $('f0').value = '';
+  $('f1').value = '';
+  $('msg').style.color = 'var(--green)';
+  $('msg').textContent = '✓ রিমাইন্ডার যোগ হয়েছে';
+  setTimeout(()=>{ $('msg').textContent = ''; }, 2800);
+};
+
+$('export-all').onclick = ()=>{
+  if(!L.length){
+    $('msg').style.color = 'var(--danger)';
+    $('msg').textContent = 'আগে অন্তত একটি রিমাইন্ডার যোগ করুন';
+    return;
+  }
+  downloadIcs(L, 'bhumi-all-reminders.ics');
+  $('msg').style.color = 'var(--green)';
+  $('msg').textContent = '✓ ক্যালেন্ডার ফাইল ডাউনলোড হয়েছে';
+};
+
+draw();
+
+// Intro Overlay Dismiss (2.8s + guaranteed fallback + click anywhere)
+(function(){
+  const overlay = document.getElementById('intro-overlay');
+  const skipBtn = document.getElementById('skip-intro');
+  if(!overlay) return;
+
+  function closeIntro(){
+    overlay.classList.add('hide');
+    overlay.style.opacity = '0';
+    overlay.style.visibility = 'hidden';
+    overlay.style.pointerEvents = 'none';
+    overlay.style.display = 'none';
+  }
+
+  const timer = setTimeout(closeIntro, 2800);
+  const safetyTimer = setTimeout(closeIntro, 4200);
+
+  if(skipBtn){
+    skipBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      clearTimeout(timer);
+      clearTimeout(safetyTimer);
+      closeIntro();
+    });
+  }
+
+  overlay.addEventListener('click', () => {
+    clearTimeout(timer);
+    clearTimeout(safetyTimer);
+    closeIntro();
+  });
+
+  window.addEventListener('pageshow', () => {
+    if(performance && performance.navigation && performance.navigation.type === 2){
+      closeIntro();
+    }
+  });
+})();
+
+// Geometric Canvas Background
+function initGeometricCanvas(canvasId, count, colorHex, lineAlpha){
+  const canvas = document.getElementById(canvasId);
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w, h, shapes = [];
+
+  function resize(){
+    const rect = canvas.parentElement.getBoundingClientRect();
+    w = canvas.width = rect.width || window.innerWidth;
+    h = canvas.height = rect.height || window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for(let i = 0; i < count; i++){
+    shapes.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      size: 6 + Math.random() * 14,
+      angle: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.015,
+      sides: [3, 4, 6][i % 3]
+    });
+  }
+
+  function drawPolygon(x, y, r, sides, angle){
+    ctx.beginPath();
+    for(let i = 0; i < sides; i++){
+      const a = angle + (i * Math.PI * 2) / sides;
+      const px = x + Math.cos(a) * r;
+      const py = y + Math.sin(a) * r;
+      if(i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.stroke();
+  }
+
+  function animate(){
+    ctx.clearRect(0, 0, w, h);
+    for(let i = 0; i < shapes.length; i++){
+      for(let j = i + 1; j < shapes.length; j++){
+        const dx = shapes[i].x - shapes[j].x;
+        const dy = shapes[i].y - shapes[j].y;
+        const dist = Math.hypot(dx, dy);
+        if(dist < 130){
+          ctx.strokeStyle = `rgba(${colorHex},${(1 - dist / 130) * lineAlpha})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(shapes[i].x, shapes[i].y);
+          ctx.lineTo(shapes[j].x, shapes[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+    for(const s of shapes){
+      s.x += s.vx;
+      s.y += s.vy;
+      s.angle += s.spin;
+      if(s.x < -30) s.x = w + 30;
+      if(s.x > w + 30) s.x = -30;
+      if(s.y < -30) s.y = h + 30;
+      if(s.y > h + 30) s.y = -30;
+      ctx.strokeStyle = `rgba(${colorHex},0.35)`;
+      ctx.lineWidth = 1.2;
+      drawPolygon(s.x, s.y, s.size, s.sides, s.angle);
+    }
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+
+initGeometricCanvas('hero-canvas', 22, '242,193,78', 0.28);
+initGeometricCanvas('bg-geo', 18, '201,138,0', 0.14);
+</script>
+</body>
+</html>

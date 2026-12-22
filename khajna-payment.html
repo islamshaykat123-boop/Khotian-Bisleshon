@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="অনলাইনে খাজনা (ভূমি উন্নয়ন কর) দেওয়ার সম্পূর্ণ গাইড: ldtax.gov.bd নিবন্ধন, কৃষি ও অকৃষি জমির করের হার, ২৫ বিঘার মওকুফ, বকেয়া জরিমানা, প্রবাসী খাজনা ও QR-কোডযুক্ত দাখিলা।">
+<meta name="theme-color" content="#0b1b32">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>অনলাইনে খাজনা (ভূমি উন্নয়ন কর): নিয়ম, হার ও দাখিলা — ভূমি সহায়ক</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f4f6fa;--surface:#fff;--ink:#102136;--muted:#53657d;--line:#d8e1ed;
+  --navy:#0b1b32;--navy2:#142f56;--navy-deep:#071222;
+  --gold:#c99a1e;--gold-light:#f2cf66;--gold-soft:#fbf3dc;
+  --green:#0d7a4e;--green-soft:#e2f4ec;--blue-soft:#e7eef8;
+  --red:#b42318;--red-soft:#fef3f2;
+  --shadow:0 2px 6px rgba(11,27,50,.06),0 10px 28px rgba(11,27,50,.10);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#08101c;--surface:#101c2f;--ink:#e8eef7;--muted:#9db0c9;--line:#22344f;
+    --navy:#071222;--navy2:#132c52;--gold:#e6bd4f;--gold-light:#f7dc84;--gold-soft:#261f0e;
+    --green:#3fc48c;--green-soft:#12301f;--blue-soft:#14253f;--red:#f97066;--red-soft:#301414;
+    --shadow:0 10px 28px rgba(0,0,0,.45);color-scheme:dark
+  }
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;font-size:17px;line-height:1.7;-webkit-text-size-adjust:100%;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px;position:relative;z-index:2}
+h1,h2,h3{margin:0;line-height:1.35;font-weight:700}
+
+/* ===== INTRO SPLASH SCREEN (Digital Dakhila & Tax Payment Animation) ===== */
+#intro-screen{
+  position:fixed;inset:0;z-index:9999;
+  background:radial-gradient(circle at center,#142f56 0%,#0b1b32 60%,#050d18 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#fff;text-align:center;padding:24px;
+  transition:opacity .7s ease,visibility .7s ease;
+  overflow:hidden;
+}
+#intro-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-bg-grid{
+  position:absolute;inset:-40px;
+  background-image:
+    linear-gradient(to right, rgba(242,207,102,.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242,207,102,.08) 1px, transparent 1px);
+  background-size:48px 48px;
+  animation:panGrid 6s linear infinite;
+}
+.intro-geo-wrap{position:relative;width:210px;height:210px;margin-bottom:22px}
+.intro-svg{width:100%;height:100%;overflow:visible}
+.plot-ring{
+  fill:none;
+  stroke:rgba(242,207,102,.32);
+  stroke-width:1.4;
+  stroke-dasharray:8 6;
+  transform-origin:100px 100px;
+  animation:spinSlow 14s linear infinite;
+}
+.doc-body{
+  fill:rgba(201,154,30,.08);
+  stroke:var(--gold-light);
+  stroke-width:2.4;
+  stroke-dasharray:460;
+  stroke-dashoffset:460;
+  animation:drawPlot 1.1s ease forwards;
+}
+.doc-line{
+  stroke:rgba(255,255,255,.7);
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-dasharray:80;
+  stroke-dashoffset:80;
+  animation:drawPlot .8s .5s ease forwards;
+}
+.qr-badge{
+  fill:rgba(242,207,102,.25);
+  stroke:var(--gold-light);
+  stroke-width:1.5;
+  opacity:0;
+  animation:fadeUp .5s .8s ease forwards;
+}
+.check-stamp{
+  fill:none;
+  stroke:#3fc48c;
+  stroke-width:3.5;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-dasharray:60;
+  stroke-dashoffset:60;
+  animation:drawPlot .7s 1.1s ease forwards;
+}
+.coin-pulse{
+  fill:var(--gold-light);
+  opacity:0;
+  transform-origin:132px 134px;
+  animation:stampPop .6s .95s cubic-bezier(.22,1,.36,1) forwards;
+}
+.intro-badge{
+  display:inline-block;
+  border:1px solid rgba(242,207,102,.55);
+  background:rgba(201,154,30,.14);
+  color:var(--gold-light);
+  padding:4px 14px;border-radius:999px;
+  font-size:14px;font-weight:600;letter-spacing:.3px;
+  margin-bottom:10px;
+  opacity:0;transform:translateY(12px);
+  animation:fadeUp .6s .4s ease forwards;
+}
+.intro-title{
+  font-size:clamp(24px,5vw,34px);
+  color:#fff;
+  margin:0;
+  opacity:0;transform:translateY(14px);
+  animation:fadeUp .7s .65s ease forwards;
+}
+.intro-sub{
+  color:#d9c896;font-size:16px;margin:8px 0 0;
+  opacity:0;transform:translateY(14px);
+  animation:fadeUp .7s .9s ease forwards;
+}
+.intro-bar{
+  width:200px;height:3px;border-radius:99px;
+  background:rgba(255,255,255,.15);
+  margin-top:24px;overflow:hidden;
+}
+.intro-bar span{
+  display:block;height:100%;width:0%;
+  background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  animation:loadBar 2.6s linear forwards;
+}
+.skip-btn{
+  position:absolute;bottom:24px;right:24px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(242,207,102,.4);
+  color:var(--gold-light);
+  padding:6px 14px;border-radius:8px;
+  font:inherit;font-size:14px;cursor:pointer;
+}
+.skip-btn:hover{background:rgba(242,207,102,.2)}
+
+/* ===== MAIN PAGE MOVING GEOMETRY ===== */
+.top{position:sticky;top:0;z-index:20;background:rgba(11,27,50,.96);backdrop-filter:blur(6px);color:#fff;border-bottom:1px solid rgba(242,207,102,.28);padding-top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:21}
+.bar{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
+.bar a{padding:8px 12px;border-radius:8px;font-size:16px;color:var(--gold-light)}
+.bar a:hover{background:rgba(242,207,102,.12)}
+.bar b{font-size:18px;letter-spacing:.2px}
+
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#071222 0%,#0b1b32 45%,#173866 100%);
+  color:#fff;padding:42px 0 74px;
+  border-bottom:2px solid rgba(242,207,102,.35);
+}
+.hero-geo-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.hero-grid{
+  position:absolute;inset:-60px;
+  background-image:
+    linear-gradient(to right, rgba(242,207,102,.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242,207,102,.07) 1px, transparent 1px);
+  background-size:44px 44px;
+  animation:panGrid 18s linear infinite;
+}
+.geo-shape{position:absolute;border:1.5px solid rgba(242,207,102,.35);background:rgba(201,154,30,.05)}
+.geo-shape.s1{width:170px;height:170px;top:-40px;right:6%;transform:rotate(25deg);animation:floatRotate 16s ease-in-out infinite}
+.geo-shape.s2{width:95px;height:95px;bottom:14px;left:4%;border-radius:50%;border-style:dashed;animation:spinSlow 22s linear infinite}
+.geo-shape.s3{width:64px;height:64px;top:36%;right:22%;clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);background:rgba(242,207,102,.12);animation:driftY 7s ease-in-out infinite}
+.geo-shape.s4{width:120px;height:120px;bottom:-30px;right:14%;clip-path:polygon(50% 0%,0% 100%,100% 100%);background:rgba(242,207,102,.08);animation:floatRotate 19s reverse ease-in-out infinite}
+.geo-shape.s5{width:46px;height:46px;top:22px;left:18%;transform:rotate(45deg);border-color:rgba(242,207,102,.5);animation:driftY 9s reverse ease-in-out infinite}
+
+.hero h1{font-size:clamp(26px,5.4vw,40px);text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.hero .eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:14px;font-weight:600;color:var(--gold-light);
+  border:1px solid rgba(242,207,102,.4);background:rgba(201,154,30,.12);
+  padding:3px 12px;border-radius:999px;margin-bottom:12px;
+}
+.hero .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold-light);animation:pulseScale 1.6s infinite}
+.hero p{margin:10px 0 0;opacity:.92;max-width:38em}
+
+.main-wrap{position:relative;overflow-x:clip}
+.ambient-geo{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.45}
+.ambient-geo span{position:absolute;border:1px solid rgba(201,154,30,.18);animation:spinSlow 36s linear infinite}
+.ambient-geo .a1{width:240px;height:240px;top:28%;left:-110px;border-radius:24px}
+.ambient-geo .a2{width:190px;height:190px;bottom:10%;right:-80px;border-radius:50%;border-style:dashed;animation-direction:reverse}
+
+.sum{position:relative;z-index:3;margin-top:-42px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:18px;box-shadow:var(--shadow);padding:20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;text-align:center}
+.sum div{border-radius:12px;padding:12px 6px;background:var(--blue-soft)}
+.sum small{display:block;color:var(--muted);font-size:14px;line-height:1.4}
+.sum strong{display:block;font-size:26px;line-height:1.3;color:var(--navy2)}
+@media (prefers-color-scheme:dark){.sum strong{color:var(--gold-light)}}
+.sum .tot{background:var(--gold-soft);color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
+.sum .tot strong{color:var(--gold)}
+
+h2{font-size:24px;margin:38px 0 6px}
+h2::after{content:"";display:block;width:62px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--gold-light));margin-top:8px}
+.sub{color:var(--muted);margin:8px 0 18px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{position:relative;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--navy2);border-radius:14px;padding:14px 16px 14px 62px;margin-bottom:12px;counter-increment:s;box-shadow:0 2px 10px rgba(11,27,50,.04)}
+.steps li::before{content:counter(s,bengali);position:absolute;left:14px;top:14px;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy2));border:2px solid var(--gold-light);color:#fff;display:grid;place-items:center;font-weight:700}
+.steps b{display:block}
+.steps span.t{color:var(--muted);font-size:16px}
+.fee{display:inline-block;margin-top:6px;font-size:14px;font-weight:600;padding:0 10px;border-radius:999px;background:var(--gold-soft);color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.note{background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-left:5px solid var(--gold);border-radius:12px;padding:12px 16px;margin:12px 0}
+.note b{display:block;color:var(--navy)}
+@media (prefers-color-scheme:dark){.note b{color:var(--gold-light)}}
+.cmpg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cc{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.cc h3{font-size:17px}.cc p{margin:6px 0 0;font-size:16px}
+.list-box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;box-shadow:0 2px 10px rgba(11,27,50,.04)}
+.list-box ul{margin:6px 0;padding-left:20px}
+.list-box li{margin:6px 0;color:var(--ink)}
+.tbl-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px rgba(11,27,50,.04);margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:15.5px;min-width:520px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--blue-soft);color:var(--navy2);font-weight:700}
+@media (prefers-color-scheme:dark){th{color:var(--gold-light)}}
+tr:last-child td{border-bottom:0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0}
+.cta a{padding:12px 22px;border-radius:10px;font-weight:600;background:linear-gradient(135deg,var(--navy),var(--navy2));color:var(--gold-light);border:1px solid rgba(242,207,102,.4);transition:transform .2s,filter .2s}
+.cta a.alt{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.cta a:hover{filter:brightness(1.12);transform:translateY(-1px)}
+footer{margin-top:30px;padding:20px 0 34px;color:var(--muted);font-size:15px;border-top:1px solid var(--line);position:relative;z-index:2}
+
+/* ===== KEYFRAMES ===== */
+@keyframes drawPlot{to{stroke-dashoffset:0}}
+@keyframes spinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes panGrid{from{transform:translate(0,0)}to{transform:translate(48px,48px)}}
+@keyframes floatRotate{
+  0%,100%{transform:translateY(0) rotate(25deg)}
+  50%{transform:translateY(-16px) rotate(42deg)}
+}
+@keyframes driftY{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+@keyframes pulseScale{
+  0%,100%{transform:scale(1);opacity:.9}
+  50%{transform:scale(1.08);opacity:1}
+}
+@keyframes stampPop{
+  0%{opacity:0;transform:scale(.4)}
+  70%{opacity:1;transform:scale(1.12)}
+  100%{opacity:1;transform:scale(1)}
+}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+@keyframes loadBar{to{width:100%}}
+
+@counter-style bengali{system:numeric;symbols:"০" "১" "২" "৩" "৪" "৫" "৬" "৭" "৮" "৯"}
+@media (max-width:700px){.cmpg{grid-template-columns:1fr}}
+@media (max-width:600px){.sum{grid-template-columns:1fr}.sum strong{font-size:24px}}
+@media (prefers-reduced-motion:reduce){
+  .intro-bg-grid,.hero-grid,.geo-shape,.ambient-geo span,.plot-ring{animation:none!important}
+}
+@media print{#intro-screen,.hero-geo-layer,.ambient-geo,.top,body::before,.cta{display:none}}
+</style>
+</head>
+<body>
+
+<!-- ===== 2.5 SECOND CUSTOM GEOMETRIC INTRO: DIGITAL KHANJA & DAKHILA ===== -->
+<div id="intro-screen" aria-label="অনলাইনে খাজনা ভূমিকা">
+  <div class="intro-bg-grid"></div>
+  <div class="intro-geo-wrap">
+    <svg class="intro-svg" viewBox="0 0 200 200" aria-hidden="true">
+      <circle class="plot-ring" cx="100" cy="100" r="88"/>
+      <!-- Dakhila receipt document -->
+      <rect class="doc-body" x="52" y="42" width="96" height="116" rx="10"/>
+      <line class="doc-line" x1="70" y1="68" x2="130" y2="68"/>
+      <line class="doc-line" x1="70" y1="86" x2="122" y2="86"/>
+      <line class="doc-line" x1="70" y1="104" x2="110" y2="104"/>
+      <!-- QR placeholder block -->
+      <rect class="qr-badge" x="68" y="120" width="24" height="24" rx="3"/>
+      <!-- Verified seal / checkmark -->
+      <circle class="coin-pulse" cx="132" cy="134" r="20"/>
+      <path class="check-stamp" d="M123 134 L129 140 L141 127"/>
+    </svg>
+  </div>
+  <div class="intro-badge">ভূমি উন্নয়ন কর আইন, ২০২৩</div>
+  <h1 class="intro-title">অনলাইনে খাজনা ও দাখিলা</h1>
+  <p class="intro-sub">ldtax.gov.bd-তে নিবন্ধন, করের হার, বকেয়া হিসাব ও QR দাখিলা</p>
+  <div class="intro-bar"><span></span></div>
+  <button class="skip-btn" type="button" id="skip-intro">স্কিপ করুন →</button>
+</div>
+
+<!-- Subtle Ambient Geometry on Main Page -->
+<div class="ambient-geo" aria-hidden="true">
+  <span class="a1"></span>
+  <span class="a2"></span>
+</div>
+
+<header class="top"><div class="wrap bar"><a href="index.html">← ভূমি সহায়ক</a><b>অনলাইনে খাজনা</b></div></header>
+
+<section class="hero">
+  <div class="hero-geo-layer" aria-hidden="true">
+    <div class="hero-grid"></div>
+    <div class="geo-shape s1"></div>
+    <div class="geo-shape s2"></div>
+    <div class="geo-shape s3"></div>
+    <div class="geo-shape s4"></div>
+    <div class="geo-shape s5"></div>
+  </div>
+  <div class="wrap">
+    <span class="eyebrow">ldtax.gov.bd • ১৬১২২ হটলাইন</span>
+    <h1>অনলাইনে খাজনা (ভূমি উন্নয়ন কর): নিয়ম, হার ও দাখিলা</h1>
+    <p>ঘরে বসেই কীভাবে নিবন্ধন করবেন, কোন জমির করের হার কত, ২৫ বিঘা পর্যন্ত কৃষি জমির মওকুফ কীভাবে প্রযোজ্য এবং QR-কোডযুক্ত দাখিলা কীভাবে পাবেন—সব বিস্তারিত।</p>
+  </div>
+</section>
+
+<main class="wrap main-wrap">
+  <div class="sum" role="group" aria-label="এক নজরে">
+    <div><small>কৃষি জমির কর মওকুফ<br>(পরিবার প্রতি সর্বোচ্চ)</small><strong>২৫ বিঘা</strong></div>
+    <div><small>জরিমানা ছাড়া শেষ সময়<br>(প্রতি কর-বছর)</small><strong>৩০ জুন</strong></div>
+    <div class="tot"><small>বকেয়া করের ওপর<br>বার্ষিক জরিমানা</small><strong>৬.২৫%</strong></div>
+  </div>
+
+  <h2 id="ki">ভূমি উন্নয়ন কর (খাজনা) কী</h2>
+  <p class="sub">জমির মালিকানা ও ভোগদখলের বিপরীতে সরকারকে প্রতি বছর যে নির্ধারিত কর দিতে হয়, তাকে <strong>ভূমি উন্নয়ন কর</strong> বা প্রচলিত ভাষায় <strong>খাজনা</strong> বলে। বর্তমানে <em>ভূমি উন্নয়ন কর আইন, ২০২৩</em> অনুযায়ী এটি পরিচালিত হয়। সরকার ১৪ এপ্রিল ২০২৩ থেকে ম্যানুয়াল বা নগদে খাজনা আদায় বন্ধ করে অনলাইনে (<strong>ldtax.gov.bd</strong>) পরিশোধ বাধ্যতামূলক করেছে। কর-বছর ধরা হয় <strong>১ জুলাই থেকে পরের বছরের ৩০ জুন</strong> পর্যন্ত।</p>
+
+  <h2 id="har">জমির শ্রেণিভেদে করের হার (শতাংশপ্রতি, বছরে)</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>জমির ধরন ও এলাকা</th>
+          <th>বার্ষিক করের হার</th>
+          <th>বিশেষ নিয়ম</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>কৃষি জমি (মোট ২৫ বিঘা বা ৮২৫ শতাংশ পর্যন্ত)</strong></td>
+          <td>মওকুফ (দাখিলা ফি ১০ টাকা)</td>
+          <td>পরিবারের সব মৌজার কৃষি জমি মিলিয়ে ২৫ বিঘা পর্যন্ত।</td>
+        </tr>
+        <tr>
+          <td><strong>কৃষি জমি (২৫ বিঘার বেশি হলে)</strong></td>
+          <td>শতাংশপ্রতি ২ টাকা</td>
+          <td>সীমা পেরোলে পুরো জমির ওপরই কর দিতে হয়।</td>
+        </tr>
+        <tr>
+          <td><strong>চা, কফি, রাবার, বাগান ও বাণিজ্যিক খামার</strong></td>
+          <td>শতাংশপ্রতি ২ টাকা</td>
+          <td>জমির পরিমাণ যাই হোক, মওকুফ প্রযোজ্য নয়।</td>
+        </tr>
+        <tr>
+          <td><strong>ঢাকা ও চট্টগ্রাম সিটি কর্পোরেশন (আবাসিক)</strong></td>
+          <td>শতাংশপ্রতি ৬০ টাকা</td>
+          <td>ফ্ল্যাট মালিকরা শুধু অযুতাংশ অনুযায়ী কর দেবেন।</td>
+        </tr>
+        <tr>
+          <td><strong>ঢাকা ও চট্টগ্রাম সিটি কর্পোরেশন (বাণিজ্যিক/শিল্প)</strong></td>
+          <td>শতাংশপ্রতি ৩০০ টাকা</td>
+          <td>দোকান, অফিস, কারখানা ও বাণিজ্যিক ফ্ল্যাট।</td>
+        </tr>
+        <tr>
+          <td><strong>জেলা সদর পৌরসভা</strong></td>
+          <td>বাণিজ্যিক ২০০ / শিল্প ১২৫ টাকা</td>
+          <td>আবাসিক হার পৌরসভার শ্রেণিভেদে নির্ধারিত।</td>
+        </tr>
+        <tr>
+          <td><strong>পৌর এলাকার বাইরের গ্রামীণ আবাসিক জমি</strong></td>
+          <td>শতাংশপ্রতি ১০ টাকা</td>
+          <td>বাণিজ্যিক ৪০ টাকা, শিল্প ৩০ টাকা (পৌর বহির্ভূত)।</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="dhap">অনলাইনে খাজনা দেওয়ার ধাপে ধাপে নিয়ম</h2>
+  <p class="sub">নিচের ধাপগুলো অনুসরণ করে <strong>ldtax.gov.bd</strong> অথবা <strong>land.gov.bd</strong> থেকে খাজনা পরিশোধ করুন:</p>
+  <ol class="steps">
+    <li><b>প্রয়োজনীয় কাগজপত্র হাতের কাছে রাখুন</b><span class="t">জাতীয় পরিচয়পত্র (NID), সচল মোবাইল নম্বর, সর্বশেষ খতিয়ান/নামজারি খতিয়ান নম্বর, মৌজার নাম এবং পুরনো দাখিলা (থাকলে) সঙ্গে রাখুন।</span></li>
+    <li><b>ldtax.gov.bd-তে নাগরিক নিবন্ধন করুন</b><span class="t">ওয়েবসাইটে গিয়ে “নিবন্ধন করুন” নির্বাচন করুন। মোবাইল নম্বর, এনআইডি নম্বর ও জন্মতারিখ দিয়ে ওটিপি যাচাই করে প্রোফাইল সম্পূর্ণ করুন।</span></li>
+    <li><b>খতিয়ান ও হোল্ডিং যোগ করুন</b><span class="t">লগইন করে বিভাগ, জেলা, উপজেলা/সার্কেল ও মৌজা বেছে খতিয়ান নম্বর ও আপনার অংশ উল্লেখ করে হোল্ডিং যুক্ত করুন। প্রতিটি আলাদা মৌজার জমি আলাদাভাবে যোগ করতে হবে।</span></li>
+    <li><b>ভূমি অফিসের যাচাই ও অনুমোদনের অপেক্ষা</b><span class="t">সংশ্লিষ্ট ইউনিয়ন বা পৌর ভূমি অফিস আপনার কাগজপত্র যাচাই করে হোল্ডিংটি অনুমোদন করবে। সাধারণত ১৫ কার্যদিবসের মধ্যে যাচাই না হলে বা কোনো ভুল থাকলে এসি (ল্যান্ড) অফিসে বা ১৬১২২ নম্বরে যোগাযোগ করুন।</span></li>
+    <li><b>দাবি (বকেয়া) যাচাই ও টোকেন তৈরি</b><span class="t">অনুমোদনের পর চলতি বছর ও বকেয়া করের পরিমাণ দেখে নিন। জমির পরিমাণ, শ্রেণি বা মালিকের নামে ভুল থাকলে টাকা দেওয়ার আগেই পোর্টালের “আপত্তি” অপশন ব্যবহার করুন। চাইলে চলতি বছরের সঙ্গে সর্বোচ্চ <strong>৩ বছরের অগ্রিম কর</strong> একসঙ্গে দেওয়া যায়।</span></li>
+    <li><b>অনলাইনে পেমেন্ট করুন</b><span class="t">পেমেন্ট টোকেন ব্যবহার করে <strong>বিকাশ, নগদ, রকেট, উপায়, মেঘনাপে, ব্যাংক কার্ড বা ইন্টারনেট ব্যাংকিং</strong>-এর মাধ্যমে পরিশোধ করুন।</span></li>
+    <li><b>QR-কোডযুক্ত দাখিলা ডাউনলোড ও সংরক্ষণ</b><span class="t">পেমেন্ট সফল হলেই প্রোফাইল থেকে অনলাইন দাখিলা ডাউনলোড করে প্রিন্ট করে রাখুন। এই QR-কোডযুক্ত ডিজিটাল দাখিলা ভূমি উন্নয়ন কর আইন, ২০২৩-এর ধারা ৮ অনুযায়ী সম্পূর্ণ বৈধ প্রমাণ।</span></li>
+  </ol>
+
+  <h2 id="bishesh">প্রবাসী ও অন্যান্য গুরুত্বপূর্ণ নিয়ম</h2>
+  <div class="cmpg">
+    <div class="cc">
+      <h3>প্রবাসীদের জন্য (NRB)</h3>
+      <p><b>কিভাবে:</b> প্রবাসীরা বিদেশে বসেই পাসপোর্ট ও প্রবাসী ট্যাবের মাধ্যমে <strong>ldtax.gov.bd</strong>-তে নিবন্ধন করতে পারেন অথবা পরিবারের বিশ্বস্ত কাউকে দিয়ে হোল্ডিং নিবন্ধন করিয়ে নিতে পারেন।</p>
+    </div>
+    <div class="cc">
+      <h3>বকেয়া ও জরিমানা</h3>
+      <p><b>ফলাফল:</b> ৩০ জুনের মধ্যে না দিলে বকেয়া হয়। টানা তিন বছর বকেয়া থাকলে বার্ষিক <strong>৬.২৫% হারে জরিমানা</strong> যোগ হয় এবং সরকার <em>সার্টিফিকেট মামলা</em> করতে পারে।</p>
+    </div>
+    <div class="cc">
+      <h3>কেনা জমির খাজনা</h3>
+      <p><b>শর্ত:</b> জমি কেনার পর প্রথমে <strong>নামজারি (মিউটেশন)</strong> সম্পন্ন না করলে আপনার নামে হোল্ডিং তৈরি হবে না এবং হালনাগাদ দাখিলা ছাড়া জমি বিক্রি বা রেজিস্ট্রেশন করা যায় না।</p>
+    </div>
+  </div>
+
+  <h2 id="sotorko">সাধারণ ভুল ও জরুরি সতর্কতা</h2>
+  <div class="list-box">
+    <ul>
+      <li><strong>কাউকে নগদ টাকা দেবেন না:</strong> ভূমি অফিসে বা কোনো দালালের হাতে নগদে খাজনা দেবেন না। কেউ অতিরিক্ত টাকা দাবি করলে ভূমি মন্ত্রণালয়ের হটলাইন <strong>১৬১২২</strong> নম্বরে অভিযোগ জানান।</li>
+      <li><strong>ওটিপি বা পিন শেয়ার করবেন না:</strong> নিজেকে ভূমি অফিসের কর্মকর্তা পরিচয় দিয়ে কেউ ফোন করে ওটিপি (OTP) বা মোবাইল ব্যাংকিংয়ের পিন চাইলে কখনোই দেবেন না।</li>
+      <li><strong>টাকা কেটে গেলে দাখিলা না এলে:</strong> দ্বিতীয়বার পেমেন্ট করবেন না। ট্রানজ্যাকশন আইডি (TrxID) সংরক্ষণ করে ১৬১২২ নম্বরে কল করুন বা সংশ্লিষ্ট ভূমি অফিসে যোগাযোগ করুন।</li>
+      <li><strong>ভুয়া ওয়েবসাইট এড়িয়ে চলুন:</strong> সবসময় সঠিক ঠিকানা <strong>ldtax.gov.bd</strong> বা <strong>land.gov.bd</strong> যাচাই করে ব্যবহার করুন।</li>
+    </ul>
+  </div>
+
+  <div class="cta">
+    <a href="https://ldtax.gov.bd" rel="noopener">ldtax.gov.bd পোর্টালে যান</a>
+    <a class="alt" href="https://land.gov.bd" rel="noopener">ভূমি মন্ত্রণালয় পোর্টাল</a>
+    <a class="alt" href="index.html">মূল পাতা</a>
+  </div>
+
+  <footer>তথ্যসূত্র: ভূমি উন্নয়ন কর আইন, ২০২৩ এবং ভূমি মন্ত্রণালয়ের অফিসিয়াল পোর্টাল (ldtax.gov.bd ও land.gov.bd)। শেষ যাচাই: ডিসেম্বর ২০২৬। এই পেজ সাধারণ তথ্যের জন্য, আইনি পরামর্শ নয়। যেকোনো সহায়তার জন্য ভূমি সেবা হটলাইন <strong>১৬১২২</strong> অথবা সরকারি লিগ্যাল এইড (<strong>১৬৪৩০</strong>)-এ যোগাযোগ করুন।</footer>
+</main>
+
+<script>
+(function(){
+  var intro = document.getElementById('intro-screen');
+  var skipBtn = document.getElementById('skip-intro');
+  function closeIntro(){
+    if(!intro || intro.classList.contains('hide')) return;
+    intro.classList.add('hide');
+    setTimeout(function(){ intro.remove(); }, 750);
+  }
+  var timer = setTimeout(closeIntro, 2600);
+  if(skipBtn){
+    skipBtn.addEventListener('click', function(){
+      clearTimeout(timer);
+      closeIntro();
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="প্রবাসীদের জমির কাজ: পাওয়ার অব অ্যাটর্নি আইন ও বিধিমালা, দূতাবাস সত্যায়ন, পররাষ্ট্র মন্ত্রণালয় ও জেলা প্রশাসকের দপ্তর, অনলাইন নামজারি ও খাজনা, ওয়ারিশ ও দখল সুরক্ষা।">
+<meta name="theme-color" content="#0b1d36">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>প্রবাসীদের জমির কাজ — ভূমি সহায়ক</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f4f7fb;
+  --surface:#ffffff;
+  --ink:#10223b;
+  --muted:#4e627b;
+  --line:#d5dfec;
+  --navy:#0b1d36;
+  --navy2:#13325b;
+  --navy-accent:#1c477e;
+  --green:#0d7a4e;
+  --green-soft:#e4f5ee;
+  --blue-soft:#ebf2fa;
+  --gold:#c98a00;
+  --gold-soft:#fff6df;
+  --gold-bright:#f2c14e;
+  --gold-light:#ffd670;
+  --shadow:0 2px 6px rgba(11,29,54,.05), 0 10px 26px rgba(11,29,54,.07);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#081221;
+    --surface:#0f1f36;
+    --ink:#edf3fb;
+    --muted:#9fb4ce;
+    --line:#203654;
+    --navy:#06101e;
+    --navy2:#122c4f;
+    --navy-accent:#1a3f70;
+    --green:#41c992;
+    --green-soft:#0e2e21;
+    --blue-soft:#142842;
+    --gold:#f2b632;
+    --gold-soft:#261f0f;
+    --gold-bright:#ffd166;
+    --gold-light:#ffe094;
+    --shadow:0 8px 28px rgba(0,0,0,.45);
+    color-scheme:dark
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#081221;
+  --surface:#0f1f36;
+  --ink:#edf3fb;
+  --muted:#9fb4ce;
+  --line:#203654;
+  --navy:#06101e;
+  --navy2:#122c4f;
+  --navy-accent:#1a3f70;
+  --green:#41c992;
+  --green-soft:#0e2e21;
+  --blue-soft:#142842;
+  --gold:#f2b632;
+  --gold-soft:#261f0f;
+  --gold-bright:#ffd166;
+  --gold-light:#ffe094;
+  --shadow:0 8px 28px rgba(0,0,0,.45);
+  color-scheme:dark
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;font-size:17px;line-height:1.7;-webkit-text-size-adjust:100%;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px;position:relative;z-index:2}
+h1,h2,h3{margin:0;line-height:1.35;font-weight:700}
+
+#intro-overlay{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 42%,#1a4475 0%,#0b1d36 56%,#050f1d 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;overflow:hidden;transition:opacity .65s ease, visibility .65s ease, transform .65s ease}
+#intro-overlay.hide{opacity:0;visibility:hidden;transform:scale(1.04);pointer-events:none}
+.intro-grid{position:absolute;inset:-50%;background-image:linear-gradient(rgba(242,193,78,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(242,193,78,.09) 1px,transparent 1px);background-size:44px 44px;transform:perspective(500px) rotateX(60deg);animation:gridMove 4s linear infinite}
+@keyframes gridMove{from{transform:perspective(500px) rotateX(60deg) translateY(0)}to{transform:perspective(500px) rotateX(60deg) translateY(44px)}}
+.intro-scene{position:relative;width:min(92vw,420px);z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto}
+.geo-ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1.5px dashed rgba(242,193,78,.45);transform:translate(-50%,-50%);pointer-events:none}
+.geo-ring.r1{width:300px;height:300px;animation:spinCW 12s linear infinite}
+.geo-ring.r2{width:360px;height:360px;border-style:solid;border-color:rgba(242,193,78,.18);animation:spinCCW 18s linear infinite}
+@keyframes spinCW{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes spinCCW{to{transform:translate(-50%,-50%) rotate(-360deg)}}
+.pro-svg{width:100%;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 16px 32px rgba(0,0,0,.45))}
+.draw-line{stroke-dasharray:600;stroke-dashoffset:600;animation:drawIn 1.1s cubic-bezier(.22,.61,.36,1) forwards}
+.pop-in{opacity:0;transform-box:fill-box;transform-origin:center;animation:popIn .55s cubic-bezier(.34,1.56,.64,1) forwards}
+.d1{animation-delay:.25s}.d2{animation-delay:.55s}.d3{animation-delay:.85s}
+@keyframes drawIn{to{stroke-dashoffset:0}}
+@keyframes popIn{from{opacity:0;transform:scale(.75) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.plane-fly{transform-box:fill-box;transform-origin:center;animation:planeGlide 2.2s ease-in-out .2s forwards}
+@keyframes planeGlide{0%{opacity:0;transform:translate(-50px,24px) scale(.85)}50%{opacity:1;transform:translate(6px,-4px) scale(1.04)}100%{opacity:1;transform:translate(22px,-12px) scale(1)}}
+.intro-title{margin-top:10px;font-size:24px;font-weight:700;color:var(--gold-bright);letter-spacing:.3px;opacity:0;animation:fadeUp .6s ease .5s forwards}
+.intro-sub{margin-top:2px;font-size:15px;color:rgba(255,255,255,.88);opacity:0;animation:fadeUp .6s ease .85s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.intro-bar{width:220px;height:4px;background:rgba(255,255,255,.16);border-radius:99px;margin:18px auto 0;overflow:hidden}
+.intro-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#c98a00,#ffd670,#c98a00);animation:barFill 2.65s linear forwards}
+@keyframes barFill{to{width:100%}}
+.skip-btn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);right:18px;z-index:3;background:rgba(255,255,255,.1);border:1px solid rgba(242,193,78,.5);color:#ffd670;font:inherit;font-size:14px;padding:5px 14px;border-radius:999px;cursor:pointer}
+.skip-btn:hover{background:rgba(242,193,78,.22)}
+
+.top{position:sticky;top:0;z-index:20;background:rgba(11,29,54,.96);backdrop-filter:blur(8px);color:#fff;padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid rgba(242,193,78,.32)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:21}
+.bar{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
+.bar a{padding:8px 12px;border-radius:8px;font-size:16px;color:#edf3fb}
+.bar a:hover{background:rgba(242,193,78,.15);color:#ffd670}
+.bar b{font-size:18px;color:var(--gold-bright)}
+
+.hero{position:relative;background:radial-gradient(circle at 82% 28%, rgba(242,193,78,.16) 0%, transparent 45%),linear-gradient(135deg,#071426 0%,#0f2a4a 52%,#163b69 100%);color:#fff;padding:42px 0 74px;overflow:hidden;border-bottom:2px solid rgba(242,193,78,.28)}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero-grid{display:flex;align-items:center;justify-content:space-between;gap:22px}
+.hero-text{flex:1}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 13px;border-radius:999px;background:rgba(242,193,78,.14);border:1px solid rgba(242,193,78,.55);color:#ffd670;font-size:14px;font-weight:600;margin-bottom:12px}
+.hero h1{font-size:clamp(26px,5.2vw,40px);color:#ffffff;text-shadow:0 2px 12px rgba(0,0,0,.28)}
+.hero p{margin:10px 0 0;color:rgba(237,243,251,.92);max-width:34em;font-size:18px}
+.hero-art{width:205px;flex-shrink:0;filter:drop-shadow(0 12px 24px rgba(0,0,0,.35));animation:floatSlow 4.5s ease-in-out infinite}
+@keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (max-width:680px){.hero-grid{flex-direction:column;text-align:center}.hero-art{width:165px}.hero p{margin-inline:auto}}
+
+#bg-geo{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.22}
+main.wrap{position:relative;z-index:2}
+
+.sum{margin-top:-44px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:18px;box-shadow:var(--shadow);padding:20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;text-align:center;position:relative;z-index:3}
+.sum div{border-radius:12px;padding:14px 10px;background:var(--blue-soft);border:1px solid color-mix(in srgb,var(--navy-accent) 14%,transparent)}
+.sum small{display:block;color:var(--muted);font-size:14px;line-height:1.4;margin-bottom:4px}
+.sum strong{display:block;font-size:21px;line-height:1.35;color:var(--navy2)}
+@media (prefers-color-scheme:dark){.sum strong{color:#eaf2fc}}
+.sum .tot{background:var(--green-soft);border-color:color-mix(in srgb,var(--green) 24%,transparent)}
+.sum .tot strong{color:var(--green)}
+
+h2{font-size:24px;margin:36px 0 8px;color:var(--navy)}
+@media (prefers-color-scheme:dark){h2{color:var(--gold-bright)}}
+h2::after{content:"";display:block;width:62px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--gold-bright));margin-top:8px}
+.sub{color:var(--muted);margin:8px 0 16px;font-size:16.5px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--navy-accent);border-radius:16px;padding:20px 22px;margin:16px 0;box-shadow:var(--shadow)}
+.card.green{border-left-color:var(--green)}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:7px 0}
+li strong{color:var(--ink)}
+
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.step{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:16px 18px;box-shadow:0 2px 8px rgba(11,29,54,.04)}
+.step-num{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--gold-soft);border:1px solid var(--gold);color:#8f6000;font-size:13.5px;font-weight:700;margin-bottom:6px}
+@media (prefers-color-scheme:dark){.step-num{color:var(--gold-bright)}}
+.step h3{font-size:17.5px;color:var(--navy2);margin-bottom:5px}
+@media (prefers-color-scheme:dark){.step h3{color:var(--gold-bright)}}
+.step p{margin:0;color:var(--muted);font-size:15.5px}
+
+.tbl-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--navy);color:var(--gold-bright);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.chk:last-child{border-bottom:0}
+.chk input{width:20px;height:20px;margin-top:3px;accent-color:var(--green);flex-shrink:0}
+
+.portal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.portal{display:block;background:var(--blue-soft);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;padding:14px 16px;transition:transform .16s,border-color .16s}
+.portal:hover{transform:translateY(-2px);border-color:var(--gold)}
+.portal b{display:block;color:var(--navy2);font-size:16.5px}
+@media (prefers-color-scheme:dark){.portal b{color:var(--gold-bright)}}
+.portal span{font-size:14.5px;color:var(--green);text-decoration:underline;font-weight:600}
+
+.note{background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);border-left:5px solid var(--gold);border-radius:13px;padding:14px 18px;margin:18px 0;color:var(--ink)}
+.note b{display:block;color:#8f6000;margin-bottom:3px}
+@media (prefers-color-scheme:dark){.note b{color:var(--gold-bright)}}
+
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}
+.cta a{padding:12px 22px;border-radius:10px;font-weight:600;background:linear-gradient(135deg,var(--navy),var(--navy-accent));color:var(--gold-light);border:1px solid rgba(242,193,78,.45)}
+.cta a.alt{background:var(--surface);color:var(--navy2);border:1px solid var(--line)}
+@media (prefers-color-scheme:dark){.cta a.alt{color:var(--ink)}}
+
+footer{margin-top:34px;padding:22px 0 38px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
+@media (max-width:680px){.sum,.steps,.portal-grid{grid-template-columns:1fr}}
+@media print{.top,body::before,.hero,.cta,#intro-overlay,#hero-canvas,#bg-geo{display:none!important}}
+@media (prefers-reduced-motion:reduce){#intro-overlay{display:none}.hero-art,.geo-ring,.intro-grid,.plane-fly{animation:none}}
+</style>
+</head>
+<body>
+<div id="intro-overlay" role="dialog" aria-label="প্রবাসীদের জমির কাজ অ্যানিমেশন ইন্ট্রো">
+  <div class="intro-grid"></div>
+  <button type="button" class="skip-btn" id="skip-intro">স্কিপ করুন ✕</button>
+  <div class="intro-scene">
+    <div class="geo-ring r1"></div>
+    <div class="geo-ring r2"></div>
+    <svg class="pro-svg" viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="115" y="40" width="170" height="162" rx="10" fill="#071426" stroke="#f2c14e" stroke-width="2.5" class="draw-line"/>
+      <rect x="133" y="58" width="134" height="22" rx="4" fill="#163b69" stroke="#f2c14e" stroke-width="1.2" class="pop-in d1"/>
+      <text x="200" y="73" text-anchor="middle" fill="#ffd670" font-family="Hind Siliguri, sans-serif" font-size="11.5" font-weight="700">পাওয়ার অব অ্যাটর্নি</text>
+      <line x1="135" y1="98" x2="255" y2="98" stroke="rgba(255,255,255,.7)" stroke-width="2" class="draw-line d1"/>
+      <line x1="135" y1="116" x2="240" y2="116" stroke="rgba(255,255,255,.55)" stroke-width="2" class="draw-line d2"/>
+      <line x1="135" y1="134" x2="252" y2="134" stroke="rgba(255,255,255,.55)" stroke-width="2" class="draw-line d2"/>
+      <circle cx="242" cy="166" r="19" fill="#0d7a4e" stroke="#ffd670" stroke-width="2" class="pop-in d3"/>
+      <text x="242" y="171" text-anchor="middle" fill="#fff" font-family="Hind Siliguri, sans-serif" font-size="12" font-weight="700">✓</text>
+      <path d="M58 188 Q200 10 342 74" stroke="rgba(255,214,112,.45)" stroke-width="1.8" stroke-dasharray="5 5" class="draw-line"/>
+      <g class="plane-fly"><path d="M292 78 L330 62 L316 96 L308 84 L296 86 Z" fill="#ffd670" stroke="#0b1d36" stroke-width="1.2"/></g>
+    </svg>
+    <div class="intro-title">প্রবাসীদের জমির কাজ</div>
+    <div class="intro-sub">পাওয়ার অব অ্যাটর্নি, দূতাবাস সত্যায়ন, নামজারি ও আইনি সুরক্ষা</div>
+    <div class="intro-bar"><span></span></div>
+  </div>
+</div>
+<canvas id="bg-geo" aria-hidden="true"></canvas>
+<header class="top"><div class="wrap bar"><a href="index.html">← ভূমি সহায়ক</a><b>প্রবাসীদের জমির কাজ</b></div></header>
+<section class="hero">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <div class="hero-badge">◆ প্রবাসী ভূমি ও আইন নির্দেশিকা</div>
+      <h1>প্রবাসীদের জমির কাজ ও আইনি প্রক্রিয়া</h1>
+      <p>বিদেশে অবস্থান করেও কীভাবে বৈধভাবে পাওয়ার অব অ্যাটর্নি, নামজারি, খাজনা, ওয়ারিশ ও দখল সুরক্ষা সম্পন্ন করবেন—তার পূর্ণাঙ্গ সরকারি গাইড।</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 210 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="15" y1="132" x2="195" y2="132" stroke="#f2c14e" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="44" y="22" width="122" height="106" rx="8" fill="#071426" fill-opacity=".9" stroke="#f2c14e" stroke-width="2"/>
+        <rect x="58" y="34" width="94" height="18" rx="3" fill="#163b69" stroke="#f2c14e" stroke-width="1"/>
+        <line x1="60" y1="68" x2="148" y2="68" stroke="#ffd670" stroke-width="2"/>
+        <line x1="60" y1="84" x2="136" y2="84" stroke="rgba(255,255,255,.65)" stroke-width="1.8"/>
+        <line x1="60" y1="100" x2="122" y2="100" stroke="rgba(255,255,255,.5)" stroke-width="1.8"/>
+        <path d="M148 42 L182 24 L170 52 L162 46 Z" fill="#ffd670"/>
+      </svg>
+    </div>
+  </div>
+</section>
+<main class="wrap">
+  <div class="sum" role="group" aria-label="এক নজরে">
+    <div><small>মূল আইন</small><strong>POA Act, 2012</strong></div>
+    <div><small>ভেরিফিকেশন সময়</small><strong>৪৫ দিন (বিধিমালা)</strong></div>
+    <div class="tot"><small>বিনামূল্যে সহায়তা</small><strong>লিগ্যাল এইড: ১৬৪৩০</strong></div>
+  </div>
+  <h2>১. পাওয়ার অব অ্যাটর্নি (POA) — ধাপে ধাপে প্রক্রিয়া</h2>
+  <p class="sub">প্রবাসীদের জমির ক্রয়-বিক্রয়, দলিল সম্পাদন, নামজারি বা মামলা পরিচালনার জন্য <strong>পাওয়ার অব অ্যাটর্নি আইন, ২০১২</strong> ও সংশ্লিষ্ট বিধিমালা অনুযায়ী বৈধ আমমোক্তারনামা আবশ্যক।</p>
+  <div class="steps">
+    <div class="step"><span class="step-num">ধাপ ১</span><h3>খসড়া ও তফসিল প্রস্তুত</h3><p>প্রতিনিধিকে (অ্যাটর্নি) কোন কোন ক্ষমতা দিচ্ছেন তা স্পষ্টভাবে উল্লেখ করুন। জমির মৌজা, খতিয়ান, দাগ ও পরিমাণ নির্ভুল রাখুন।</p></div>
+    <div class="step"><span class="step-num">ধাপ ২</span><h3>দূতাবাস / মিশনে সম্পাদন</h3><p>সংশ্লিষ্ট দেশের বাংলাদেশ দূতাবাস বা হাইকমিশনে দাতা ও গ্রহীতার ছবি, এনআইডি/পাসপোর্ট কপি এবং প্রযোজ্য ফি সহ দলিল সম্পাদন ও সত্যায়ন করুন।</p></div>
+    <div class="step"><span class="step-num">ধাপ ৩</span><h3>পররাষ্ট্র মন্ত্রণালয় (MOFA) সত্যায়ন</h3><p>দূতাবাস থেকে সত্যায়িত কপি দেশে পাঠিয়ে পররাষ্ট্র মন্ত্রণালয়ের কনস্যুলার উইং থেকে কাউন্টার-সাইন / সত্যায়ন সম্পন্ন করুন।</p></div>
+    <div class="step"><span class="step-num">ধাপ ৪</span><h3>জেলা প্রশাসক (DC) অফিসে ভেরিফিকেশন</h3><p>আইন ও বিধিমালা অনুযায়ী নির্ধারিত সময়সীমার (সাধারণত ৪৫ কর্মদিবস) মধ্যে জেলা প্রশাসকের দপ্তরে যাচাই ও রেজিস্ট্রেশন/ব্যবহারযোগ্যতা নিশ্চিত করুন।</p></div>
+  </div>
+  <h2>২. প্রযোজ্য প্রধান সরকারি আইন ও বিধিমালা</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>আইন / বিধিমালা</th><th>প্রবাসীদের ক্ষেত্রে প্রাসঙ্গিকতা</th></tr></thead>
+      <tbody>
+        <tr><td><strong>পাওয়ার অব অ্যাটর্নি আইন, ২০১২ ও বিধিমালা, ২০১৫</strong></td><td>বিদেশ থেকে সম্পাদিত আমমোক্তারনামার বৈধতা, রক্তের সম্পর্ক/প্রতিনিধি নির্ধারণ ও জেলা প্রশাসকের যাচাই প্রক্রিয়া।</td></tr>
+        <tr><td><strong>রেজিস্ট্রেশন আইন, ১৯০৮</strong></td><td>জমি ক্রয়-বিক্রয়, বায়না, হেবা বা বণ্টন দলিল রেজিস্ট্রেশন ও কমিশন/অ্যাটর্নির মাধ্যমে দলিল দাখিল।</td></tr>
+        <tr><td><strong>স্ট্যাম্প অ্যাক্ট, ১৮৯৯</strong></td><td>দলিল ও আমমোক্তারনামার ধরন অনুযায়ী নির্ধারিত স্ট্যাম্প শুল্ক পরিশোধ।</td></tr>
+        <tr><td><strong>ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন, ২০২৩</strong></td><td>প্রবাসীর অনুপস্থিতিতে অবৈধ দখল, জাল দলিল বা সীমানা লঙ্ঘনের বিরুদ্ধে প্রশাসনিক ও ফৌজদারি প্রতিকার।</td></tr>
+        <tr><td><strong>রাষ্ট্রীয় অধিগ্রহণ ও প্রজাস্বত্ব আইন, ১৯৫০ (SAT Act)</strong></td><td>খতিয়ান, নামজারি (মিউটেশন), জমাভাগ, খাজনা (এলডি ট্যাক্স) ও রেকর্ড সংশোধনের ভিত্তি।</td></tr>
+        <tr><td><strong>পারিবারিক / উত্তরাধিকার আইন</strong></td><td>ওয়ারিশ সূত্রে প্রাপ্ত জমির অংশ নির্ধারণ, নামজারি মিসকেস ও বণ্টননামা।</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>৩. অনলাইন ভূমি সেবা ও জরুরি পোর্টাল</h2>
+  <div class="portal-grid">
+    <a class="portal" href="https://mofa.gov.bd" target="_blank" rel="noopener"><b>পররাষ্ট্র মন্ত্রণালয় (MOFA সত্যায়ন)</b><span>mofa.gov.bd</span></a>
+    <a class="portal" href="https://nlaso.gov.bd" target="_blank" rel="noopener"><b>জাতীয় আইনগত সহায়তা (লিগ্যাল এইড)</b><span>nlaso.gov.bd</span></a>
+    <a class="portal" href="https://gd.police.gov.bd" target="_blank" rel="noopener"><b>অনলাইন জিডি (বাংলাদেশ পুলিশ)</b><span>gd.police.gov.bd</span></a>
+  </div>
+  <h2>৪. প্রবাসীদের জমির সুরক্ষা চেকলিস্ট</h2>
+  <div class="card green">
+    <label class="chk"><input type="checkbox"> <span><strong>মূল কাগজপত্রের ডিজিটাল ব্যাকআপ:</strong> দলিল, বায়া দলিল, খতিয়ান, নামজারি কপি ও ডিসিআর স্ক্যান করে নিরাপদ ক্লাউডে রাখুন।</span></label>
+    <label class="chk"><input type="checkbox"> <span><strong>হালনাগাদ খাজনা ও ডিসিআর:</strong> প্রতি অর্থবছরে ভূমি উন্নয়ন কর পরিশোধ করে হোল্ডিং নম্বর ও দাখিলা সংরক্ষণ করুন।</span></label>
+    <label class="chk"><input type="checkbox"> <span><strong>সীমানা পিলার ও তদারকি:</strong> বিশ্বস্ত আত্মীয় বা প্রতিনিধি দিয়ে নিয়মিত জমির সীমানা ও দখল তদারকি করান।</span></label>
+    <label class="chk"><input type="checkbox"> <span><strong>স্পষ্ট POA সীমা:</strong> ঢালাও বিক্রয় ক্ষমতা না দিয়ে সুনির্দিষ্ট কাজের জন্য POA দিন।</span></label>
+  </div>
+  <div class="note"><b>গুরুত্বপূর্ণ সতর্কতা</b> অপর্যাপ্ত বা অবৈধ POA ব্যবহার করে জমি বিক্রয় বা মিসকেসে পড়ার ঝুঁকি থাকে। চূড়ান্ত সিদ্ধান্তের আগে দূতাবাস, সাব-রেজিস্ট্রি/এসি ল্যান্ড অফিস, আইনজীবী বা লিগ্যাল এইড (১৬৪৩০) থেকে নিশ্চিত হয়ে নিন।</div>
+  <div class="cta">
+    <a href="abedon-maker.html">আবেদনপত্র মেকার</a>
+    <a class="alt" href="reminder.html">সময়সীমা রিমাইন্ডার</a>
+    <a class="alt" href="dokhol-bedokhol.html">দখল ও বেদখল গাইড</a>
+    <a class="alt" href="index.html">মূল পাতায় ফিরুন</a>
+  </div>
+  <footer>এটি সাধারণ তথ্য ও সরকারি আইনি কাঠামোর সারসংক্ষেপ, কোনো আনুষ্ঠানিক আইনি পরামর্শ নয়। চূড়ান্ত জমা দেওয়ার আগে আইনজীবী বা সরকারি লিগ্যাল এইড (১৬৪৩০) থেকে নিশ্চিত হয়ে নিন।</footer>
+</main>
+<script>
+(function(){
+  const overlay = document.getElementById('intro-overlay');
+  const skipBtn = document.getElementById('skip-intro');
+  if(!overlay) return;
+  function closeIntro(){overlay.classList.add('hide');overlay.style.opacity='0';overlay.style.visibility='hidden';overlay.style.pointerEvents='none';overlay.style.display='none'}
+  const timer = setTimeout(closeIntro, 2800);
+  const safetyTimer = setTimeout(closeIntro, 4200);
+  if(skipBtn) skipBtn.addEventListener('click', (e)=>{e.stopPropagation();clearTimeout(timer);clearTimeout(safetyTimer);closeIntro()});
+  overlay.addEventListener('click', ()=>{clearTimeout(timer);clearTimeout(safetyTimer);closeIntro()});
+  window.addEventListener('pageshow', ()=>{if(performance && performance.navigation && performance.navigation.type === 2) closeIntro()});
+})();
+function initGeometricCanvas(canvasId, count, colorHex, lineAlpha){
+  const canvas = document.getElementById(canvasId);
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w, h, shapes = [];
+  function resize(){const rect = canvas.parentElement.getBoundingClientRect();w = canvas.width = rect.width || window.innerWidth;h = canvas.height = rect.height || window.innerHeight}
+  resize();
+  window.addEventListener('resize', resize);
+  for(let i = 0; i < count; i++) shapes.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-0.5)*0.45,vy:(Math.random()-0.5)*0.45,size:6+Math.random()*14,angle:Math.random()*Math.PI*2,spin:(Math.random()-0.5)*0.015,sides:[3,4,6][i%3]});
+  function drawPolygon(x, y, r, sides, angle){ctx.beginPath();for(let i=0;i<sides;i++){const a=angle+(i*Math.PI*2)/sides;const px=x+Math.cos(a)*r;const py=y+Math.sin(a)*r;if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)}ctx.closePath();ctx.stroke()}
+  function animate(){
+    ctx.clearRect(0,0,w,h);
+    for(let i=0;i<shapes.length;i++)for(let j=i+1;j<shapes.length;j++){const dx=shapes[i].x-shapes[j].x,dy=shapes[i].y-shapes[j].y,dist=Math.hypot(dx,dy);if(dist<130){ctx.strokeStyle=`rgba(${colorHex},${(1-dist/130)*lineAlpha})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(shapes[i].x,shapes[i].y);ctx.lineTo(shapes[j].x,shapes[j].y);ctx.stroke()}}
+    for(const s of shapes){s.x+=s.vx;s.y+=s.vy;s.angle+=s.spin;if(s.x<-30)s.x=w+30;if(s.x>w+30)s.x=-30;if(s.y<-30)s.y=h+30;if(s.y>h+30)s.y=-30;ctx.strokeStyle=`rgba(${colorHex},0.35)`;ctx.lineWidth=1.2;drawPolygon(s.x,s.y,s.size,s.sides,s.angle)}
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+initGeometricCanvas('hero-canvas', 22, '242,193,78', 0.28);
+initGeometricCanvas('bg-geo', 18, '201,138,0', 0.14);
+</script>
+</body>
+</html>
